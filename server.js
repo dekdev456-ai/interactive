@@ -1,6 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 
 const PORT = 3000;
 const ROOT_DIR = path.resolve(__dirname);
@@ -10,7 +11,11 @@ const MIME_TYPES = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.apk': 'application/vnd.android.package-archive',
+  '.wav': 'audio/wav',
+  '.m4a': 'audio/mp4',
+  '.mp3': 'audio/mpeg',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
@@ -18,6 +23,48 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon'
 };
+
+// Real-time SSE clients for instant LAN / localhost live reload & update notifications
+const sseClients = new Set();
+let buildTimestamp = Date.now();
+let watchDebounce = null;
+
+function broadcastUpdate(reason) {
+  buildTimestamp = Date.now();
+  const payload = JSON.stringify({ ts: buildTimestamp, reason: reason || 'sync' });
+  for (const res of sseClients) {
+    try {
+      res.write(`event: update\ndata: ${payload}\n\n`);
+    } catch {
+      sseClients.delete(res);
+    }
+  }
+}
+
+try {
+  fs.watch(ROOT_DIR, { recursive: false }, (_ev, filename) => {
+    if (!filename) return;
+    if (/\.(html|css|js|json|apk|webmanifest)$/i.test(filename)) {
+      clearTimeout(watchDebounce);
+      watchDebounce = setTimeout(() => broadcastUpdate(filename), 600);
+    }
+  });
+} catch {
+  // Ignore watch fallback on unsupported filesystems
+}
+
+function getLanAddresses() {
+  const urls = [];
+  const ifaces = os.networkInterfaces();
+  for (const name of Object.keys(ifaces)) {
+    for (const info of ifaces[name] || []) {
+      if (info && info.family === 'IPv4' && !info.internal) {
+        urls.push(`http://${info.address}:${PORT}`);
+      }
+    }
+  }
+  return urls;
+}
 
 const server = http.createServer((req, res) => {
   const method = req.method || 'GET';
@@ -34,6 +81,26 @@ const server = http.createServer((req, res) => {
   } catch {
     res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Bad Request');
+    return;
+  }
+
+  // Real-time Server-Sent Events endpoint for same-LAN & local updates
+  if (reqPath === '/api/events') {
+    res.writeHead(200, {
+      'Content-Type': 'text/event-stream; charset=utf-8',
+      'Cache-Control': 'no-cache, no-transform',
+      'Connection': 'keep-alive',
+      'Access-Control-Allow-Origin': '*'
+    });
+    res.write(`event: hello\ndata: ${JSON.stringify({ ts: buildTimestamp, lan: getLanAddresses() })}\n\n`);
+    sseClients.add(res);
+    const keepAlive = setInterval(() => {
+      try { res.write(': ping\n\n'); } catch { clearInterval(keepAlive); }
+    }, 20000);
+    req.on('close', () => {
+      clearInterval(keepAlive);
+      sseClients.delete(res);
+    });
     return;
   }
 
@@ -66,16 +133,54 @@ const server = http.createServer((req, res) => {
 
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-    const headers = {
+    const baseHeaders = {
       'Content-Type': contentType,
-      'Content-Length': stat.size,
-      'Cache-Control': 'no-store'
+      'Accept-Ranges': 'bytes',
+      'Cache-Control': 'no-store',
+      'Access-Control-Allow-Origin': '*'
     };
     if (ext === '.apk') {
-      headers['Content-Disposition'] = 'attachment; filename="aether-interactive.apk"';
+      baseHeaders['Content-Disposition'] = `attachment; filename="${path.basename(filePath)}"`;
     }
 
-    res.writeHead(200, headers);
+    const range = req.headers.range;
+    if (range && stat.size > 0) {
+      const match = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+      if (!match) {
+        res.writeHead(416, { 'Content-Range': `bytes */${stat.size}` });
+        res.end();
+        return;
+      }
+      const start = match[1] ? parseInt(match[1], 10) : 0;
+      const end = match[2] ? Math.min(stat.size - 1, parseInt(match[2], 10)) : stat.size - 1;
+      if (Number.isNaN(start) || Number.isNaN(end) || start > end || start >= stat.size) {
+        res.writeHead(416, { 'Content-Range': `bytes */${stat.size}` });
+        res.end();
+        return;
+      }
+      const chunkLen = end - start + 1;
+      res.writeHead(206, {
+        ...baseHeaders,
+        'Content-Range': `bytes ${start}-${end}/${stat.size}`,
+        'Content-Length': chunkLen
+      });
+      if (method === 'HEAD') {
+        res.end();
+        return;
+      }
+      const stream = fs.createReadStream(filePath, { start, end });
+      stream.on('error', () => {
+        if (!res.headersSent) res.writeHead(500);
+        res.end();
+      });
+      stream.pipe(res);
+      return;
+    }
+
+    res.writeHead(200, {
+      ...baseHeaders,
+      'Content-Length': stat.size
+    });
 
     if (method === 'HEAD') {
       res.end();
@@ -84,9 +189,7 @@ const server = http.createServer((req, res) => {
 
     const stream = fs.createReadStream(filePath);
     stream.on('error', () => {
-      if (!res.headersSent) {
-        res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
-      }
+      if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Internal Server Error');
     });
     stream.pipe(res);
@@ -95,4 +198,7 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`AETHER Showcase running at http://localhost:${PORT}`);
+  for (const lan of getLanAddresses()) {
+    console.log(`AETHER LAN URL (Same Wi-Fi): ${lan}`);
+  }
 });

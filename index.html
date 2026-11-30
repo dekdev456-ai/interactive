@@ -3,20 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>AETHER // DUO PRO · MINECRAFT · DJ DECK</title>
+  <meta name="theme-color" content="#040509" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>AETHER // DUO QUAD · MINECRAFT · BOOK · FINAL</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040509'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2322d3ee' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23818cf8'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Prompt:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Prompt:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body data-tab="duo">
-  <!-- Top Luminous Scroll Progress Bar -->
   <div class="scroll-progress-wrap" aria-hidden="true">
     <div id="scroll-progress" class="scroll-progress-bar"></div>
   </div>
 
-  <!-- Clean Minimal Top Navbar (Tabs + Auto + Settings Only) -->
+  <!-- Real-Time Live Update Banner (SSE + version.json) -->
+  <div id="rt-update-banner" class="rt-update-banner" aria-hidden="true">
+    <span class="rt-dot"></span>
+    <span id="rt-update-msg" data-i18n="rtNewBuild">พบการอัปเดตเรียลไทม์ใหม่พร้อมใช้งาน</span>
+    <button id="btn-rt-apply" type="button" class="ctrl-pill is-active" data-i18n="rtApply">อัปเดตทันที</button>
+    <button id="btn-rt-close" type="button" class="ctrl-pill" aria-label="Close">✕</button>
+  </div>
+
+  <!-- Minimal Navbar: 4 Tabs (NO DJ) + Auto + Sound + Settings -->
   <header class="top-nav">
     <div class="nav-brand">
       <span class="brand-pulse"></span>
@@ -24,15 +34,20 @@
     </div>
 
     <nav class="nav-tabs" role="tablist" aria-label="Experience Tabs">
-      <button id="tab-duo" type="button" role="tab" aria-selected="true" class="nav-tab is-active" data-tab-target="duo">DUO PRO</button>
+      <button id="tab-duo" type="button" role="tab" aria-selected="true" class="nav-tab is-active" data-tab-target="duo">DUO QUAD</button>
       <button id="tab-mc" type="button" role="tab" aria-selected="false" class="nav-tab" data-tab-target="mc">MINECRAFT</button>
-      <button id="tab-dj" type="button" role="tab" aria-selected="false" class="nav-tab" data-tab-target="dj">DJ DECK</button>
+      <button id="tab-book" type="button" role="tab" aria-selected="false" class="nav-tab" data-tab-target="book">BOOK</button>
+      <button id="tab-final" type="button" role="tab" aria-selected="false" class="nav-tab" data-tab-target="final">FINAL</button>
     </nav>
 
     <div class="nav-actions">
       <button id="btn-auto-scroll" type="button" class="nav-pill" aria-pressed="false">
         <span class="auto-dot"></span>
-        <span data-i18n="navAuto">AUTO</span>
+        <span>AUTO</span>
+      </button>
+      <button id="btn-top-sound" type="button" class="nav-pill" aria-pressed="false" title="Sound">
+        <span id="top-sound-icon">🔇</span>
+        <span id="top-sound-label" class="desktop-label">OFF</span>
       </button>
       <button id="btn-settings" type="button" class="nav-pill icon-pill" aria-expanded="false" aria-label="Settings">⚙</button>
     </div>
@@ -41,12 +56,12 @@
   <!-- Settings Popover -->
   <aside id="settings-popover" class="settings-popover glass-card" aria-hidden="true">
     <div class="setting-row">
-      <span class="setting-label" data-i18n="setSound">เสียง (Sound)</span>
+      <span class="setting-label" data-i18n="setSound">เสียงและเพลง (WAV + SFX)</span>
       <button id="btn-sound" type="button" class="ctrl-pill" aria-pressed="false" data-i18n="soundOff">OFF</button>
     </div>
     <div class="setting-row">
       <span class="setting-label" data-i18n="setVol">ความดัง</span>
-      <input id="slider-volume" type="range" min="10" max="100" value="75" class="vol-slider" />
+      <input id="slider-volume" type="range" min="15" max="100" value="82" class="vol-slider" />
     </div>
     <div class="setting-row">
       <span class="setting-label" data-i18n="setAutoSpeed">ความเร็ว Auto</span>
@@ -70,107 +85,294 @@
         <button id="btn-perf-eco" type="button" class="ctrl-pill">ECO</button>
       </div>
     </div>
-    <a id="settings-apk-link" href="./aether-interactive.apk" download="aether-interactive.apk" class="apk-download-btn">
-      <span>⬇</span>
-      <span data-i18n="setApk">ดาวน์โหลดแอป Android (.apk)</span>
-    </a>
+    <div class="setting-sync-box">
+      <div class="sync-head">
+        <span id="offline-badge" class="sync-pill">PWA: CHECKING</span>
+        <span id="version-badge" class="sync-pill">v4.0.0</span>
+      </div>
+      <div class="sync-url-row">
+        <input id="input-lan-url" type="url" placeholder="http://192.168.1.x:3000/version.json" autocomplete="off" />
+        <button id="btn-check-rt" type="button" class="ctrl-pill is-active" data-i18n="checkNow">เช็กอัปเดต</button>
+      </div>
+      <div id="sync-status-line" class="sync-status-line">LAN / Cloud Real-Time Sync Active</div>
+    </div>
+    <div class="apk-links-row">
+      <a id="settings-apk-link" href="./aether-interactive.apk" download="aether-interactive.apk" class="apk-download-btn">
+        <span>⬇</span>
+        <span>AETHER (.apk)</span>
+      </a>
+      <a href="./winhello-unlock.apk" download="winhello-unlock.apk" class="apk-download-btn is-alt">
+        <span>⬇</span>
+        <span>WinHello (.apk)</span>
+      </a>
+    </div>
   </aside>
 
+  <!-- Hidden Looping WAV Tracks routed into Web Audio Analyser -->
+  <audio id="audio-book" src="./assets/audio/book_final_countdown.wav" loop preload="auto" crossorigin="anonymous"></audio>
+  <audio id="audio-final" src="./assets/audio/final_kingdom_awakens.wav" loop preload="auto" crossorigin="anonymous"></audio>
+
   <main id="app-main">
-    <!-- ================================================================ -->
-    <!-- TAB 1: DUO PRO (Apple / ASUS Duo / Tesla Roadster Scroll Showcase) -->
-    <!-- ================================================================ -->
+    <!-- ================================================================== -->
+    <!-- TAB 1: DUO QUAD (15 Pages · Gemini Ancient Timeline + 4-Screen PC) -->
+    <!-- ================================================================== -->
     <section id="panel-duo" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-duo">
-      <!-- Act 1: Studio Hero Unveiling -->
+      <!-- Page 1: Studio Hero -->
       <div id="duo-act-hero" class="duo-act-hero">
         <div class="duo-sticky">
           <div class="duo-hero-bg-wrap">
-            <img id="duo-hero-img" src="./assets/duo/duo_hero.jpg" alt="AETHER Duo Pro Titanium Hybrid" class="duo-studio-img" />
+            <img id="duo-hero-img" src="./assets/duo/duo_hero.jpg" alt="AETHER Duo Quad Titanium Hybrid" class="duo-studio-img" />
             <div class="duo-vignette"></div>
           </div>
           <div id="duo-hero-copy" class="duo-hero-copy">
-            <span class="mono-tag">GRADE-5 TITANIUM · DUAL OLED</span>
-            <h1 class="apple-display">AETHER DUO X</h1>
-            <p class="apple-sub" data-i18n="duoHeroSub">คอมพับได้สองหน้าจอผสานสมาร์ทโฟนแห่งอนาคต เลื่อนลงเพื่อชมวิศวกรรมเต็มรูปแบบ</p>
+            <span class="mono-tag">PAGE 01 / 15 · GRADE-5 TITANIUM · QUAD OLED</span>
+            <h1 class="apple-display">AETHER QUAD X</h1>
+            <p class="apple-sub" data-i18n="duoHeroSub">จากจารึกยุคโบราณสู่คอมพิวเตอร์พับ 4 จอเชื่อมต่อสมบูรณ์แบบ พับเก็บง่ายและถอดรหัส AES-256</p>
           </div>
           <div id="duo-scroll-cue" class="scroll-cue">
             <span class="cue-line"></span>
-            <span data-i18n="scrollCue">SCROLL TO EXPLORE</span>
+            <span>SMOOTH SCROLL GALLERY (15 PAGES)</span>
           </div>
         </div>
       </div>
 
-      <!-- Act 2: Live 3D Foldable Metallic Duo Laptop/Phone Engineering -->
+      <!-- Pages 2–13: Sticky 4-Screen Choreography + Ancient-to-Quantum Museum Exhibit -->
       <div id="duo-act-fold" class="duo-act-fold">
-        <div class="duo-sticky">
-          <canvas id="duo-canvas" class="duo-canvas"></canvas>
+        <div class="duo-sticky duo-laptop-sticky">
+          <!-- Gemini-Inspired Ancient History to Modern Era Ribbon -->
+          <div class="era-ribbon" id="duo-era-ribbon">
+            <div class="era-node is-active" data-era="0"><span class="era-yr">3200 BCE</span><b>SLATE</b></div>
+            <div class="era-line"></div>
+            <div class="era-node" data-era="1"><span class="era-yr">1837 CE</span><b>BRASS</b></div>
+            <div class="era-line"></div>
+            <div class="era-node" data-era="2"><span class="era-yr">1981 CE</span><b>SILICON</b></div>
+            <div class="era-line"></div>
+            <div class="era-node" data-era="3"><span class="era-yr">2026 CE</span><b>QUAD OS</b></div>
+          </div>
+
+          <!-- Top Telemetry HUD -->
           <div class="duo-fold-hud">
-            <div class="glass-chip">
-              <span class="chip-k">HINGE</span>
-              <strong id="duo-hinge-val">0°</strong>
-            </div>
-            <div class="glass-chip">
-              <span class="chip-k">FORM</span>
-              <strong id="duo-form-val">CLOSED</strong>
-            </div>
-            <div class="glass-chip">
-              <span class="chip-k">DISPLAY</span>
-              <strong>2× 240Hz OLED</strong>
+            <div class="glass-chip"><span class="chip-k">PAGE</span><strong id="duo-page-val">02 / 15</strong></div>
+            <div class="glass-chip"><span class="chip-k">HINGE</span><strong id="duo-hinge-val">0°</strong></div>
+            <div class="glass-chip"><span class="chip-k">WINGS</span><strong id="duo-wings-val">FOLDED</strong></div>
+            <div class="glass-chip"><span class="chip-k">SECURITY</span><strong id="duo-sec-val">LOCKED</strong></div>
+            <div class="glass-chip"><span class="chip-k">OS</span><strong id="duo-os-val">STANDBY</strong></div>
+          </div>
+
+          <!-- Interactive Ancient Museum Card (Visible on Pages 2-3 before Laptop Boot) -->
+          <div id="duo-museum-exhibit" class="duo-museum-exhibit">
+            <div class="museum-plate glass-card">
+              <span id="museum-era-badge" class="mono-tag">ARCHIVE 01 // 3200 BCE · MESOPOTAMIA</span>
+              <h2 id="museum-era-title" class="museum-title">กระดานดินเหนียวและเครื่องกลยุคโบราณ</h2>
+              <p id="museum-era-desc" class="museum-desc">มนุษย์เริ่มต้นบันทึกความรู้บนแผ่นหินพับได้ ก่อนพัฒนาสู่เฟืองทองเหลืองและสถาปัตยกรรม 4 จอพับไร้รอยต่อในปัจจุบัน</p>
+              <div class="museum-fact-row">
+                <div class="m-fact"><span class="m-k">ERA ARTIFACT</span><strong id="museum-artifact">Sumerian Folding Diptych</strong></div>
+                <div class="m-fact"><span class="m-k">COMPUTE RATIO</span><strong id="museum-ratio">1 Glyph / Min</strong></div>
+                <div class="m-fact"><span class="m-k">HERITAGE LINK</span><strong id="museum-link">Dual-Leaf Hinge Origin</strong></div>
+              </div>
             </div>
           </div>
+
+          <!-- 3D Titanium 4-SCREEN Interconnected Foldable Computer Rig -->
+          <div id="duo-laptop-stage" class="duo-laptop-stage">
+            <div id="duo-quad-rig" class="duo-laptop-rig">
+              <!-- Upper Assembly with Central 240Hz OLED + Left & Right Foldable OLED Wings -->
+              <div id="duo-lid" class="duo-lid">
+                <div class="lid-back-shell"></div>
+
+                <!-- SCREEN 2: LEFT FOLDABLE OLED WING (connected seamlessly via micro-hinge) -->
+                <div id="duo-wing-left" class="duo-wing duo-wing-left">
+                  <div class="wing-hinge-spine"></div>
+                  <div class="oled-screen wing-screen" id="left-wing-screen">
+                    <div class="wing-header"><span>SCR-02 // CHRONICLE</span><span class="wing-dot"></span></div>
+                    <div class="wing-metrics">
+                      <div class="wm-card"><span class="w-lbl">TIMELINE SYNC</span><strong id="wing-l-era">2026 QUAD</strong></div>
+                      <div class="wm-card"><span class="w-lbl">BUS LINK</span><strong>80 Gbps Optical</strong></div>
+                      <div class="wm-card"><span class="w-lbl">POWER RAIL</span><strong>Zero-Loss GaN</strong></div>
+                    </div>
+                    <div class="wing-wave-box"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                </div>
+
+                <!-- SCREEN 1: CENTER PRIMARY 240Hz OLED -->
+                <div class="lid-front-bezel">
+                  <div class="webcam-dot"></div>
+                  <div id="upper-screen" class="oled-screen upper-screen">
+                    <div id="os-boot-layer" class="os-layer os-boot-layer">
+                      <div class="boot-terminal" id="boot-terminal">
+                        <div>AETHER QUAD KERNEL v4.2 // 4-DISPLAY ARRAY</div>
+                        <div>CENTER_OLED [240Hz] ............ LINKED</div>
+                        <div>WING_LEFT + WING_RIGHT [165Hz] .. HINGED OK</div>
+                        <div>LOWER_TOUCH + ENCLAVE AES-256 ... VERIFYING</div>
+                      </div>
+                      <div class="auth-ring-box">
+                        <div class="auth-ring" id="auth-ring"><span id="auth-icon">🔒</span></div>
+                        <div class="auth-status" id="auth-status">ENCRYPTED · SCANNING</div>
+                        <div class="auth-bar-track"><div class="auth-bar-fill" id="auth-bar-fill"></div></div>
+                      </div>
+                    </div>
+
+                    <div id="os-desktop-layer" class="os-layer os-desktop-layer">
+                      <div class="os-topbar">
+                        <span>AETHER OS 4.2 QUAD</span>
+                        <span id="os-active-app-name">NEURAL CORE MONITOR</span>
+                        <span id="os-clock">4-SCREEN SYNC</span>
+                      </div>
+
+                      <div class="os-app is-visible" data-os-app="0">
+                        <div class="os-app-grid">
+                          <div class="os-widget">
+                            <span class="w-lbl">CPU NEURAL CORES</span>
+                            <div class="core-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                          </div>
+                          <div class="os-widget">
+                            <span class="w-lbl">THERMAL VAPOR</span>
+                            <strong class="w-val">32.8°C</strong>
+                            <span class="w-sub">SILENT ZERO-RPM</span>
+                          </div>
+                          <div class="os-widget wide">
+                            <span class="w-lbl">4-DISPLAY UNIFIED MATRIX</span>
+                            <div class="mem-wave"></div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="os-app" data-os-app="1">
+                        <div class="os-studio-view">
+                          <div class="studio-viewport">
+                            <div class="studio-cube"></div>
+                            <span>QUAD 3D TITANIUM ENGINE · 60 FPS</span>
+                          </div>
+                          <div class="studio-tracks">
+                            <div class="s-track"><span style="width:82%"></span></div>
+                            <div class="s-track"><span style="width:64%"></span></div>
+                            <div class="s-track"><span style="width:94%"></span></div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="os-app" data-os-app="2">
+                        <div class="os-vault-view">
+                          <div class="vault-shield">🛡️</div>
+                          <div class="vault-lines">
+                            <strong>ZERO-TRUST HARDWARE ENCLAVE</strong>
+                            <span>SHA-512 + AES-256 · 4 SCREENS ISOLATED</span>
+                            <code>KEY: 0x9F4A...E82C [ACTIVE]</code>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="os-dock">
+                        <span class="dock-ic is-on">⚡</span>
+                        <span class="dock-ic">🎬</span>
+                        <span class="dock-ic">🛡️</span>
+                        <span class="dock-ic">📐</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SCREEN 3: RIGHT FOLDABLE OLED WING (connected seamlessly via micro-hinge) -->
+                <div id="duo-wing-right" class="duo-wing duo-wing-right">
+                  <div class="wing-hinge-spine right"></div>
+                  <div class="oled-screen wing-screen" id="right-wing-screen">
+                    <div class="wing-header"><span>SCR-03 // ENCLAVE</span><span class="wing-dot cyan"></span></div>
+                    <div class="wing-metrics">
+                      <div class="wm-card"><span class="w-lbl">VAULT STATUS</span><strong id="wing-r-sec">SEALED</strong></div>
+                      <div class="wm-card"><span class="w-lbl">FOLD GEOMETRY</span><strong>180° Origami</strong></div>
+                      <div class="wm-card"><span class="w-lbl">LATENCY</span><strong>0.08 ms</strong></div>
+                    </div>
+                    <div class="wing-code-lines">
+                      <span>// QUAD-SYNC KERNEL</span>
+                      <span>sync(SCR1, SCR2, SCR3, SCR4);</span>
+                      <span>foldState(COMPACT_LOCK);</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Precision Titanium Spine Hinge -->
+              <div class="duo-hinge-bar"></div>
+
+              <!-- SCREEN 4: Lower Touch Deck OLED + Detachable Magnetic Keyboard -->
+              <div class="duo-base">
+                <div class="oled-screen lower-screen">
+                  <div class="lower-os-strip">
+                    <span class="lower-tag">SCR-04 // TOUCH DECK · QUAD CONTROL</span>
+                    <div class="lower-meters"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="lower-apps-row">
+                    <div class="lower-tile"><span>SCREENS</span><strong>4x OLED</strong></div>
+                    <div class="lower-tile"><span>LINK</span><strong>80Gbps</strong></div>
+                    <div class="lower-tile"><span>BAT</span><strong>48Hr</strong></div>
+                  </div>
+                </div>
+
+                <div id="duo-keyboard" class="duo-keyboard">
+                  <div class="kb-keys-grid">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="kb-trackpad"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="duo-fold-caption">
-            <span id="duo-stage-tag" class="mono-tag">01 // PRECISION HINGE</span>
-            <h2 id="duo-stage-title" data-i18n="duoStage1Title">บานพับไทเทเนียมไร้รอยต่อ</h2>
-            <p id="duo-stage-desc" data-i18n="duoStage1Desc">กางออกได้ตั้งแต่โน้ตบุ๊กสองจอจนถึงโหมดมือถือพับได้</p>
+            <span id="duo-stage-tag" class="mono-tag">PAGE 02 // ANCIENT ARCHIVE</span>
+            <h2 id="duo-stage-title">ต้นกำเนิดระบบพับจากจารึกโบราณ</h2>
+            <p id="duo-stage-desc">บานพับคู่จากยุคโบราณวิวัฒนาการสู่คอมพิวเตอร์ 4 จอเชื่อมต่อสมบูรณ์แบบ</p>
           </div>
         </div>
       </div>
 
-      <!-- Act 3: Internal Silicon X-Ray Reveal -->
+      <!-- Page 14: Internal Silicon X-Ray -->
       <div id="duo-act-xray" class="duo-act-xray">
         <div class="duo-sticky">
           <div class="duo-xray-bg-wrap">
-            <img id="duo-xray-img" src="./assets/duo/duo_xray.jpg" alt="Internal Titanium and Silicon Architecture" class="duo-studio-img" />
+            <img id="duo-xray-img" src="./assets/duo/duo_xray.jpg" alt="Internal Titanium Quad Silicon Architecture" class="duo-studio-img" />
             <div class="duo-vignette"></div>
           </div>
           <div id="duo-xray-copy" class="duo-xray-copy">
-            <span class="mono-tag">M-X NEURAL SILICON</span>
-            <h2 class="apple-h2" data-i18n="duoXrayTitle">สถาปัตยกรรมภายในระดับโปร</h2>
+            <span class="mono-tag">PAGE 14 / 15 · M-X NEURAL SILICON</span>
+            <h2 class="apple-h2" data-i18n="duoXrayTitle">สถาปัตยกรรม 4 จอและซิลิคอนระดับโปร</h2>
             <div class="spec-chips-row">
+              <span class="spec-chip">4x LTPO OLED</span>
               <span class="spec-chip">GRADE-5 TITANIUM</span>
               <span class="spec-chip">2nm NEURAL CORE</span>
-              <span class="spec-chip">VAPOR CHAMBER</span>
-              <span class="spec-chip">48H GRAPHENE</span>
+              <span class="spec-chip">ORIGAMI FOLD</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Act 4: Clean Apple Bento Spec Grid -->
+      <!-- Page 15: Quad Specs Bento Grid -->
       <div class="duo-bento-section">
         <div class="duo-bento-inner">
-          <span class="mono-tag">SPECIFICATIONS</span>
-          <h2 class="apple-h2" data-i18n="duoBentoTitle">ออกแบบมาเพื่อความสมจริงและลื่นไหลสูงสุด</h2>
+          <span class="mono-tag">PAGE 15 / 15 · QUAD SPECIFICATIONS</span>
+          <h2 class="apple-h2" data-i18n="duoBentoTitle">เชื่อมทั้ง 4 จอเป็นหนึ่งเดียว และพับเก็บได้ภายในวินาทีเดียว</h2>
           <div class="bento-grid">
             <div class="bento-card glass-card">
-              <span class="bento-num">0.2mm</span>
-              <h3 data-i18n="bento1Title">ความบางเมื่อกางออก</h3>
-              <p data-i18n="bento1Desc">ตัวเครื่องไทเทเนียม CNC น้ำหนักเบาพกพาง่าย</p>
+              <span class="bento-num">4 SCREENS</span>
+              <h3 data-i18n="bento1Title">ปีกจอคู่ + จอหลัก + ทัชเด็ค</h3>
+              <p data-i18n="bento1Desc">กางออกเต็มตา 4 หน้าจอพร้อมกันและพับเก็บซ้อนทับกันอย่างกะทัดรัด</p>
             </div>
             <div class="bento-card glass-card">
               <span class="bento-num">240Hz</span>
-              <h3 data-i18n="bento2Title">จอคู่ LTPO OLED</h3>
-              <p data-i18n="bento2Desc">ตอบสนองระดับมิลลิวินาที สีดำสนิทคอนทราสต์สูง</p>
+              <h3 data-i18n="bento2Title">LTPO OLED เชื่อมต่อไร้ดีเลย์</h3>
+              <p data-i18n="bento2Desc">บัสความเร็วแสง 80Gbps แสดงผลประสานทั้ง 4 จออย่างลื่นไหล</p>
             </div>
             <div class="bento-card glass-card">
               <span class="bento-num">48 Hr</span>
-              <h3 data-i18n="bento3Title">แบตเตอรี่กราฟีนคู่</h3>
-              <p data-i18n="bento3Desc">ใช้งานต่อเนื่องยาวนาน ชาร์จไวเต็มใน 18 นาที</p>
+              <h3 data-i18n="bento3Title">แบตเตอรี่กราฟีนความหนาแน่นสูง</h3>
+              <p data-i18n="bento3Desc">พลังงานต่อเนื่องยาวนาน พร้อมระบบระบายความร้อนห้องไอ</p>
             </div>
             <div class="bento-card glass-card">
-              <span class="bento-num">ZERO</span>
-              <h3 data-i18n="bento4Title">Zero-Gap MagDock</h3>
-              <p data-i18n="bento4Desc">คีย์บอร์ดแม่เหล็กถอดแยกได้พร้อมชาร์จไร้สาย</p>
+              <span class="bento-num">AES-256</span>
+              <h3 data-i18n="bento4Title">Zero-Trust Enclave + MagKeys</h3>
+              <p data-i18n="bento4Desc">ถอดรหัสฮาร์ดแวร์อัตโนมัติพร้อมคีย์บอร์ดแม่เหล็กถอดแยก</p>
             </div>
           </div>
           <button type="button" class="warp-top-btn" data-warp-top="true">↑ <span data-i18n="warpTop">กลับขึ้นด้านบน</span></button>
@@ -178,32 +380,36 @@
       </div>
     </section>
 
-    <!-- ================================================================ -->
-    <!-- TAB 2: MINECRAFT (Interactive Journey to Ender Dragon & Lessons) -->
-    <!-- ================================================================ -->
+    <!-- ================================================================== -->
+    <!-- TAB 2: MINECRAFT (12 Chapters · Create Engineering + IN-SCENE Lessons) -->
+    <!-- ================================================================== -->
     <section id="panel-mc" class="tab-panel" role="tabpanel" aria-labelledby="tab-mc" hidden>
-      <!-- Top Non-Affiliation Disclaimer -->
       <div class="mc-disclaimer-banner">
         <strong data-i18n="mcDiscTitle">หมายเหตุ:</strong>
-        <span data-i18n="mcDiscBody">ผลงานนี้เป็นเว็บโต้ตอบแนวแฟนเมด ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Mojang Studios, Microsoft หรือผู้สร้างเกม Minecraft แต่อย่างใด</span>
+        <span data-i18n="mcDiscBody">ผลงานนี้เป็นเว็บโต้ตอบแนวแฟนเมด ไม่มีส่วนเกี่ยวข้องกับ Mojang Studios, Microsoft, ผู้สร้าง Minecraft หรือผู้พัฒนา Create Mod</span>
       </div>
 
-      <!-- Sticky Cinematic Journey Stage (6 Shader-Lit Chapters) -->
       <div id="mc-journey" class="mc-journey">
         <div class="mc-sticky">
           <div class="mc-scenes-stack">
-            <img class="mc-scene-img is-active" data-scene="0" src="./assets/mc/mc_01_spawn.jpg" alt="Voxel Dawn Forest" />
-            <img class="mc-scene-img" data-scene="1" src="./assets/mc/mc_02_shelter.jpg" alt="Voxel Night Shelter" />
-            <img class="mc-scene-img" data-scene="2" src="./assets/mc/mc_03_cave.jpg" alt="Voxel Diamond Cavern" />
-            <img class="mc-scene-img" data-scene="3" src="./assets/mc/mc_04_nether.jpg" alt="Voxel Nether Portal" />
-            <img class="mc-scene-img" data-scene="4" src="./assets/mc/mc_05_dragon.jpg" alt="Voxel Ender Dragon Battle" />
-            <img class="mc-scene-img" data-scene="5" src="./assets/mc/mc_06_victory.jpg" alt="Voxel Victory Sunrise" />
+            <img class="mc-scene-img is-active" data-mc-scene="0" src="./assets/mc/mc_01_spawn.jpg" alt="Dawn Forest" />
+            <img class="mc-scene-img" data-mc-scene="1" src="./assets/mc/mc_02_shelter.jpg" alt="First Night Shelter" />
+            <img class="mc-scene-img" data-mc-scene="2" src="./assets/mc/mc_03_cave.jpg" alt="Deep Diamond Cavern" />
+            <img class="mc-scene-img" data-mc-scene="3" src="./assets/mc/mc_04_waterwheel.jpg" alt="Create Waterwheel Mill" />
+            <img class="mc-scene-img" data-mc-scene="4" src="./assets/mc/mc_05_windmill.jpg" alt="Create Giant Windmill" />
+            <img class="mc-scene-img" data-mc-scene="5" src="./assets/mc/mc_06_brass_factory.jpg" alt="Create Brass Factory" />
+            <img class="mc-scene-img" data-mc-scene="6" src="./assets/mc/mc_07_steam_train.jpg" alt="Create Alpine Steam Train" />
+            <img class="mc-scene-img" data-mc-scene="7" src="./assets/mc/mc_04_nether.jpg" alt="Nether Portal" />
+            <img class="mc-scene-img" data-mc-scene="8" src="./assets/mc/mc_09_stronghold.jpg" alt="Stronghold End Portal" />
+            <img class="mc-scene-img" data-mc-scene="9" src="./assets/mc/mc_05_dragon.jpg" alt="Ender Dragon Boss Battle" />
+            <img class="mc-scene-img" data-mc-scene="10" src="./assets/mc/mc_06_victory.jpg" alt="Sunrise Castle Victory" />
+            <img class="mc-scene-img" data-mc-scene="11" src="./assets/mc/mc_11_new_world.jpg" alt="Create New World Sky City" />
             <div class="mc-scene-vignette"></div>
           </div>
 
+          <!-- Realistic Kinetic Cogwheels, Steam Plumes, Crystal Beams & XP Orbs -->
           <canvas id="mc-fx-canvas" class="mc-fx-canvas"></canvas>
 
-          <!-- Modest Compact Minecraft HUD -->
           <div class="mc-hud-top">
             <div class="mc-stat-pill">
               <span id="mc-day-label">DAY 01</span>
@@ -211,146 +417,172 @@
               <span id="mc-chapter-tag">DAWN SPAWN</span>
             </div>
 
+            <div class="mc-stat-pill su-pill">
+              <span>⚙ KINETIC:</span>
+              <strong id="mc-su-val">0 SU</strong>
+            </div>
+
             <div class="mc-xp-wrap">
               <span id="mc-xp-lvl" class="mc-xp-lvl">Lv. 1</span>
-              <div class="mc-xp-track">
-                <div id="mc-xp-fill" class="mc-xp-fill"></div>
-              </div>
+              <div class="mc-xp-track"><div id="mc-xp-fill" class="mc-xp-fill"></div></div>
             </div>
           </div>
 
-          <!-- Ender Dragon Boss Bar (Shows during Dragon Battle & Defeat) -->
           <div id="mc-boss-wrap" class="mc-boss-wrap" aria-hidden="true">
             <div class="mc-boss-label">
               <span id="mc-boss-name">ENDER DRAGON</span>
               <span id="mc-boss-pct">100%</span>
             </div>
-            <div class="mc-boss-track">
-              <div id="mc-boss-fill" class="mc-boss-fill"></div>
-            </div>
+            <div class="mc-boss-track"><div id="mc-boss-fill" class="mc-boss-fill"></div></div>
           </div>
 
-          <!-- Modest Story Card -->
-          <div class="mc-story-card glass-card">
-            <span id="mc-story-step" class="mono-label">CHAPTER 01 / 06</span>
-            <h2 id="mc-story-title">รุ่งอรุณแรกในโลกบล็อก</h2>
-            <p id="mc-story-desc">เริ่มต้นจากมือเปล่าท่ามกลางป่าใหญ่ เรียนรู้การสังเกตและการก้าวแรก</p>
+          <!-- IN-SCENE Bottom Cards: Story + What Minecraft Teaches Us RIGHT IN THE SCENE -->
+          <div class="mc-bottom-dock">
+            <article class="mc-story-card">
+              <span id="mc-story-step" class="mono-label">PART 01 / 12</span>
+              <h2 id="mc-story-title">รุ่งอรุณแรก — ก้าวสู่โลกแห่งบล็อก</h2>
+              <p id="mc-story-desc">เริ่มต้นจากมือเปล่าท่ามกลางธรรมชาติ เพื่อเรียนรู้การพึ่งพาตัวเอง</p>
+            </article>
+
+            <aside id="mc-lesson-card" class="mc-lesson-card">
+              <span class="mc-lesson-badge" data-i18n="mcLessonHdr">💡 MINECRAFT สอนอะไรเราในฉากนี้?</span>
+              <h3 id="mc-lesson-title">1. ความคิดสร้างสรรค์และการเริ่มต้น</h3>
+              <p id="mc-lesson-desc">แม้ไม่มีเครื่องมือในมือ แค่ลงมือเก็บเกี่ยวทรัพยากรชิ้นแรกก็สร้างจุดเริ่มต้นที่ยิ่งใหญ่ได้</p>
+            </aside>
           </div>
         </div>
       </div>
 
-      <!-- Life Lessons Section: What Minecraft Teaches Us -->
-      <div class="mc-lessons-section">
+      <!-- Compact Summary of Core Lessons & Non-Affiliation -->
+      <section class="mc-lessons-section">
         <div class="mc-lessons-inner">
-          <span class="mono-tag">LIFE LESSONS // BEYOND BLOCKS</span>
-          <h2 class="mc-lessons-title" data-i18n="mcLessonsTitle">Minecraft สอนอะไรเราบ้าง?</h2>
-          <p class="mc-lessons-sub" data-i18n="mcLessonsSub">จากการเอาชีวิตรอดวันแรกจนถึงการพิชิตมังกรแห่งมิติ End ทุกก้าวในเกมสะท้อนบทเรียนชีวิตจริง</p>
+          <span class="mono-tag">12 LESSONS · FROM SURVIVAL TO MECHANICAL WORLD</span>
+          <h2 class="section-heading" data-i18n="mcLessonsTitle">บทเรียนชีวิตจากการผจญภัยและสร้างกลไกใน Minecraft</h2>
+          <p class="section-sub" data-i18n="mcLessonsSub">ทุกฉากด้านบนสอดแทรกข้อคิดทั้ง 12 บทเรียนให้เห็นสดๆ ระหว่างเดินทาง</p>
 
-          <div class="mc-lessons-grid">
-            <article class="lesson-card glass-card">
-              <span class="lesson-icon">🧱</span>
-              <h3 data-i18n="les1Title">ความคิดสร้างสรรค์</h3>
-              <p data-i18n="les1Desc">จากบล็อกเรียบง่ายสร้างเป็นบ้าน ปราสาท และระบบกลไกไร้ขีดจำกัด</p>
-            </article>
-            <article class="lesson-card glass-card">
-              <span class="lesson-icon">⏳</span>
-              <h3 data-i18n="les2Title">ความอดทน</h3>
-              <p data-i18n="les2Desc">การขุดหาเพชรและสะสมทรัพยากรทีละก้อนสอนให้ไม่เร่งรีบและรอคอยผลลัพธ์</p>
-            </article>
-            <article class="lesson-card glass-card">
-              <span class="lesson-icon">🧭</span>
-              <h3 data-i18n="les3Title">การวางแผนและแก้ปัญหา</h3>
-              <p data-i18n="les3Desc">เตรียมอาวุธ ยา และเส้นทางก่อนเปิดประตูสู่มิติ Nether และ The End</p>
-            </article>
-            <article class="lesson-card glass-card">
-              <span class="lesson-icon">🔥</span>
-              <h3 data-i18n="les4Title">ความไม่ย่อท้อ</h3>
-              <p data-i18n="les4Desc">แม้ทำของหล่นลาวาหรือพ่ายแพ้ ก็ยังลุกขึ้นมาเริ่มต้นใหม่ให้แกร่งกว่าเดิม</p>
-            </article>
-            <article class="lesson-card glass-card">
-              <span class="lesson-icon">🐉</span>
-              <h3 data-i18n="les5Title">ความกล้าเผชิญอุปสรรค</h3>
-              <p data-i18n="les5Desc">การทำลายคริสตัลและปราบ Ender Dragon คือการก้าวข้ามความกลัวของตัวเอง</p>
-            </article>
-            <article class="lesson-card glass-card">
-              <span class="lesson-icon">🌅</span>
-              <h3 data-i18n="les6Title">จุดจบคือจุดเริ่มต้นใหม่</h3>
-              <p data-i18n="les6Desc">เมื่อปราบมังกรสำเร็จ โลกไม่ได้จบลง แต่เปิดประตูสู่การสร้างสรรค์ที่ยิ่งใหญ่กว่าเดิม</p>
-            </article>
-          </div>
+          <div class="mc-lessons-summary" id="mc-lessons-summary"></div>
 
-          <div class="mc-footer-disclaimer glass-card">
-            <p data-i18n="mcDiscFooter">ข้อจำกัดความรับผิดชอบ: เว็บไซต์และแอปพลิเคชันนี้จัดทำขึ้นเพื่อการศึกษาและความบันเทิงเชิงสร้างสรรค์เท่านั้น ไม่มีส่วนเกี่ยวข้องกับ Mojang AB, Mojang Studios, Microsoft Corporation หรือทีมผู้สร้างเกม Minecraft อย่างเป็นทางการ</p>
+          <div class="mc-disclaimer-footer glass-card">
+            <p data-i18n="mcDiscFooter">
+              ข้อจำกัดความรับผิดชอบ: ผลงานนี้เป็นสื่อโต้ตอบแฟนเมดเพื่อการศึกษาและความคิดสร้างสรรค์เท่านั้น ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Mojang AB, Mojang Studios, Microsoft Corporation หรือทีมผู้สร้าง Create Mod แต่อย่างใด
+            </p>
           </div>
 
           <button type="button" class="warp-top-btn" data-warp-top="true">↑ <span data-i18n="warpTop">กลับขึ้นด้านบน</span></button>
         </div>
+      </section>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- TAB 3: BOOK ("The Final Countdown" WAV + Gilded 3D Interactive Story) -->
+    <!-- ================================================================== -->
+    <section id="panel-book" class="tab-panel" role="tabpanel" aria-labelledby="tab-book" hidden>
+      <div id="book-journey" class="book-journey">
+        <div class="book-sticky">
+          <div class="book-bg-wrap">
+            <img class="book-bg-img is-active" data-book-bg="0" src="./assets/book/book_01_clocktower.jpg" alt="Celestial Clocktower" />
+            <img class="book-bg-img" data-book-bg="1" src="./assets/book/book_02_storm_drums.jpg" alt="Mountain War Drums" />
+            <img class="book-bg-img" data-book-bg="2" src="./assets/book/book_03_choir_eclipse.jpg" alt="Solar Eclipse Cathedral" />
+            <div class="book-vignette"></div>
+          </div>
+
+          <!-- Soundtrack HUD (.wav synced) -->
+          <div class="track-hud-bar">
+            <div class="track-pill">
+              <span class="wav-badge">WAV 22kHz</span>
+              <strong>THE FINAL COUNTDOWN</strong>
+              <span id="book-mov-tag" class="track-phase">MOVEMENT I · INTRO</span>
+            </div>
+            <div class="track-right-pills">
+              <button id="btn-book-play" type="button" class="ctrl-pill is-active">▶ PLAY WAV</button>
+              <span id="book-time-val" class="mono-time">00:00 / 01:14</span>
+            </div>
+          </div>
+
+          <!-- 3D Open Fantasy Storybook Spread -->
+          <div class="book-stage">
+            <div id="book-spread" class="book-spread">
+              <div class="book-page book-left">
+                <div class="book-plate-wrap">
+                  <img id="book-plate-img" src="./assets/book/book_01_clocktower.jpg" alt="Book Illustration Plate" />
+                  <span id="book-plate-roman" class="plate-roman">CHRONICLE I</span>
+                </div>
+                <canvas id="book-spec-canvas" class="book-spec-canvas"></canvas>
+              </div>
+              <div class="book-spine"></div>
+              <div class="book-page book-right">
+                <span id="book-ch-tag" class="book-eyebrow">CHAPTER I // 23:58:00</span>
+                <h2 id="book-ch-title" class="book-serif-title">เข็มนาฬิกาสุดท้ายเหนือหอคอยดารา</h2>
+                <p id="book-ch-text" class="book-narrative">
+                  ท่ามกลางหมอกเงินแห่งกาลเวลา เสียงเข็มนาฬิกาทองเหลืองยักษ์เริ่มเดินถอยหลังทุกจังหวะหัวใจ เตรียมปลุกตำนานบทใหม่ก่อนเสียงกลองศึกจะกึกก้อง
+                </p>
+                <div class="book-quote-box">
+                  <span id="book-cue-note">♪ Intro: Deep atmospheric synth & ticking clockwork</span>
+                </div>
+                <div class="book-page-num" id="book-page-num">SPREAD 01 / 06</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ================================================================ -->
-    <!-- TAB 3: DJ DECK (Keyboard Smash & Pro Beat Studio) -->
-    <!-- ================================================================ -->
-    <section id="panel-dj" class="tab-panel" role="tabpanel" aria-labelledby="tab-dj" hidden>
-      <div class="dj-studio">
-        <!-- DJ Top Control Strip -->
-        <div class="dj-toolbar glass-card">
-          <div class="dj-presets">
-            <button type="button" class="ctrl-pill is-active" data-dj-genre="house">HOUSE 124</button>
-            <button type="button" class="ctrl-pill" data-dj-genre="trap">TRAP 140</button>
-            <button type="button" class="ctrl-pill" data-dj-genre="synthwave">SYNTH 118</button>
-            <button type="button" class="ctrl-pill" data-dj-genre="dnb">DNB 172</button>
+    <!-- ================================================================== -->
+    <!-- TAB 4: FINAL ("The Kingdom Awakens" WAV + IMAX Panoramic Finale)     -->
+    <!-- ================================================================== -->
+    <section id="panel-final" class="tab-panel" role="tabpanel" aria-labelledby="tab-final" hidden>
+      <div id="final-journey" class="final-journey">
+        <div class="final-sticky">
+          <div class="final-cinema-frame">
+            <div class="cinema-bar top"></div>
+            <div class="final-scenes-stack">
+              <img class="final-scene-img is-active" data-final-scene="0" src="./assets/final/final_01_citadel.jpg" alt="Obsidian Sky Citadel Dawn" />
+              <img class="final-scene-img" data-final-scene="1" src="./assets/final/final_02_armada.jpg" alt="Heroic Dawn Sky Armada" />
+              <img class="final-scene-img" data-final-scene="2" src="./assets/final/final_03_crown_horizon.jpg" alt="Awakened Ancient Kingdom Sunrise" />
+              <div class="final-vignette"></div>
+            </div>
+            <canvas id="final-fx-canvas" class="final-fx-canvas"></canvas>
+            <div class="cinema-bar bottom"></div>
           </div>
 
-          <div class="dj-fx-controls">
-            <button id="btn-dj-beat" type="button" class="ctrl-pill beat-btn" aria-pressed="false">BEAT LOOP: OFF</button>
-            <button id="btn-dj-echo" type="button" class="ctrl-pill is-active" aria-pressed="true">ECHO</button>
-            <button id="btn-dj-filter" type="button" class="ctrl-pill" aria-pressed="false">FILTER</button>
+          <div class="track-hud-bar final-hud">
+            <div class="track-pill gold">
+              <span class="wav-badge">WAV OST</span>
+              <strong>THE KINGDOM AWAKENS</strong>
+              <span id="final-act-tag" class="track-phase">ACT I · DAWN CITADEL</span>
+            </div>
+            <div class="track-right-pills">
+              <button id="btn-final-play" type="button" class="ctrl-pill is-active">▶ PLAY WAV</button>
+              <span id="final-time-val" class="mono-time">00:00 / 01:12</span>
+            </div>
           </div>
 
-          <div class="dj-metrics">
-            <span class="dj-metric"><small>BPM</small> <strong id="dj-bpm-val">124</strong></span>
-            <span class="dj-metric"><small>COMBO</small> <strong id="dj-combo-val">000</strong></span>
+          <div class="final-story-overlay">
+            <span id="final-eyebrow" class="mono-tag">FINALE ACT 01 / 06</span>
+            <h1 id="final-title" class="final-display-title">การตื่นขึ้นแห่งมหาวิหารฟ้า</h1>
+            <p id="final-desc" class="final-sub-copy">
+              ลำแสงสีทองและครามพุ่งทะยานเหนือทะเลเมฆ เสียงแตร French Horn ขานรับอรุณรุ่งแรกแห่งอาณาจักรที่ตื่นจากนิทรา
+            </p>
+            <div class="final-progress-dots" id="final-dots">
+              <i class="is-on"></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
           </div>
-        </div>
-
-        <!-- Visual Turntables + Live 48-Bar Analyser Spectrum -->
-        <div class="dj-stage glass-card">
-          <div id="dj-jog-left" class="dj-jog">
-            <div class="jog-ring"></div>
-            <div class="jog-core">DECK A</div>
-          </div>
-
-          <div class="dj-spectrum-wrap">
-            <canvas id="dj-spectrum" class="dj-spectrum"></canvas>
-            <div id="dj-last-hit" class="dj-last-hit" data-i18n="djPrompt">พิมพ์รัวๆ ได้ทุกปุ่มบนคีย์บอร์ด (ไทย/อังกฤษ) หรือแตะแผ่นด้านล่าง</div>
-          </div>
-
-          <div id="dj-jog-right" class="dj-jog">
-            <div class="jog-ring"></div>
-            <div class="jog-core">DECK B</div>
-          </div>
-        </div>
-
-        <!-- Visual Interactive Keyboard Launchpad -->
-        <div id="dj-launchpad" class="dj-launchpad glass-card">
-          <!-- Populated cleanly by app.js with color-coded QWERTY + SPACE pads -->
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Non-Blocking Right-Click Warning Toast -->
+  <!-- Non-blocking Warning Toast -->
   <div id="toast-warning" class="toast-warning" role="status" aria-live="polite">
     <span>⚠</span>
-    <span data-i18n="rcWarn">คำเตือน: ระบบไม่อนุญาตให้คลิกขวาหรือคัดลอกโครงสร้างหน้าเว็บ</span>
+    <span id="toast-warning-text" data-i18n="rcWarn">ห้ามคลิกขวา กดค้าง หรือคัดลอกโครงสร้างหน้าเว็บในทุกหน้า</span>
   </div>
 
   <!-- Chrome Extension Notice Modal -->
   <div id="ext-warning-modal" class="ext-modal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="ext-modal-backdrop"></div>
-    <div class="glass-card ext-modal-card">
-      <span class="mono-tag">SECURITY // EXTENSION DETECTED</span>
+    <div class="ext-modal-card glass-card">
+      <span class="mono-tag">SECURITY // EXTENSION POLICY</span>
       <h2 data-i18n="extTitle">ตรวจพบ Chrome Extension ที่ปรับแต่งหน้าเว็บ</h2>
       <p data-i18n="extDesc">กรุณาปิด Extension ที่สร้างเองหรือ Extension ปลดล็อกคลิกขวาในหน้า chrome://extensions แล้วโหลดหน้านี้อีกครั้ง</p>
       <div class="ext-modal-actions">

@@ -1,509 +1,192 @@
 (() => {
   'use strict';
 
+  const APP_VERSION_CODE = 4;
+  const APP_VERSION_NAME = '4.0.0';
+
   // =========================================================================
-  // 1. BILINGUAL I18N & STORY DATA
+  // 1. I18N DICTIONARY (TH + EN)
   // =========================================================================
   const I18N = {
     th: {
-      navAuto: 'AUTO',
-      setSound: 'เสียง (Sound)',
+      setSound: 'เสียงและเพลง (WAV + SFX)',
       soundOff: 'OFF',
       soundOn: 'ON',
       setVol: 'ความดัง',
       setAutoSpeed: 'ความเร็ว Auto',
       setLang: 'ภาษา',
       setPerf: 'กราฟิก',
-      setApk: 'ดาวน์โหลดแอป Android (.apk)',
-      duoHeroSub: 'คอมพับได้สองหน้าจอผสานสมาร์ทโฟนแห่งอนาคต เลื่อนลงเพื่อชมวิศวกรรมเต็มรูปแบบ',
-      scrollCue: 'SCROLL TO EXPLORE',
-      duoStages: [
-        { tag: '01 // PRECISION HINGE', title: 'บานพับไทเทเนียมไร้รอยต่อ', desc: 'กางหน้าจอจาก 0° สู่ 112° พร้อมจอคู่ OLED 240Hz' },
-        { tag: '02 // MAGDOCK DETACH', title: 'คีย์บอร์ดแม่เหล็กถอดแยกได้', desc: 'ยกแยกออกเพื่อเปิดพื้นที่สัมผัสหน้าจอล่างเต็มรูปแบบ' },
-        { tag: '03 // DUO HYBRID MODE', title: 'สลับเป็นโหมดพับมือถือและเต็นท์', desc: 'ปรับองศาอัตโนมัติสำหรับทุกสไตล์การทำงาน' }
-      ],
-      duoXrayTitle: 'สถาปัตยกรรมภายในระดับโปร',
-      duoBentoTitle: 'ออกแบบมาเพื่อความสมจริงและลื่นไหลสูงสุด',
-      bento1Title: 'ความบางเมื่อกางออก',
-      bento1Desc: 'ตัวเครื่องไทเทเนียม CNC น้ำหนักเบาพกพาง่าย',
-      bento2Title: 'จอคู่ LTPO OLED',
-      bento2Desc: 'ตอบสนองระดับมิลลิวินาที สีดำสนิทคอนทราสต์สูง',
-      bento3Title: 'แบตเตอรี่กราฟีนคู่',
-      bento3Desc: 'ใช้งานต่อเนื่องยาวนาน ชาร์จไวเต็มใน 18 นาที',
-      bento4Title: 'Zero-Gap MagDock',
-      bento4Desc: 'คีย์บอร์ดแม่เหล็กถอดแยกได้พร้อมชาร์จไร้สาย',
+      checkNow: 'เช็กอัปเดต',
+      rtNewBuild: 'พบการอัปเดตเรียลไทม์ใหม่พร้อมใช้งาน',
+      rtApply: 'อัปเดตทันที',
+      duoHeroSub: 'จากจารึกยุคโบราณสู่คอมพิวเตอร์พับ 4 จอเชื่อมต่อสมบูรณ์แบบ พับเก็บง่ายและถอดรหัส AES-256',
+      duoXrayTitle: 'สถาปัตยกรรม 4 จอและซิลิคอนระดับโปร',
+      duoBentoTitle: 'เชื่อมทั้ง 4 จอเป็นหนึ่งเดียว และพับเก็บได้ภายในวินาทีเดียว',
+      bento1Title: 'ปีกจอคู่ + จอหลัก + ทัชเด็ค',
+      bento1Desc: 'กางออกเต็มตา 4 หน้าจอพร้อมกันและพับเก็บซ้อนทับกันอย่างกะทัดรัด',
+      bento2Title: 'LTPO OLED เชื่อมต่อไร้ดีเลย์',
+      bento2Desc: 'บัสความเร็วแสง 80Gbps แสดงผลประสานทั้ง 4 จออย่างลื่นไหล',
+      bento3Title: 'แบตเตอรี่กราฟีนความหนาแน่นสูง',
+      bento3Desc: 'พลังงานต่อเนื่องยาวนาน พร้อมระบบระบายความร้อนห้องไอ',
+      bento4Title: 'Zero-Trust Enclave + MagKeys',
+      bento4Desc: 'ถอดรหัสฮาร์ดแวร์อัตโนมัติพร้อมคีย์บอร์ดแม่เหล็กถอดแยก',
       warpTop: 'กลับขึ้นด้านบน',
       mcDiscTitle: 'หมายเหตุ:',
-      mcDiscBody: 'ผลงานนี้เป็นเว็บโต้ตอบแนวแฟนเมด ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Mojang Studios, Microsoft หรือผู้สร้างเกม Minecraft แต่อย่างใด',
-      mcDiscFooter: 'ข้อจำกัดความรับผิดชอบ: เว็บไซต์และแอปพลิเคชันนี้จัดทำขึ้นเพื่อการศึกษาและความบันเทิงเชิงสร้างสรรค์เท่านั้น ไม่มีส่วนเกี่ยวข้องกับ Mojang AB, Mojang Studios, Microsoft Corporation หรือทีมผู้สร้างเกม Minecraft อย่างเป็นทางการ',
-      mcChapters: [
-        { day: 'DAY 01', tag: 'DAWN SPAWN', title: 'รุ่งอรุณแรกในโลกบล็อก', desc: 'เริ่มต้นจากมือเปล่าท่ามกลางป่าใหญ่ เรียนรู้การสังเกตและการก้าวแรก' },
-        { day: 'DAY 02', tag: 'FIRST SHELTER', title: 'ค่ำคืนแรกใต้แสงคบเพลิง', desc: 'สร้างที่พักพิงและโต๊ะคราฟต์ด้วยความอดทน ก่อนความมืดจะมาเยือน' },
-        { day: 'DAY 24', tag: 'DEEP CAVERN', title: 'ถ้ำลึกและเพชรเม็ดแรก', desc: 'วางแผนขุดเจาะอย่างรอบคอบท่ามกลางลาวา เพื่อคว้าทรัพยากรล้ำค่า' },
-        { day: 'DAY 48', tag: 'NETHER GATE', title: 'ข้ามประตูนรก Nether', desc: 'กล้าเผชิญความท้าทายใหม่ในมิติอันตรายเพื่อตามหาเปลวไฟแห่ง End' },
-        { day: 'DAY 82', tag: 'THE END BOSS', title: 'ศึกตัดสินกับ Ender Dragon', desc: 'ทำลายคริสตัลฟื้นพลังและใช้ทุกประสบการณ์ที่สั่งสมมาเพื่อพิชิตมังกร' },
-        { day: 'DAY 100', tag: 'DRAGON DEFEATED', title: 'ผู้พิชิตมังกรและขอบฟ้าใหม่', desc: 'เมื่อมังกรสยบลง โลกบล็อกจึงกลายเป็นผืนผ้าใบแห่งความคิดสร้างสรรค์ไร้ขีดจำกัด' }
-      ],
-      mcLessonsTitle: 'Minecraft สอนอะไรเราบ้าง?',
-      mcLessonsSub: 'จากการเอาชีวิตรอดวันแรกจนถึงการพิชิตมังกรแห่งมิติ End ทุกก้าวในเกมสะท้อนบทเรียนชีวิตจริง',
-      les1Title: 'ความคิดสร้างสรรค์',
-      les1Desc: 'จากบล็อกเรียบง่ายสร้างเป็นบ้าน ปราสาท และระบบกลไกไร้ขีดจำกัด',
-      les2Title: 'ความอดทน',
-      les2Desc: 'การขุดหาเพชรและสะสมทรัพยากรทีละก้อนสอนให้ไม่เร่งรีบและรอคอยผลลัพธ์',
-      les3Title: 'การวางแผนและแก้ปัญหา',
-      les3Desc: 'เตรียมอาวุธ ยา และเส้นทางก่อนเปิดประตูสู่มิติ Nether และ The End',
-      les4Title: 'ความไม่ย่อท้อ',
-      les4Desc: 'แม้ทำของหล่นลาวาหรือพ่ายแพ้ ก็ยังลุกขึ้นมาเริ่มต้นใหม่ให้แกร่งกว่าเดิม',
-      les5Title: 'ความกล้าเผชิญอุปสรรค',
-      les5Desc: 'การทำลายคริสตัลและปราบ Ender Dragon คือการก้าวข้ามความกลัวของตัวเอง',
-      les6Title: 'จุดจบคือจุดเริ่มต้นใหม่',
-      les6Desc: 'เมื่อปราบมังกรสำเร็จ โลกไม่ได้จบลง แต่เปิดประตูสู่การสร้างสรรค์ที่ยิ่งใหญ่กว่าเดิม',
-      djPrompt: 'พิมพ์รัวๆ ได้ทุกปุ่มบนคีย์บอร์ด (ไทย/อังกฤษ) หรือแตะแผ่นด้านล่าง',
-      rcWarn: 'คำเตือน: ระบบไม่อนุญาตให้คลิกขวาหรือคัดลอกโครงสร้างหน้าเว็บ',
+      mcDiscBody: 'ผลงานนี้เป็นเว็บโต้ตอบแนวแฟนเมด ไม่มีส่วนเกี่ยวข้องกับ Mojang Studios, Microsoft, ผู้สร้าง Minecraft หรือผู้พัฒนา Create Mod',
+      mcLessonHdr: '💡 MINECRAFT สอนอะไรเราในฉากนี้?',
+      mcLessonsTitle: 'บทเรียนชีวิตจากการผจญภัยและสร้างกลไกใน Minecraft',
+      mcLessonsSub: 'ทุกฉากด้านบนสอดแทรกข้อคิดทั้ง 12 บทเรียนให้เห็นสดๆ ระหว่างเดินทาง',
+      mcDiscFooter: 'ข้อจำกัดความรับผิดชอบ: ผลงานนี้เป็นสื่อโต้ตอบแฟนเมดเพื่อการศึกษาและความคิดสร้างสรรค์เท่านั้น ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Mojang AB, Mojang Studios, Microsoft Corporation หรือทีมผู้สร้าง Create Mod แต่อย่างใด',
+      rcWarn: 'ห้ามคลิกขวา กดค้าง หรือคัดลอกโครงสร้างหน้าเว็บในทุกหน้า',
       extTitle: 'ตรวจพบ Chrome Extension ที่ปรับแต่งหน้าเว็บ',
       extDesc: 'กรุณาปิด Extension ที่สร้างเองหรือ Extension ปลดล็อกคลิกขวาในหน้า chrome://extensions แล้วโหลดหน้านี้อีกครั้ง',
       extCopy: 'คัดลอก chrome://extensions',
       extGuide: 'ดูวิธีปิด Extension',
-      extDismiss: 'รับทราบ'
+      extDismiss: 'รับทราบ',
+      museums: [
+        { badge: 'ARCHIVE 01 // 3200 BCE · MESOPOTAMIA', title: 'กระดานดินเหนียวและบานพับยุคโบราณ', desc: 'อารยธรรมโบราณสร้างแผ่นไม้พับสองหน้าสำหรับจดบันทึกและคำนวณ เป็นต้นกำเนิดแนวคิดคอมพิวเตอร์พับได้ในอีก 5,000 ปีต่อมา', artifact: 'Sumerian Folding Diptych', ratio: '1 Glyph / Min', link: 'Dual-Leaf Hinge Origin' },
+        { badge: 'ARCHIVE 02 // 1837 CE · INDUSTRIAL', title: 'เครื่องกลเฟืองทองเหลืองวิเคราะห์ข้อมูล', desc: 'การเชื่อมต่อกลไกเฟืองเข้าหากันอย่างแม่นยำเป็นรากฐานเดียวกับบานพับไทเทเนียม 4 จอที่ประสานมุมพับระดับมิลลิเมตร', artifact: 'Analytical Brass Gear', ratio: '60 Ops / Min', link: 'Precision Torque Synchro' },
+        { badge: 'ARCHIVE 03 // 1981–2026 · QUANTUM ERA', title: 'วิวัฒนาการสู่ยุคซิลิคอนและ AETHER QUAD', desc: 'จากหน้าจอเดี่ยวสู่ปีกจอ OLED คู่ซ้าย-ขวาที่กางออกเชื่อมต่อทั้ง 4 จอและพับเก็บใส่กระเป๋าได้ในพริบตา', artifact: 'AETHER 4-Display Bus', ratio: '40T Ops / Sec', link: '80 Gbps Quad Matrix' }
+      ],
+      duoStages: [
+        { tag: 'PAGE 02 // ANCIENT ARCHIVE', title: 'บันทึกยุคโบราณ: จุดเริ่มต้นของเครื่องพับ', desc: 'แนวคิดหน้าคู่พับเก็บได้ถือกำเนิดตั้งแต่สมัยเมโสโปเตเมีย' },
+        { tag: 'PAGE 03 // MECHANICAL HERITAGE', title: 'ยุคปฏิวัติกลไก: แม่นยำทุกรอบเฟือง', desc: 'วิวัฒนาการสู่บานพับไทเทเนียมเกรด 5 ที่ทนทานกว่า 500,000 ครั้ง' },
+        { tag: 'PAGE 04 // PRECISION UNLOCK', title: 'เปิดฝาเครื่องไทเทเนียมหลัก (0° → 115°)', desc: 'ปลุกจอ OLED 240Hz และเตรียมแผงเชื่อมต่อปีกจอซ้าย-ขวา' },
+        { tag: 'PAGE 05 // QUAD WINGS DEPLOY', title: 'กางปีกจอ OLED ซ้าย-ขวาเชื่อมต่อครบ 4 จอ', desc: 'ปีกจอ 165Hz ทั้งสองข้างคลี่ออกเชื่อมต่อเป็นระบบเดียว 180°' },
+        { tag: 'PAGE 06 // KERNEL SYNCHRONIZATION', title: 'ซิงค์เคอร์เนล AETHER OS ทั้ง 4 หน้าจอ', desc: 'ตรวจสอบความพร้อมบัสแสง 80Gbps ครบทั้ง Center, Left, Right และ Touch Deck' },
+        { tag: 'PAGE 07 // AES-256 DECRYPTION', title: 'ถอดรหัส Zero-Trust Enclave อัตโนมัติ', desc: 'ยืนยันคีย์ความปลอดภัยระดับฮาร์ดแวร์ก่อนเข้าสู่ระบบปฏิบัติการ' },
+        { tag: 'PAGE 08 // SYSTEM I: NEURAL CORE', title: 'ระบบ AETHER Neural Core Monitor', desc: 'แสดงผล 16 คอร์ประมวลผลและอุณหภูมิความเย็นแบบเรียลไทม์ทั้ง 4 จอ' },
+        { tag: 'PAGE 09 // SYSTEM II: QUAD STUDIO', title: 'ระบบ Quad Creative & 3D Workstation', desc: 'เรนเดอร์ 3D จอบน ไทม์ไลน์จอซ้าย คอนโทรลจอล่าง และ Telemetry จอขวา' },
+        { tag: 'PAGE 10 // SYSTEM III: SECURITY VAULT', title: 'ระบบ Security Vault ป้องกันการแทรกแซง', desc: 'แยกส่วนประมวลผลปลอดภัยระดับฮาร์ดแวร์สำหรับงานสำคัญ' },
+        { tag: 'PAGE 11 // MAG-KEYS DETACH', title: 'ถอดคีย์บอร์ดแม่เหล็กเพื่อโหมดสัมผัสเต็มตัว', desc: 'ปลดสลักแม่เหล็กเผยหน้าจอ Touch Deck จอล่างอย่างคล่องตัว' },
+        { tag: 'PAGE 12 // ORIGAMI COMPACT FOLD', title: 'พับเก็บทั้ง 4 จอให้บางเฉียบพกพาง่าย', desc: 'ปีกจอซ้าย-ขวาพับซ้อนแนบสนิทด้านหลังก่อนปิดฝาพกพาได้ทุกที่' },
+        { tag: 'PAGE 13 // ACOUSTIC & VAPOR LOCK', title: 'ล็อกบานพับอัตโนมัติพร้อมระบบสแตนด์บาย', desc: 'ตัวเครื่องล็อกพลังงานและพร้อมกางใช้งานใหม่ใน 0.3 วินาที' }
+      ],
+      mcChapters: [
+        { day: 'DAY 01', tag: 'DAWN SPAWN', su: '0 SU', title: 'รุ่งอรุณแรก — ก้าวสู่โลกแห่งบล็อก', desc: 'เริ่มต้นจากมือเปล่าท่ามกลางธรรมชาติ เพื่อเรียนรู้การพึ่งพาตัวเอง', lesTitle: '1. กล้าเริ่มต้นจากศูนย์', lesDesc: 'ทุกคนล้วนเริ่มจากมือเปล่า ความสำเร็จเริ่มจากการลงมือก้าวแรกอย่างตั้งใจ' },
+        { day: 'DAY 02', tag: 'FIRST NIGHT', su: '16 SU', title: 'ค่ำคืนแรก — จุดคบเพลิงสร้างที่พัก', desc: 'สร้างบ้านไม้หลังเล็กและจุดไฟป้องกันภัยก่อนพระอาทิตย์ลับขอบฟ้า', lesTitle: '2. การวางแผนรับมือความมืด', lesDesc: 'เตรียมความพร้อมล่วงหน้าก่อนปัญหาจะมาถึง คือกุญแจสำคัญของการอยู่รอด' },
+        { day: 'DAY 14', tag: 'DEEP CAVERN', su: '128 SU', title: 'ถ้ำลึก — ขุดค้นเพชรเม็ดแรก', desc: 'ค่อยๆ ขุดผ่านหินแกรนิตท่ามกลางธารลาวาเพื่อค้นพบแร่เพชรสีฟ้า', lesTitle: '3. ความอดทนรอคอยจังหวะ', lesDesc: 'สิ่งที่ล้ำค่าไม่ได้อยู่ที่ผิวดิน ต้องอาศัยความเพียรและการขุดค้นอย่างระมัดระวัง' },
+        { day: 'DAY 28', tag: 'WATERWHEEL MILL', su: '512 SU', title: 'กลไก Create — กังหันน้ำและชุดเฟือง', desc: 'ใช้กระแสน้ำตกหมุนกังหันไม้ ส่งแรงบิดผ่านเฟืองทองเหลืองเข้าสู่โรงสีอัตโนมัติ', lesTitle: '4. ใช้พลังธรรมชาติอย่างสร้างสรรค์', lesDesc: 'เปลี่ยนแรงไหลของน้ำให้กลายเป็นพลังงานสะอาดด้วยการออกแบบที่ชาญฉลาด' },
+        { day: 'DAY 42', tag: 'SKY WINDMILL', su: '2,048 SU', title: 'กังหันลมยักษ์ — แรงขับเคลื่อนเหนือทุ่งทอง', desc: 'สร้างใบพัดลมสูงเสียดฟ้าส่งพลังงานกลเลี้ยงทั้งหมู่บ้านและสายพานลำเลียง', lesTitle: '5. มองภาพใหญ่และต่อยอดระบบ', lesDesc: 'เมื่อระบบย่อยทำงานได้ดี การขยายสเกลให้ใหญ่ขึ้นจะช่วยผ่อนแรงทุกคนในทีม' },
+        { day: 'DAY 56', tag: 'BRASS CATHEDRAL', su: '8,192 SU', title: 'โรงงานทองเหลือง — แขนกลและหม้อต้มไอน้ำ', desc: 'เชื่อมหม้อต้มทองแดง สายพาน และแขนกลทองเหลืองผลิตชิ้นส่วนระดับสูงอัตโนมัติ', lesTitle: '6. วิศวกรรมและการแก้ปัญหาเป็นระบบ', lesDesc: 'งานซับซ้อนจะสำเร็จได้เมื่อเราแบ่งเป็นขั้นตอน เชื่อมต่อแต่ละฟันเฟืองให้ประสานกัน' },
+        { day: 'DAY 68', tag: 'STEAM EXPRESS', su: '16,384 SU', title: 'รถไฟไอน้ำ — ข้ามสะพานหินสู่แดนไกล', desc: 'วางรางรถไฟบนสะพานโค้งเหนือหุบเขา พาทรัพยากรข้ามภูมิประเทศอันกว้างใหญ่', lesTitle: '7. สร้างสะพานเชื่อมโอกาสใหม่', lesDesc: 'อย่าปล่อยให้ความไกลเป็นอุปสรรค การสร้างเส้นทางเชื่อมโยงเปิดโลกได้ไม่รู้จบ' },
+        { day: 'DAY 75', tag: 'NETHER GATE', su: '24,576 SU', title: 'ประตูนรก — รวบรวมพลังสู่ The End', desc: 'ก้าวข้ามประตูออบซิเดียนสีม่วง เก็บ Blaze Rod เพื่อเตรียมกุญแจสู่มิติสุดท้าย', lesTitle: '8. ความกล้าเผชิญความเสี่ยงที่คำนวณแล้ว', lesDesc: 'แม้ต้องเข้าสู่ดินแดนอันตราย หากเตรียมเกราะและแผนสำรองไว้ย่อมผ่านไปได้' },
+        { day: 'DAY 84', tag: 'ANCIENT STRONGHOLD', su: '32,768 SU', title: 'ปราการโบราณ — เปิดประตูมิติ End', desc: 'ตามแสง Eye of Ender ลงสู่ห้องโถงหินโบราณ วางดวงตาทั้ง 12 ดวงเข้ากรอบประตู', lesTitle: '9. ความละเอียดรอบคอบก่อนศึกใหญ่', lesDesc: 'ชิ้นส่วนเล็กๆ ทุกชิ้นล้วนสำคัญ ขาดไปเพียงหนึ่งดวงประตูสู่เป้าหมายก็ยังไม่เปิด' },
+        { day: 'DAY 92', tag: 'THE END BOSS', su: '65,536 SU', title: 'ศึกตัดสิน — ทำลายคริสตัลปราบมังกร', desc: 'ยิงธนูทำลาย End Crystal บนเสาออบซิเดียน และปราบ Ender Dragon บนเกาะลอยฟ้า', lesTitle: '10. ก้าวข้ามความกลัวและจัดการต้นตอปัญหา', lesDesc: 'การทำลายคริสตัลที่คอยฟื้นพลังมังกร สอนให้เราแก้ปัญหาที่ต้นเหตุก่อนเผชิญหน้า' },
+        { day: 'DAY 98', tag: 'DRAGON DEFEATED', su: '81,920 SU', title: 'ชัยชนะ — วิหารแสงบีคอนและ XP มหาศาล', desc: 'แสงชัยชนะสาดส่องปราสาทหินพร้อมน้ำพุคริสตัลแห่งรุ่งอรุณ', lesTitle: '11. ฉลองชัยชนะอย่างถ่อมตนและแบ่งปัน', lesDesc: 'ทุกก้าวที่อดทนฝ่าฟันมาได้ เปลี่ยนเป็นประสบการณ์ล้ำค่าให้พัฒนาตัวเองต่อไป' },
+        { day: 'DAY 100', tag: 'NEW WORLD SKY CITY', su: '131,072 SU', title: 'โลกใหม่ลอยฟ้า — สร้างสรรค์ไร้ขีดจำกัด', desc: 'ผสานจินตนาการกับกลไกเฟืองและเรือเหาะทองเหลืองเหนือหมู่เมฆ', lesTitle: '12. จุดจบคือจุดเริ่มต้นของการสร้างสรรค์', lesDesc: 'การพิชิตมังกรไม่ใช่จุดจบ แต่คือประตูสู่การสร้างโลกในฝันด้วยพลังความคิดของตัวเอง' }
+      ],
+      bookSpreads: [
+        { ey: 'CHAPTER I // 23:58:00', roman: 'MOVEMENT I', title: 'เข็มนาฬิกาสุดท้ายเหนือหอคอยดารา', text: 'ท่ามกลางหมอกเงินแห่งกาลเวลา เสียงเข็มนาฬิกาทองเหลืองยักษ์เริ่มเดินถอยหลังทุกจังหวะหัวใจ เตรียมปลุกตำนานบทใหม่ก่อนเสียงกลองศึกจะกึกก้อง', cue: '♪ Intro: Deep atmospheric synth & ticking clockwork' },
+        { ey: 'CHAPTER II // 23:59:10', roman: 'MOVEMENT II', title: 'จังหวะกลองแห่งหุบเขาออบซิเดียน', text: 'กลองไทโกะโบราณบนยอดผาสั่นสะเทือนท้องฟ้า สายเครื่องดนตรีค่อยๆ ไต่ระดับความตึงเครียดขณะพายุสายฟ้าสีชาดก่อตัวเหนือปราการมืด', cue: '♪ Build-up: Slow rhythmic taiko drums & rising tense strings' },
+        { ey: 'CHAPTER III // 23:59:35', roman: 'MOVEMENT III', title: 'การตื่นขึ้นของทัพอัศวินดารา', text: 'คำสาบานในหน้าสมุดเก่าเปล่งประกายทอง เมื่อเวลาเดินมาถึงเสี้ยววินาทีสุดท้ายก่อนที่ทั้งอาณาจักรจะปลดปล่อยพลังเต็มพิกัด', cue: '♪ Escalation: Heavy stereo percussion & brass anticipation' },
+        { ey: 'CHAPTER IV // 23:59:55', roman: 'MOVEMENT IV', title: 'เสียงแตรกัมปนาททะลุเมฆพายุ', text: 'คลื่นเสียงแตรทองเหลืองขนาดมหึมาปะทะพร้อมวงออร์เคสตราเต็มรูปแบบ ทลายกำแพงความมืดมิดในเสี้ยววินาทีแห่งโชคชะตา', cue: '♪ Drop: Massive brass braams & full orchestra' },
+        { ey: 'CHAPTER V // 00:00:00', roman: 'MOVEMENT V', title: 'คราสสุริยเทพเหนือมหาวิหารคริสตัล', text: 'สุริยุปราคาทองคำเบิกฟ้า เสียงประสานก้องกังวานพร้อมท่วงทำนองไวโอลินพุ่งทะยานสู่จุดสูงสุดของเรื่องราว', cue: '♪ Climax: Epic choir, soaring violin melody & explosive drums' },
+        { ey: 'EPILOGUE // AFTERMATH', roman: 'OUTRO', title: 'ความเงียบงันและเสียงสะท้อนนิรันดร์', text: 'เมื่อพายุสงบลงอย่างฉับพลัน เหลือเพียงความนิ่งสงบอันทรงพลังและแรงกระเพื่อมสุดท้ายของบทเพลงที่ไม่เคยเลือนหาย', cue: '♪ Outro: Sudden silence into a single deep bass boom' }
+      ],
+      finalActs: [
+        { tag: 'ACT I · DAWN CITADEL', ey: 'FINALE ACT 01 / 06', title: 'การตื่นขึ้นแห่งมหาวิหารฟ้า', desc: 'ลำแสงสีทองและครามพุ่งทะยานเหนือทะเลเมฆ เสียงแตร French Horn ขานรับอรุณรุ่งแรกแห่งอาณาจักรที่ตื่นจากนิทรา' },
+        { tag: 'ACT II · RUNIC BEACONS', ey: 'FINALE ACT 02 / 06', title: 'หอคอยศิลาเปล่งแสงสัญญาณ', desc: 'ไฟสัญญาณศักดิ์สิทธิ์สว่างไสวตลอดแนวเทือกเขา ประสานเสียงเครื่องสายที่พัดพาความหวังข้ามขอบฟ้า' },
+        { tag: 'ACT III · SKY ARMADA', ey: 'FINALE ACT 03 / 06', title: 'กองเรือเหาะทะยานผ่านม่านเมฆทอง', desc: 'เรือรบแห่งแสงและทองเหลืองไต่ระดับสู่ท้องฟ้าพร้อมจังหวะกลองศึกอันหนักแน่นและสง่างาม' },
+        { tag: 'ACT IV · SOVEREIGN CROWN', ey: 'FINALE ACT 04 / 06', title: 'ยอดปราการแห่งยุคใหม่', desc: 'จุดบรรจบของพลังแห่งเครื่องสายและแตรทองเหลือง สะท้อนความเป็นหนึ่งเดียวของดินแดนและกาลเวลา' },
+        { tag: 'ACT V · AURORA SKYLINE', ey: 'FINALE ACT 05 / 06', title: 'แสงเหนือและน้ำตกคริสตัล', desc: 'สายน้ำใสไหลผ่านสะพานหินอ่อนประดับแสงทองใต้ม่านออโรราสีมรกตและฟ้าคราม' },
+        { tag: 'ACT VI · ETERNAL HORIZON', ey: 'FINALE ACT 06 / 06', title: 'ขอบฟ้านิรันดร์แห่งอาณาจักรที่ตื่นแล้ว', desc: 'บทสรุปอันยิ่งใหญ่ของเรื่องราวทั้งหมด — สงบ งดงาม และพร้อมเปิดตำนานบทต่อไป' }
+      ]
     },
     en: {
-      navAuto: 'AUTO',
-      setSound: 'Sound',
+      setSound: 'Music & SFX (WAV)',
       soundOff: 'OFF',
       soundOn: 'ON',
       setVol: 'Volume',
       setAutoSpeed: 'Auto Speed',
       setLang: 'Language',
       setPerf: 'Graphics',
-      setApk: 'Download Android App (.apk)',
-      duoHeroSub: 'Foldable dual-screen laptop & phone hybrid. Scroll to explore the engineering.',
-      scrollCue: 'SCROLL TO EXPLORE',
-      duoStages: [
-        { tag: '01 // PRECISION HINGE', title: 'Seamless Titanium Hinge', desc: 'Unfolds smoothly from 0° to 112° dual 240Hz OLED' },
-        { tag: '02 // MAGDOCK DETACH', title: 'Detachable Magnetic Keyboard', desc: 'Glides forward to unlock the full lower touchscreen' },
-        { tag: '03 // DUO HYBRID MODE', title: 'Foldable Phone & Tent Mode', desc: 'Adapts effortlessly to every creative workflow' }
-      ],
-      duoXrayTitle: 'Pro Internal Silicon Architecture',
-      duoBentoTitle: 'Engineered for fluid zero-lag realism',
-      bento1Title: 'Thin Unfolded Profile',
-      bento1Desc: 'CNC Grade-5 titanium chassis built for portability',
-      bento2Title: 'Dual LTPO OLED',
-      bento2Desc: 'Instant millisecond response with infinite contrast',
-      bento3Title: 'Dual Graphene Battery',
-      bento3Desc: 'All-day endurance with 18-minute rapid charge',
-      bento4Title: 'Zero-Gap MagDock',
-      bento4Desc: 'Snap-on wireless magnetic keyboard deck',
+      checkNow: 'Check Update',
+      rtNewBuild: 'New real-time update ready',
+      rtApply: 'Update Now',
+      duoHeroSub: 'From ancient folding slates to an interconnected 4-screen titanium workstation with AES-256 enclave.',
+      duoXrayTitle: '4-Display Architecture & Neural Silicon',
+      duoBentoTitle: 'Four interconnected OLEDs that fold flat in seconds',
+      bento1Title: '4-Screen Origami Matrix',
+      bento1Desc: 'Dual side wing displays seamlessly hinged to the primary laptop & touch deck.',
+      bento2Title: 'Zero-Lag 80Gbps Optical Link',
+      bento2Desc: 'Instant frame synchronization across all four LTPO OLED panels.',
+      bento3Title: 'High-Density Graphene Battery',
+      bento3Desc: '48-hour endurance cooled silently by dual vapor chambers.',
+      bento4Title: 'Zero-Trust Enclave + MagKeys',
+      bento4Desc: 'Automatic AES-256 decryption paired with detachable magnetic keys.',
       warpTop: 'Back to Top',
       mcDiscTitle: 'Disclaimer:',
-      mcDiscBody: 'Unofficial interactive fan tribute. Not affiliated with or endorsed by Mojang Studios, Microsoft, or the creators of Minecraft.',
-      mcDiscFooter: 'Disclaimer: This interactive experience is an independent creative project and is NOT affiliated with Mojang AB, Mojang Studios, Microsoft Corporation, or the creators of Minecraft.',
-      mcChapters: [
-        { day: 'DAY 01', tag: 'DAWN SPAWN', title: 'First Dawn in a Block World', desc: 'Starting with empty hands in a vast forest, learning to observe and begin.' },
-        { day: 'DAY 02', tag: 'FIRST SHELTER', title: 'First Night Under Torchlight', desc: 'Building shelter and crafting tools with patience before darkness falls.' },
-        { day: 'DAY 24', tag: 'DEEP CAVERN', title: 'Deep Cavern & First Diamonds', desc: 'Careful planning beside flowing lava to earn rare resources.' },
-        { day: 'DAY 48', tag: 'NETHER GATE', title: 'Crossing the Nether Portal', desc: 'Finding courage to face perilous realms for Ender pearls and blaze rods.' },
-        { day: 'DAY 82', tag: 'THE END BOSS', title: 'Final Battle: Ender Dragon', desc: 'Shattering obsidian crystals and applying every skill to defeat the dragon.' },
-        { day: 'DAY 100', tag: 'DRAGON DEFEATED', title: 'Dragon Defeated & New Horizons', desc: 'The end of the dragon marks the beginning of limitless creative building.' }
-      ],
-      mcLessonsTitle: 'What Does Minecraft Teach Us?',
-      mcLessonsSub: 'From surviving Day 1 to defeating the Ender Dragon, every step mirrors real-life wisdom.',
-      les1Title: 'Creativity',
-      les1Desc: 'Turning simple blocks into castles, villages, and working machinery.',
-      les2Title: 'Patience',
-      les2Desc: 'Mining stone by stone teaches focus and steady long-term progress.',
-      les3Title: 'Planning & Problem Solving',
-      les3Desc: 'Preparing gear and strategy before stepping into the Nether and The End.',
-      les4Title: 'Resilience',
-      les4Desc: 'Even after losing everything to lava, you rebuild stronger than before.',
-      les5Title: 'Courage',
-      les5Desc: 'Facing the Ender Dragon teaches us to overcome fear step by step.',
-      les6Title: 'Endless Growth',
-      les6Desc: 'Beating the final boss does not end the world — it opens a brighter horizon.',
-      djPrompt: 'Smash ANY key on your keyboard (TH/EN) or tap pads below',
-      rcWarn: 'Warning: Right-click and inspecting page structure is discouraged.',
-      extTitle: 'Custom Chrome Extension Detected',
-      extDesc: 'Please disable custom or right-click extensions in chrome://extensions and reload this page.',
+      mcDiscBody: 'Unofficial fan tribute. Not affiliated with Mojang Studios, Microsoft, Minecraft creators, or Create mod authors.',
+      mcLessonHdr: '💡 What Minecraft Teaches Us Here:',
+      mcLessonsTitle: '12 Life Lessons Across the Voxel & Mechanical Journey',
+      mcLessonsSub: 'Every chapter above displays its live lesson directly inside the scene.',
+      mcDiscFooter: 'Disclaimer: Independent creative experience not affiliated with or endorsed by Mojang AB, Mojang Studios, Microsoft, or Create Mod authors.',
+      rcWarn: 'Right-click, long-press, and copying are disabled across all pages.',
+      extTitle: 'Browser Extension Modification Detected',
+      extDesc: 'Please disable custom or right-click override extensions in chrome://extensions and reload.',
       extCopy: 'Copy chrome://extensions',
-      extGuide: 'How to Disable',
+      extGuide: 'View Extension Guide',
       extDismiss: 'Dismiss'
     }
   };
 
+  // Fill English arrays cleanly by reusing structure if needed
+  I18N.en.museums = I18N.th.museums.map((m, i) => [
+    { badge: m.badge, title: 'Ancient Folding Tablets & Hinges', desc: 'Early civilizations crafted dual-leaf folding tablets—the distant ancestor of today’s multi-screen foldables.', artifact: m.artifact, ratio: m.ratio, link: m.link },
+    { badge: m.badge, title: 'Mechanical Brass Gearwork Era', desc: 'Interlocking precision gears inspired the zero-backlash micro-hinges uniting our 4-display titanium array.', artifact: m.artifact, ratio: m.ratio, link: m.link },
+    { badge: m.badge, title: 'Silicon to AETHER Quad Computing', desc: 'Expanding seamlessly from a compact slate to four synchronized OLED monitors anywhere you go.', artifact: m.artifact, ratio: m.ratio, link: m.link }
+  ][i]);
+  I18N.en.duoStages = I18N.th.duoStages.map((s, idx) => ({ tag: s.tag, title: ['Ancient Tablet Archive', 'Brass Gearwork Origin', 'Main Chassis Opens (115°)', 'Left & Right Wings Deploy (4 Screens)', '4-Display Kernel Sync', 'AES-256 Hardware Decryption', 'System I: Neural Core', 'System II: Quad 3D Studio', 'System III: Security Vault', 'Magnetic Keyboard Detach', 'Origami Compact Fold-Back', 'Standby & Acoustic Lock'][idx], desc: s.desc }));
+  I18N.en.mcChapters = I18N.th.mcChapters.map((c, idx) => ({ ...c, title: ['First Dawn — Gather Wood', 'First Night — Torchlight Shelter', 'Deep Cavern — First Diamonds', 'Create Mill — Waterwheel & Cogs', 'Sky Windmill — Golden Terraces', 'Brass Cathedral — Steam & Conveyors', 'Alpine Express — Steam Locomotive', 'Nether Gate — Blaze & Pearls', 'Stronghold — 12 Eyes of Ender', 'The End Boss — Ender Dragon', 'Sunrise Castle — Dragon Defeated', 'New World — Mechanical Sky City'][idx], lesTitle: ['1. Start With Courage', '2. Plan Before Nightfall', '3. Patience Digs Deep', '4. Harness Clean Force', '5. Scale Your Vision', '6. Systematic Engineering', '7. Build Bridges Far', '8. Calculated Risk', '9. Precision Matters', '10. Break Root Causes', '11. Humble Victory', '12. Endings Launch Beginnings'][idx] }));
+  I18N.en.bookSpreads = I18N.th.bookSpreads;
+  I18N.en.finalActs = I18N.th.finalActs;
+
   // =========================================================================
-  // 2. STATE & HELPERS
+  // 2. STATE & DOM REFERENCES
   // =========================================================================
+  const AUTO_SPEED_PX = { 0.5: 155, 1: 275, 2: 500 };
+  const MAX_USER_SCROLL_SPEED = 520; // Controlled smooth scroll governor cap (px/s)
+
   const state = {
     tab: 'duo',
     lang: 'th',
-    ecoMode: false,
     soundEnabled: false,
-    volume: 0.75,
+    volume: 0.82,
     autoScroll: false,
     autoSpeed: 1,
-    autoScrollPos: 0,
+    ecoMode: false,
     scrollY: 0,
     smoothScrollY: 0,
-    djGenre: 'house',
-    djBeatOn: false,
-    djEchoOn: true,
-    djFilterOn: false,
-    djCombo: 0,
-    djLastHitAt: 0,
-    djJogAngleL: 0,
-    djJogAngleR: 0,
-    djJogVelL: 0.4,
-    djJogVelR: 0.4,
-    lastDuoStage: -1,
-    lastMcChapter: -1,
-    extNotified: false
+    targetUserY: 0,
+    userScrollActive: false,
+    duoStageDone: { hinge: false, wings: false, boot: false, decrypt: false, mag: false },
+    mcPrevChap: -1,
+    lastTapAt: 0,
+    extNotified: false,
+    pendingServerReload: false
   };
 
-  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const smoothstep = (e0, e1, x) => {
-    const t = clamp((x - e0) / (e1 - e0), 0, 1);
-    return t * t * (3 - 2 * t);
-  };
-
-  function setupCanvas(canvas, w, h) {
-    const cap = state.ecoMode ? 1 : 2;
-    const dpr = Math.min(window.devicePixelRatio || 1, cap);
-    const tw = Math.max(1, Math.floor(w * dpr));
-    const th = Math.max(1, Math.floor(h * dpr));
-    if (canvas.width !== tw || canvas.height !== th) {
-      canvas.width = tw;
-      canvas.height = th;
-    }
-    const ctx = canvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return ctx;
-  }
-
-  // =========================================================================
-  // 3. FIXED WEB AUDIO ENGINE (AMBIENT + STUDIO DJ SYNTH + BEAT SEQUENCER)
-  // =========================================================================
-  const F_MINOR_PENTATONIC = [
-    174.61, 207.65, 233.08, 261.63, 311.13,
-    349.23, 415.30, 466.16, 523.25, 622.25,
-    698.46, 830.61, 932.33, 1046.50
-  ];
-
-  const GENRES = {
-    house: { bpm: 124, kick: [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hat: [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,1], bass: [1,0,0,1, 0,0,1,0, 1,0,0,1, 0,1,0,0] },
-    trap: { bpm: 140, kick: [1,0,0,0, 0,0,1,0, 0,0,1,0, 0,0,0,0], snare: [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0], hat: [1,1,1,1, 1,1,1,0, 1,1,1,1, 1,1,1,1], bass: [1,0,0,0, 0,0,1,0, 0,0,1,0, 0,1,0,0] },
-    synthwave: { bpm: 118, kick: [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,1,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1], bass: [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1] },
-    dnb: { bpm: 172, kick: [1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0], bass: [1,0,0,1, 0,0,1,0, 0,0,1,0, 0,1,0,0] }
-  };
-
-  const audio = {
-    ctx: null,
-    master: null,
-    comp: null,
-    analyser: null,
-    filter: null,
-    delay: null,
-    delayGain: null,
-    noiseBuffer: null,
-    ambientOscs: [],
-    ambientGain: null,
-    activeVoices: 0,
-    freqData: new Uint8Array(64),
-    seqTimer: null,
-    seqStep: 0,
-    nextNoteTime: 0,
-
-    ensure() {
-      try {
-        if (!this.ctx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return false;
-          this.ctx = new AC();
-          this.comp = this.ctx.createDynamicsCompressor();
-          this.comp.threshold.value = -14;
-          this.comp.ratio.value = 6;
-
-          this.filter = this.ctx.createBiquadFilter();
-          this.filter.type = 'lowpass';
-          this.filter.frequency.value = 18000;
-          this.filter.Q.value = 1.8;
-
-          this.master = this.ctx.createGain();
-          this.master.gain.value = state.volume;
-
-          this.analyser = this.ctx.createAnalyser();
-          this.analyser.fftSize = 128;
-          this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
-
-          this.delay = this.ctx.createDelay(1.0);
-          this.delay.delayTime.value = 0.24;
-          this.delayGain = this.ctx.createGain();
-          this.delayGain.gain.value = state.djEchoOn ? 0.28 : 0;
-          const fb = this.ctx.createGain();
-          fb.gain.value = 0.34;
-          this.delay.connect(fb);
-          fb.connect(this.delay);
-
-          this.filter.connect(this.comp);
-          this.filter.connect(this.delay);
-          this.delay.connect(this.delayGain);
-          this.delayGain.connect(this.comp);
-          this.comp.connect(this.master);
-          this.master.connect(this.analyser);
-          this.analyser.connect(this.ctx.destination);
-
-          // Pre-compute 0.35s white noise buffer for snares/hats/claps
-          const len = Math.floor(this.ctx.sampleRate * 0.35);
-          this.noiseBuffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-          const ch = this.noiseBuffer.getChannelData(0);
-          for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
-        }
-        if (this.ctx.state === 'suspended') {
-          this.ctx.resume().catch(() => {});
-        }
-        return true;
-      } catch {
-        return false;
-      }
-    },
-
-    setVolume(v) {
-      state.volume = v;
-      if (this.master && this.ctx) {
-        this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.03);
-      }
-    },
-
-    updateFx() {
-      if (!this.ctx) return;
-      const now = this.ctx.currentTime;
-      if (this.delayGain) {
-        this.delayGain.gain.setTargetAtTime(state.djEchoOn ? 0.28 : 0, now, 0.04);
-      }
-      if (this.filter) {
-        this.filter.frequency.setTargetAtTime(state.djFilterOn ? 950 : 18000, now, 0.06);
-      }
-    },
-
-    startAmbientForTab(tab) {
-      if (!state.soundEnabled || !this.ensure() || !this.ctx) return;
-      this.stopAmbient();
-      if (tab === 'dj') return; // Keep DJ tab punchy without background drone
-
-      const now = this.ctx.currentTime;
-      const amb = this.ctx.createGain();
-      amb.gain.setValueAtTime(0.0001, now);
-      amb.gain.linearRampToValueAtTime(0.08, now + 0.6);
-      amb.connect(this.filter);
-      this.ambientGain = amb;
-
-      const freqs = tab === 'mc' ? [130.81, 196.0, 261.63] : [110.0, 164.81, 220.0];
-      freqs.forEach((f, idx) => {
-        const osc = this.ctx.createOscillator();
-        osc.type = idx === 0 ? 'sine' : 'triangle';
-        osc.frequency.setValueAtTime(f, now);
-        osc.detune.setValueAtTime((idx - 1) * 6, now);
-        osc.connect(amb);
-        osc.start(now);
-        this.ambientOscs.push(osc);
-      });
-    },
-
-    stopAmbient() {
-      if (this.ambientGain && this.ctx) {
-        try {
-          const now = this.ctx.currentTime;
-          this.ambientGain.gain.cancelScheduledValues(now);
-          this.ambientGain.gain.linearRampToValueAtTime(0.0001, now + 0.2);
-        } catch {}
-      }
-      const oldOscs = this.ambientOscs;
-      this.ambientOscs = [];
-      setTimeout(() => {
-        oldOscs.forEach((o) => {
-          try { o.stop(); o.disconnect(); } catch {}
-        });
-      }, 240);
-    },
-
-    playWelcomeChime() {
-      if (!this.ensure() || !this.ctx) return;
-      [261.63, 329.63, 392.0, 523.25].forEach((f, idx) => {
-        this.playLead(f, this.ctx.currentTime + idx * 0.065, 0.35, 0.16);
-      });
-    },
-
-    playKick(time = null) {
-      if (!this.ensure() || !this.ctx || this.activeVoices > 16) return;
-      const t = time ?? this.ctx.currentTime;
-      this.activeVoices++;
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(145, t);
-      osc.frequency.exponentialRampToValueAtTime(42, t + 0.12);
-      gain.gain.setValueAtTime(0.85, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
-      osc.connect(gain);
-      gain.connect(this.comp);
-      osc.start(t);
-      osc.stop(t + 0.3);
-      osc.onended = () => { this.activeVoices = Math.max(0, this.activeVoices - 1); };
-    },
-
-    playSnare(time = null) {
-      if (!this.ensure() || !this.ctx || this.activeVoices > 16) return;
-      const t = time ?? this.ctx.currentTime;
-      this.activeVoices++;
-      const src = this.ctx.createBufferSource();
-      src.buffer = this.noiseBuffer;
-      const bp = this.ctx.createBiquadFilter();
-      bp.type = 'highpass';
-      bp.frequency.value = 1200;
-      const ng = this.ctx.createGain();
-      ng.gain.setValueAtTime(0.45, t);
-      ng.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
-      src.connect(bp);
-      bp.connect(ng);
-      ng.connect(this.filter);
-      src.start(t);
-      src.stop(t + 0.19);
-      src.onended = () => { this.activeVoices = Math.max(0, this.activeVoices - 1); };
-    },
-
-    playHat(time = null, open = false) {
-      if (!this.ensure() || !this.ctx || this.activeVoices > 16) return;
-      const t = time ?? this.ctx.currentTime;
-      this.activeVoices++;
-      const src = this.ctx.createBufferSource();
-      src.buffer = this.noiseBuffer;
-      const hp = this.ctx.createBiquadFilter();
-      hp.type = 'highpass';
-      hp.frequency.value = 6500;
-      const g = this.ctx.createGain();
-      g.gain.setValueAtTime(open ? 0.24 : 0.15, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + (open ? 0.22 : 0.055));
-      src.connect(hp);
-      hp.connect(g);
-      g.connect(this.filter);
-      src.start(t);
-      src.stop(t + (open ? 0.24 : 0.065));
-      src.onended = () => { this.activeVoices = Math.max(0, this.activeVoices - 1); };
-    },
-
-    playBass(freq = 87.31, time = null) {
-      if (!this.ensure() || !this.ctx || this.activeVoices > 16) return;
-      const t = time ?? this.ctx.currentTime;
-      this.activeVoices++;
-      const osc = this.ctx.createOscillator();
-      const lp = this.ctx.createBiquadFilter();
-      const g = this.ctx.createGain();
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(freq, t);
-      lp.type = 'lowpass';
-      lp.frequency.setValueAtTime(480, t);
-      lp.frequency.exponentialRampToValueAtTime(110, t + 0.18);
-      g.gain.setValueAtTime(0.36, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
-      osc.connect(lp);
-      lp.connect(g);
-      g.connect(this.comp);
-      osc.start(t);
-      osc.stop(t + 0.24);
-      osc.onended = () => { this.activeVoices = Math.max(0, this.activeVoices - 1); };
-    },
-
-    playLead(freq, time = null, dur = 0.28, vol = 0.26) {
-      if (!this.ensure() || !this.ctx || this.activeVoices > 16) return;
-      const t = time ?? this.ctx.currentTime;
-      this.activeVoices++;
-      const o1 = this.ctx.createOscillator();
-      const o2 = this.ctx.createOscillator();
-      const g = this.ctx.createGain();
-      o1.type = 'sawtooth';
-      o2.type = 'triangle';
-      o1.frequency.setValueAtTime(freq, t);
-      o2.frequency.setValueAtTime(freq * 1.005, t);
-      g.gain.setValueAtTime(0.001, t);
-      g.gain.linearRampToValueAtTime(vol, t + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      o1.connect(g);
-      o2.connect(g);
-      g.connect(this.filter);
-      o1.start(t);
-      o2.start(t);
-      o1.stop(t + dur + 0.02);
-      o2.stop(t + dur + 0.02);
-      o1.onended = () => { this.activeVoices = Math.max(0, this.activeVoices - 1); };
-    },
-
-    playLaser() {
-      if (!this.ensure() || !this.ctx || this.activeVoices > 16) return;
-      const t = this.ctx.currentTime;
-      this.activeVoices++;
-      const osc = this.ctx.createOscillator();
-      const g = this.ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(1400, t);
-      osc.frequency.exponentialRampToValueAtTime(160, t + 0.22);
-      g.gain.setValueAtTime(0.28, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.23);
-      osc.connect(g);
-      g.connect(this.filter);
-      osc.start(t);
-      osc.stop(t + 0.24);
-      osc.onended = () => { this.activeVoices = Math.max(0, this.activeVoices - 1); };
-    },
-
-    startBeatLoop() {
-      if (!this.ensure() || !this.ctx) return;
-      this.stopBeatLoop();
-      this.seqStep = 0;
-      this.nextNoteTime = this.ctx.currentTime + 0.04;
-      this.seqTimer = window.setInterval(() => {
-        if (!state.djBeatOn || !this.ctx) return;
-        const g = GENRES[state.djGenre];
-        const stepSec = 60 / g.bpm / 4;
-        while (this.nextNoteTime < this.ctx.currentTime + 0.12) {
-          const s = this.seqStep % 16;
-          if (g.kick[s]) {
-            this.playKick(this.nextNoteTime);
-            state.djJogVelL = 2.6;
-          }
-          if (g.snare[s]) {
-            this.playSnare(this.nextNoteTime);
-            state.djJogVelR = 2.6;
-          }
-          if (g.hat[s]) this.playHat(this.nextNoteTime, s === 15);
-          if (g.bass[s]) {
-            const bassNotes = [87.31, 87.31, 103.83, 116.54];
-            this.playBass(bassNotes[Math.floor(s / 4) % 4], this.nextNoteTime);
-          }
-          this.nextNoteTime += stepSec;
-          this.seqStep++;
-        }
-      }, 25);
-    },
-
-    stopBeatLoop() {
-      if (this.seqTimer) {
-        clearInterval(this.seqTimer);
-        this.seqTimer = null;
-      }
-    }
-  };
-
-  // =========================================================================
-  // 4. DOM REFERENCES & SETTINGS / TAB CONTROLLER
-  // =========================================================================
   const dom = {
+    body: document.body,
     scrollProgress: document.getElementById('scroll-progress'),
-    navTabs: Array.from(document.querySelectorAll('.nav-tab')),
+    rtBanner: document.getElementById('rt-update-banner'),
+    rtMsg: document.getElementById('rt-update-msg'),
+    btnRtApply: document.getElementById('btn-rt-apply'),
+    btnRtClose: document.getElementById('btn-rt-close'),
+
+    tabs: document.querySelectorAll('.nav-tab[data-tab-target]'),
     panels: {
       duo: document.getElementById('panel-duo'),
       mc: document.getElementById('panel-mc'),
-      dj: document.getElementById('panel-dj')
+      book: document.getElementById('panel-book'),
+      final: document.getElementById('panel-final')
     },
+
     btnAutoScroll: document.getElementById('btn-auto-scroll'),
+    btnTopSound: document.getElementById('btn-top-sound'),
+    topSoundIcon: document.getElementById('top-sound-icon'),
+    topSoundLabel: document.getElementById('top-sound-label'),
     btnSettings: document.getElementById('btn-settings'),
     settingsPopover: document.getElementById('settings-popover'),
     btnSound: document.getElementById('btn-sound'),
@@ -512,17 +195,47 @@
     btnLangEn: document.getElementById('btn-lang-en'),
     btnPerf60: document.getElementById('btn-perf-60'),
     btnPerfEco: document.getElementById('btn-perf-eco'),
-    settingsApkLink: document.getElementById('settings-apk-link'),
+    offlineBadge: document.getElementById('offline-badge'),
+    versionBadge: document.getElementById('version-badge'),
+    inputLanUrl: document.getElementById('input-lan-url'),
+    btnCheckRt: document.getElementById('btn-check-rt'),
+    syncStatusLine: document.getElementById('sync-status-line'),
 
-    // Duo Pro
+    // Tab 1: Duo Quad
     duoHeroAct: document.getElementById('duo-act-hero'),
     duoHeroImg: document.getElementById('duo-hero-img'),
     duoHeroCopy: document.getElementById('duo-hero-copy'),
     duoScrollCue: document.getElementById('duo-scroll-cue'),
     duoFoldAct: document.getElementById('duo-act-fold'),
-    duoCanvas: document.getElementById('duo-canvas'),
+    eraNodes: document.querySelectorAll('.era-node'),
+    museumExhibit: document.getElementById('duo-museum-exhibit'),
+    museumEraBadge: document.getElementById('museum-era-badge'),
+    museumEraTitle: document.getElementById('museum-era-title'),
+    museumEraDesc: document.getElementById('museum-era-desc'),
+    museumArtifact: document.getElementById('museum-artifact'),
+    museumRatio: document.getElementById('museum-ratio'),
+    museumLink: document.getElementById('museum-link'),
+    duoQuadRig: document.getElementById('duo-quad-rig'),
+    duoLid: document.getElementById('duo-lid'),
+    duoWingLeft: document.getElementById('duo-wing-left'),
+    duoWingRight: document.getElementById('duo-wing-right'),
+    wingLEra: document.getElementById('wing-l-era'),
+    wingRSec: document.getElementById('wing-r-sec'),
+    upperScreen: document.getElementById('upper-screen'),
+    osBootLayer: document.getElementById('os-boot-layer'),
+    osDesktopLayer: document.getElementById('os-desktop-layer'),
+    osActiveAppName: document.getElementById('os-active-app-name'),
+    osApps: document.querySelectorAll('.os-app'),
+    authRing: document.getElementById('auth-ring'),
+    authIcon: document.getElementById('auth-icon'),
+    authStatus: document.getElementById('auth-status'),
+    authBarFill: document.getElementById('auth-bar-fill'),
+    duoKeyboard: document.getElementById('duo-keyboard'),
+    duoPageVal: document.getElementById('duo-page-val'),
     duoHingeVal: document.getElementById('duo-hinge-val'),
-    duoFormVal: document.getElementById('duo-form-val'),
+    duoWingsVal: document.getElementById('duo-wings-val'),
+    duoSecVal: document.getElementById('duo-sec-val'),
+    duoOsVal: document.getElementById('duo-os-val'),
     duoStageTag: document.getElementById('duo-stage-tag'),
     duoStageTitle: document.getElementById('duo-stage-title'),
     duoStageDesc: document.getElementById('duo-stage-desc'),
@@ -530,12 +243,13 @@
     duoXrayImg: document.getElementById('duo-xray-img'),
     duoXrayCopy: document.getElementById('duo-xray-copy'),
 
-    // Minecraft
+    // Tab 2: Minecraft
     mcJourney: document.getElementById('mc-journey'),
-    mcScenes: Array.from(document.querySelectorAll('.mc-scene-img')),
-    mcFxCanvas: document.getElementById('mc-fx-canvas'),
+    mcScenes: document.querySelectorAll('.mc-scene-img'),
+    mcCanvas: document.getElementById('mc-fx-canvas'),
     mcDayLabel: document.getElementById('mc-day-label'),
     mcChapterTag: document.getElementById('mc-chapter-tag'),
+    mcSuVal: document.getElementById('mc-su-val'),
     mcXpLvl: document.getElementById('mc-xp-lvl'),
     mcXpFill: document.getElementById('mc-xp-fill'),
     mcBossWrap: document.getElementById('mc-boss-wrap'),
@@ -545,105 +259,341 @@
     mcStoryStep: document.getElementById('mc-story-step'),
     mcStoryTitle: document.getElementById('mc-story-title'),
     mcStoryDesc: document.getElementById('mc-story-desc'),
+    mcLessonTitle: document.getElementById('mc-lesson-title'),
+    mcLessonDesc: document.getElementById('mc-lesson-desc'),
+    mcLessonsSummary: document.getElementById('mc-lessons-summary'),
 
-    // DJ Deck
-    btnDjBeat: document.getElementById('btn-dj-beat'),
-    btnDjEcho: document.getElementById('btn-dj-echo'),
-    btnDjFilter: document.getElementById('btn-dj-filter'),
-    djBpmVal: document.getElementById('dj-bpm-val'),
-    djComboVal: document.getElementById('dj-combo-val'),
-    djJogL: document.getElementById('dj-jog-left'),
-    djJogR: document.getElementById('dj-jog-right'),
-    djSpectrum: document.getElementById('dj-spectrum'),
-    djLastHit: document.getElementById('dj-last-hit'),
-    djLaunchpad: document.getElementById('dj-launchpad'),
+    // Tab 3: Book
+    bookJourney: document.getElementById('book-journey'),
+    bookBgs: document.querySelectorAll('.book-bg-img'),
+    bookPlateImg: document.getElementById('book-plate-img'),
+    bookPlateRoman: document.getElementById('book-plate-roman'),
+    bookSpecCanvas: document.getElementById('book-spec-canvas'),
+    bookMovTag: document.getElementById('book-mov-tag'),
+    bookTimeVal: document.getElementById('book-time-val'),
+    btnBookPlay: document.getElementById('btn-book-play'),
+    bookChTag: document.getElementById('book-ch-tag'),
+    bookChTitle: document.getElementById('book-ch-title'),
+    bookChText: document.getElementById('book-ch-text'),
+    bookCueNote: document.getElementById('book-cue-note'),
+    bookPageNum: document.getElementById('book-page-num'),
+    audioBook: document.getElementById('audio-book'),
 
-    // Warnings
+    // Tab 4: Final
+    finalJourney: document.getElementById('final-journey'),
+    finalScenes: document.querySelectorAll('.final-scene-img'),
+    finalCanvas: document.getElementById('final-fx-canvas'),
+    finalActTag: document.getElementById('final-act-tag'),
+    finalTimeVal: document.getElementById('final-time-val'),
+    btnFinalPlay: document.getElementById('btn-final-play'),
+    finalEyebrow: document.getElementById('final-eyebrow'),
+    finalTitle: document.getElementById('final-title'),
+    finalDesc: document.getElementById('final-desc'),
+    finalDots: document.querySelectorAll('#final-dots i'),
+    audioFinal: document.getElementById('audio-final'),
+
+    // Protection
     toastWarning: document.getElementById('toast-warning'),
     extModal: document.getElementById('ext-warning-modal'),
     btnExtCopy: document.getElementById('btn-ext-copy'),
     btnExtDismiss: document.getElementById('btn-ext-dismiss')
   };
 
-  if (window.AndroidApp && dom.settingsApkLink) {
-    dom.settingsApkLink.style.display = 'none';
+  // =========================================================================
+  // 3. AUDIO ENGINE: MUSICAL SYNTH BGM + SFX + REAL WAV ROUTING
+  // =========================================================================
+  class AetherAudioEngine {
+    constructor() {
+      this.ctx = null;
+      this.master = null;
+      this.comp = null;
+      this.analyser = null;
+      this.freqData = new Uint8Array(64);
+      this.noiseBuf = null;
+      this.bgmTimer = null;
+      this.bgmStep = 0;
+      this.mediaRouted = false;
+    }
+
+    ensure() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      if (!this.ctx) {
+        this.ctx = new AC();
+        this.master = this.ctx.createGain();
+        this.master.gain.value = state.soundEnabled ? state.volume : 0.0001;
+
+        this.comp = this.ctx.createDynamicsCompressor();
+        this.comp.threshold.value = -14;
+        this.comp.ratio.value = 4;
+
+        this.analyser = this.ctx.createAnalyser();
+        this.analyser.fftSize = 128;
+        this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
+
+        this.master.connect(this.comp);
+        this.comp.connect(this.analyser);
+        this.analyser.connect(this.ctx.destination);
+
+        const len = Math.floor(this.ctx.sampleRate * 0.45);
+        this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const data = this.noiseBuf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+
+        this.routeHtmlAudio();
+      }
+      if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      return true;
+    }
+
+    routeHtmlAudio() {
+      if (this.mediaRouted || !this.ctx) return;
+      this.mediaRouted = true;
+      for (const el of [dom.audioBook, dom.audioFinal]) {
+        if (!el) continue;
+        try {
+          const src = this.ctx.createMediaElementSource(el);
+          src.connect(this.master);
+        } catch {
+          // Fallback uses element volume if cross-origin prevents WebAudio source
+        }
+      }
+    }
+
+    syncVolume() {
+      const v = state.soundEnabled ? state.volume : 0;
+      if (this.ctx && this.master) {
+        this.master.gain.setTargetAtTime(Math.max(0.0001, v), this.ctx.currentTime, 0.04);
+      }
+      if (dom.audioBook) dom.audioBook.volume = v;
+      if (dom.audioFinal) dom.audioFinal.volume = v;
+    }
+
+    syncTabAudio() {
+      if (!dom.audioBook || !dom.audioFinal) return;
+      if (this.bgmTimer) { clearInterval(this.bgmTimer); this.bgmTimer = null; }
+
+      if (state.tab !== 'book') dom.audioBook.pause();
+      if (state.tab !== 'final') dom.audioFinal.pause();
+
+      if (!state.soundEnabled) return;
+      this.ensure();
+
+      if (state.tab === 'book') {
+        dom.audioBook.play().catch(() => {});
+      } else if (state.tab === 'final') {
+        dom.audioFinal.play().catch(() => {});
+      } else {
+        this.startAmbientBgm();
+      }
+      this.updateTrackButtons();
+    }
+
+    updateTrackButtons() {
+      if (dom.btnBookPlay) {
+        const playing = dom.audioBook && !dom.audioBook.paused;
+        dom.btnBookPlay.textContent = playing ? '❚❚ PAUSE WAV' : '▶ PLAY WAV';
+      }
+      if (dom.btnFinalPlay) {
+        const playing = dom.audioFinal && !dom.audioFinal.paused;
+        dom.btnFinalPlay.textContent = playing ? '❚❚ PAUSE WAV' : '▶ PLAY WAV';
+      }
+    }
+
+    note(freq, dur, vol = 0.08, type = 'triangle', cutoff = 1800) {
+      if (!state.soundEnabled || !this.ensure()) return;
+      const t = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const flt = this.ctx.createBiquadFilter();
+      const g = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      flt.type = 'lowpass';
+      flt.frequency.setValueAtTime(cutoff, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(flt); flt.connect(g); g.connect(this.master);
+      osc.start(t); osc.stop(t + dur + 0.05);
+    }
+
+    startAmbientBgm() {
+      const duoChords = [[261.63, 329.63, 392.0, 493.88], [220.0, 261.63, 329.63, 392.0], [174.61, 220.0, 261.63, 349.23], [196.0, 246.94, 293.66, 392.0]];
+      const mcMel = [523.25, 493.88, 392.0, 329.63, 440.0, 392.0, 329.63, 261.63];
+      this.bgmTimer = window.setInterval(() => {
+        if (!state.soundEnabled || (state.tab !== 'duo' && state.tab !== 'mc')) return;
+        const bar = this.bgmStep++ % 8;
+        if (state.tab === 'duo') {
+          const ch = duoChords[Math.floor(bar / 2) % 4];
+          if (bar % 2 === 0) ch.forEach((f, i) => setTimeout(() => this.note(f, 1.35, 0.045, 'triangle', 1200), i * 32));
+        } else {
+          this.note(mcMel[bar], 1.1, 0.075, 'sine', 1600);
+          if (bar % 2 === 0) this.note(mcMel[bar] * 0.5, 1.3, 0.06, 'triangle', 750);
+        }
+      }, 720);
+    }
+
+    sfxUiClick() { this.note(740, 0.09, 0.06, 'sine', 2400); }
+    sfxWingDeploy() { [330, 440, 554.37, 659.25].forEach((f, i) => setTimeout(() => this.note(f, 0.28, 0.07, 'triangle', 2200), i * 45)); }
+    sfxBootChime() { [261.63, 392.0, 523.25].forEach((f, i) => setTimeout(() => this.note(f, 0.5, 0.08, 'sine', 1900), i * 85)); }
+    sfxDecryptOk() { this.note(523.25, 0.25, 0.09, 'sine', 2400); setTimeout(() => this.note(783.99, 0.45, 0.1, 'triangle', 2600), 90); }
+    sfxCogClack() { this.note(190, 0.08, 0.08, 'square', 650); setTimeout(() => this.note(260, 0.09, 0.06, 'triangle', 900), 55); }
+    sfxDragonRoar() { this.note(68, 0.9, 0.22, 'sawtooth', 290); }
+    sfxXpVictory() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => this.note(f, 0.55, 0.095, 'sine', 2600), i * 85)); }
   }
 
-  function applyLanguage(lang) {
-    state.lang = lang;
-    document.documentElement.lang = lang;
-    const dict = I18N[lang];
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const k = el.getAttribute('data-i18n');
-      if (k && dict[k]) el.textContent = dict[k];
-    });
-    dom.btnSound.textContent = state.soundEnabled ? dict.soundOn : dict.soundOff;
-    dom.btnLangTh.classList.toggle('is-active', lang === 'th');
-    dom.btnLangEn.classList.toggle('is-active', lang === 'en');
-    state.lastDuoStage = -1;
-    state.lastMcChapter = -1;
-  }
+  const audio = new AetherAudioEngine();
 
   function setSoundEnabled(on) {
-    state.soundEnabled = on;
-    dom.btnSound.classList.toggle('is-active', on);
-    dom.btnSound.setAttribute('aria-pressed', String(on));
-    dom.btnSound.textContent = on ? I18N[state.lang].soundOn : I18N[state.lang].soundOff;
-    if (on) {
-      audio.ensure();
-      audio.setVolume(state.volume);
-      audio.playWelcomeChime();
-      audio.startAmbientForTab(state.tab);
-    } else {
-      audio.stopAmbient();
-      if (state.djBeatOn) setDjBeat(false);
-    }
+    state.soundEnabled = Boolean(on);
+    if (state.soundEnabled) audio.ensure();
+    audio.syncVolume();
+    audio.syncTabAudio();
+
+    dom.btnTopSound.classList.toggle('is-active', state.soundEnabled);
+    dom.btnTopSound.setAttribute('aria-pressed', String(state.soundEnabled));
+    dom.topSoundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
+    dom.topSoundLabel.textContent = state.soundEnabled ? 'ON' : 'OFF';
+
+    dom.btnSound.classList.toggle('is-active', state.soundEnabled);
+    dom.btnSound.setAttribute('aria-pressed', String(state.soundEnabled));
+    dom.btnSound.textContent = state.soundEnabled ? I18N[state.lang].soundOn : I18N[state.lang].soundOff;
   }
 
-  function setAutoScroll(active) {
-    state.autoScroll = active;
-    if (active) {
-      state.autoScrollPos = window.scrollY || 0;
+  // =========================================================================
+  // 4. CONTROLLED SMOOTH SCROLL GOVERNOR (DESKTOP + MOBILE) & NAVIGATION
+  // =========================================================================
+  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smoothstep = (e0, e1, x) => {
+    const t = clamp((x - e0) / (e1 - e0), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+
+  function jumpScrollImmediate(y) {
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const clamped = clamp(y, 0, maxScroll);
+    state.userScrollActive = false;
+    state.targetUserY = clamped;
+    state.scrollY = clamped;
+    state.smoothScrollY = clamped;
+    window.scrollTo(0, clamped);
+  }
+  window.__aetherSetScroll = jumpScrollImmediate;
+
+  function setAutoScroll(on) {
+    state.autoScroll = Boolean(on);
+    if (state.autoScroll) {
+      state.userScrollActive = false;
+      state.targetUserY = window.scrollY || 0;
     }
-    dom.btnAutoScroll.classList.toggle('is-active', active);
-    dom.btnAutoScroll.setAttribute('aria-pressed', String(active));
+    dom.btnAutoScroll.classList.toggle('is-active', state.autoScroll);
+    dom.btnAutoScroll.setAttribute('aria-pressed', String(state.autoScroll));
   }
 
-  function switchTab(tabId) {
-    if (!dom.panels[tabId]) return;
-    state.tab = tabId;
-    document.body.setAttribute('data-tab', tabId);
+  function isInteractiveCtrl(target) {
+    return Boolean(target && target.closest && target.closest('header, aside, button, a, input, [role="dialog"]'));
+  }
 
-    dom.navTabs.forEach((t) => {
-      const active = t.getAttribute('data-tab-target') === tabId;
-      t.classList.toggle('is-active', active);
-      t.setAttribute('aria-selected', String(active));
+  // Desktop mouse wheel: clamp delta & guide to capped smooth speed
+  window.addEventListener('wheel', (e) => {
+    if (isInteractiveCtrl(e.target)) return;
+    e.preventDefault();
+    if (state.autoScroll) setAutoScroll(false);
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const cappedDelta = clamp(e.deltaY, -160, 160);
+    if (!state.userScrollActive) state.targetUserY = window.scrollY || 0;
+    state.targetUserY = clamp(state.targetUserY + cappedDelta, 0, maxScroll);
+    state.userScrollActive = true;
+  }, { passive: false });
+
+  // Mobile touch scroll governor & long-press right-click equivalent shield
+  let touchStartY = 0;
+  let touchLastY = 0;
+  let longPressTimer = null;
+  window.addEventListener('touchstart', (e) => {
+    if (isInteractiveCtrl(e.target) || e.touches.length !== 1) return;
+    touchStartY = e.touches[0].clientY;
+    touchLastY = touchStartY;
+    if (state.autoScroll) setAutoScroll(false);
+    clearTimeout(longPressTimer);
+    longPressTimer = window.setTimeout(() => showWarningToast(), 480);
+  }, { passive: true });
+
+  window.addEventListener('touchmove', (e) => {
+    clearTimeout(longPressTimer);
+    if (isInteractiveCtrl(e.target) || e.touches.length !== 1) return;
+    e.preventDefault();
+    const curY = e.touches[0].clientY;
+    const rawDelta = touchLastY - curY;
+    touchLastY = curY;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const capped = clamp(rawDelta * 1.15, -140, 140);
+    if (!state.userScrollActive) state.targetUserY = window.scrollY || 0;
+    state.targetUserY = clamp(state.targetUserY + capped, 0, maxScroll);
+    state.userScrollActive = true;
+  }, { passive: false });
+
+  window.addEventListener('touchend', () => clearTimeout(longPressTimer), { passive: true });
+  window.addEventListener('touchcancel', () => clearTimeout(longPressTimer), { passive: true });
+
+  function getSectionProgress(el) {
+    if (!el) return 0;
+    const r = el.getBoundingClientRect();
+    const span = Math.max(1, r.height - window.innerHeight);
+    return clamp(-r.top / span, 0, 1);
+  }
+
+  function switchTab(nextTab) {
+    if (!dom.panels[nextTab]) return;
+    setAutoScroll(false);
+    state.tab = nextTab;
+    dom.body.setAttribute('data-tab', nextTab);
+
+    dom.tabs.forEach((btn) => {
+      const active = btn.getAttribute('data-tab-target') === nextTab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
     });
 
     Object.entries(dom.panels).forEach(([k, panel]) => {
-      const active = k === tabId;
-      panel.hidden = !active;
-      panel.classList.toggle('is-active', active);
+      const show = k === nextTab;
+      panel.hidden = !show;
+      panel.classList.toggle('is-active', show);
     });
 
-    setAutoScroll(false);
-    dom.btnAutoScroll.style.display = tabId === 'dj' ? 'none' : 'inline-flex';
-    window.scrollTo(0, 0);
-    state.smoothScrollY = 0;
-    dom.scrollProgress.style.transform = 'scaleX(0)';
-
-    if (state.soundEnabled) {
-      audio.startAmbientForTab(tabId);
-    }
+    jumpScrollImmediate(0);
+    audio.syncTabAudio();
+    audio.sfxUiClick();
   }
 
-  dom.navTabs.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      switchTab(btn.getAttribute('data-tab-target'));
-    });
+  dom.tabs.forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab-target')));
   });
 
-  dom.btnAutoScroll.addEventListener('click', () => setAutoScroll(!state.autoScroll));
+  dom.btnTopSound.addEventListener('click', () => setSoundEnabled(!state.soundEnabled));
+  dom.btnSound.addEventListener('click', () => setSoundEnabled(!state.soundEnabled));
+  dom.btnAutoScroll.addEventListener('click', () => {
+    if (!state.autoScroll && !state.soundEnabled) setSoundEnabled(true);
+    setAutoScroll(!state.autoScroll);
+  });
+
+  if (dom.btnBookPlay) {
+    dom.btnBookPlay.addEventListener('click', () => {
+      if (!state.soundEnabled) setSoundEnabled(true);
+      else if (dom.audioBook.paused) dom.audioBook.play().catch(() => {});
+      else dom.audioBook.pause();
+      audio.updateTrackButtons();
+    });
+  }
+  if (dom.btnFinalPlay) {
+    dom.btnFinalPlay.addEventListener('click', () => {
+      if (!state.soundEnabled) setSoundEnabled(true);
+      else if (dom.audioFinal.paused) dom.audioFinal.play().catch(() => {});
+      else dom.audioFinal.pause();
+      audio.updateTrackButtons();
+    });
+  }
 
   dom.btnSettings.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -652,76 +602,80 @@
     dom.settingsPopover.setAttribute('aria-hidden', String(!open));
     dom.btnSettings.setAttribute('aria-expanded', String(open));
   });
-
   document.addEventListener('click', (e) => {
-    if (!dom.settingsPopover.contains(e.target) && e.target !== dom.btnSettings) {
+    if (dom.settingsPopover.classList.contains('is-open') && !dom.settingsPopover.contains(e.target) && e.target !== dom.btnSettings) {
       dom.settingsPopover.classList.remove('is-open');
       dom.settingsPopover.setAttribute('aria-hidden', 'true');
       dom.btnSettings.setAttribute('aria-expanded', 'false');
     }
   });
 
-  dom.btnSound.addEventListener('click', () => setSoundEnabled(!state.soundEnabled));
-  dom.sliderVolume.addEventListener('input', (e) => audio.setVolume(Number(e.target.value) / 100));
+  dom.sliderVolume.addEventListener('input', () => {
+    state.volume = Number(dom.sliderVolume.value) / 100;
+    audio.syncVolume();
+  });
 
   document.querySelectorAll('[data-auto-speed]').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-auto-speed]').forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
       state.autoSpeed = Number(btn.getAttribute('data-auto-speed')) || 1;
+      audio.sfxUiClick();
     });
   });
 
-  dom.btnLangTh.addEventListener('click', () => applyLanguage('th'));
-  dom.btnLangEn.addEventListener('click', () => applyLanguage('en'));
-  dom.btnPerf60.addEventListener('click', () => {
-    state.ecoMode = false;
-    dom.btnPerf60.classList.add('is-active');
-    dom.btnPerfEco.classList.remove('is-active');
-  });
-  dom.btnPerfEco.addEventListener('click', () => {
-    state.ecoMode = true;
-    dom.btnPerfEco.classList.add('is-active');
-    dom.btnPerf60.classList.remove('is-active');
-  });
+  function renderMcLessonsSummary(lang) {
+    if (!dom.mcLessonsSummary) return;
+    const chs = I18N[lang].mcChapters;
+    dom.mcLessonsSummary.innerHTML = '';
+    chs.forEach((c) => {
+      const card = document.createElement('article');
+      card.className = 'lesson-card glass-card';
+      const h = document.createElement('h3');
+      h.textContent = c.lesTitle;
+      const p = document.createElement('p');
+      p.textContent = c.lesDesc;
+      card.appendChild(h);
+      card.appendChild(p);
+      dom.mcLessonsSummary.appendChild(card);
+    });
+  }
 
+  function applyLanguage(lang) {
+    state.lang = lang === 'en' ? 'en' : 'th';
+    dom.btnLangTh.classList.toggle('is-active', state.lang === 'th');
+    dom.btnLangEn.classList.toggle('is-active', state.lang === 'en');
+    const dict = I18N[state.lang];
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    dom.btnSound.textContent = state.soundEnabled ? dict.soundOn : dict.soundOff;
+    renderMcLessonsSummary(state.lang);
+  }
+
+  dom.btnLangTh.addEventListener('click', () => { applyLanguage('th'); audio.sfxUiClick(); });
+  dom.btnLangEn.addEventListener('click', () => { applyLanguage('en'); audio.sfxUiClick(); });
+  dom.btnPerf60.addEventListener('click', () => { state.ecoMode = false; dom.btnPerf60.classList.add('is-active'); dom.btnPerfEco.classList.remove('is-active'); });
+  dom.btnPerfEco.addEventListener('click', () => { state.ecoMode = true; dom.btnPerfEco.classList.add('is-active'); dom.btnPerf60.classList.remove('is-active'); });
   document.querySelectorAll('[data-warp-top]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      setAutoScroll(false);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  });
-
-  // Pause auto-scroll gracefully on manual scroll
-  window.addEventListener('wheel', () => { if (state.autoScroll) setAutoScroll(false); }, { passive: true });
-  window.addEventListener('touchmove', () => { if (state.autoScroll) setAutoScroll(false); }, { passive: true });
-  window.addEventListener('keydown', (e) => {
-    if (state.autoScroll && ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', ' '].includes(e.key)) {
-      setAutoScroll(false);
-    }
+    btn.addEventListener('click', () => { setAutoScroll(false); jumpScrollImmediate(0); audio.sfxUiClick(); });
   });
 
   // =========================================================================
-  // 5. NON-BLOCKING RIGHT-CLICK TOAST & EXTENSION DETECTOR
+  // 5. STRICT RIGHT-CLICK BLOCKING + DEVTOOLS GUARD + EXTENSION DETECTOR
   // =========================================================================
   let toastTimer = null;
   function showWarningToast() {
     dom.toastWarning.classList.add('is-visible');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => {
-      dom.toastWarning.classList.remove('is-visible');
-    }, 3400);
+    clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => dom.toastWarning.classList.remove('is-visible'), 3200);
   }
 
   function isExtensionUrl(url) {
     if (!url || typeof url !== 'string') return false;
     const u = url.trim().toLowerCase();
-    return (
-      u.startsWith('chrome-extension://') ||
-      u.startsWith('moz-extension://') ||
-      u.startsWith('edge-extension://') ||
-      u.startsWith('safari-extension://')
-    );
+    return u.startsWith('chrome-extension://') || u.startsWith('moz-extension://') || u.startsWith('edge-extension://');
   }
 
   function triggerExtensionNotice() {
@@ -732,19 +686,45 @@
   }
 
   function initProtection() {
-    // Allow right-click without closing/blocking the site, show a clean warning toast
-    window.addEventListener('contextmenu', () => {
+    window.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       showWarningToast();
+    }, { capture: true });
+
+    window.addEventListener('selectstart', (e) => { if (!isInteractiveCtrl(e.target)) e.preventDefault(); }, { capture: true });
+    window.addEventListener('dragstart', (e) => e.preventDefault(), { capture: true });
+    window.addEventListener('copy', (e) => { if (!isInteractiveCtrl(e.target)) { e.preventDefault(); showWarningToast(); } }, { capture: true });
+
+    window.addEventListener('keydown', (e) => {
+      const k = (e.key || '').toUpperCase();
+      if (k === 'F12' || (e.ctrlKey && e.shiftKey && (k === 'I' || k === 'J' || k === 'C')) || (e.ctrlKey && k === 'U')) {
+        e.preventDefault();
+        showWarningToast();
+        return;
+      }
+      if (['PageDown', 'PageUp', ' ', 'Home', 'End', 'ArrowDown', 'ArrowUp'].includes(e.key) && !isInteractiveCtrl(e.target)) {
+        e.preventDefault();
+        if (state.autoScroll) setAutoScroll(false);
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        let step = 0;
+        if (e.key === 'ArrowDown') step = 120;
+        else if (e.key === 'ArrowUp') step = -120;
+        else if (e.key === 'PageDown' || e.key === ' ') step = 340;
+        else if (e.key === 'PageUp') step = -340;
+        else if (e.key === 'Home') step = -maxScroll;
+        else if (e.key === 'End') step = maxScroll;
+        if (!state.userScrollActive) state.targetUserY = window.scrollY || 0;
+        state.targetUserY = clamp(state.targetUserY + step, 0, maxScroll);
+        state.userScrollActive = true;
+      }
     }, { capture: true });
 
     dom.btnExtCopy.addEventListener('click', () => {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText('chrome://extensions').then(() => {
-          dom.btnExtCopy.textContent = '✓ chrome://extensions';
-        }).catch(() => {});
+        navigator.clipboard.writeText('chrome://extensions').then(() => { dom.btnExtCopy.textContent = '✓ chrome://extensions'; }).catch(() => {});
       }
     });
-
     dom.btnExtDismiss.addEventListener('click', () => {
       dom.extModal.classList.remove('is-open');
       dom.extModal.setAttribute('aria-hidden', 'true');
@@ -755,515 +735,444 @@
         for (const node of m.addedNodes) {
           if (node.nodeType !== 1) continue;
           const src = node.getAttribute && (node.getAttribute('src') || node.getAttribute('href') || '');
-          if (isExtensionUrl(src)) {
-            triggerExtensionNotice();
-            return;
-          }
-          if (node.querySelectorAll) {
-            const found = node.querySelectorAll('[src^="chrome-extension://"], [href^="chrome-extension://"], [src^="moz-extension://"]');
-            if (found.length > 0) {
-              triggerExtensionNotice();
-              return;
-            }
-          }
+          if (isExtensionUrl(src)) { triggerExtensionNotice(); return; }
         }
       }
     });
     obs.observe(document.documentElement, { childList: true, subtree: true });
-
-    window.setInterval(() => {
-      if (state.extNotified) return;
-      try {
-        const res = performance.getEntriesByType('resource');
-        for (let i = 0; i < res.length; i++) {
-          if (isExtensionUrl(res[i].name)) {
-            triggerExtensionNotice();
-            return;
-          }
-        }
-      } catch {}
-    }, 2500);
   }
 
   // =========================================================================
-  // 6. TAB 1: REALISTIC 3D FOLDABLE DUO PRO RENDERER
+  // 6. TAB 1: 15-PAGE DUO QUAD (GEMINI EXHIBIT + 4-SCREEN FOLDABLE PC)
   // =========================================================================
-  function getSectionProgress(el) {
-    const rect = el.getBoundingClientRect();
-    const span = Math.max(1, el.offsetHeight - window.innerHeight);
-    return clamp(-rect.top / span, 0, 1);
-  }
+  const OS_APP_TITLES = ['NEURAL CORE MONITOR', 'QUAD 3D STUDIO', 'SECURITY ENCLAVE'];
 
-  function drawIsoQuad(ctx, pts, fill, stroke = null) {
-    ctx.beginPath();
-    ctx.moveTo(pts[0].x, pts[0].y);
-    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
-    ctx.closePath();
-    if (fill) {
-      ctx.fillStyle = fill;
-      ctx.fill();
-    }
-    if (stroke) {
-      ctx.strokeStyle = stroke;
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-    }
-  }
-
-  function renderDuoTab(t) {
-    // Act 1: Hero image scale & spotlight fade
+  function renderDuoTab() {
     const p1 = getSectionProgress(dom.duoHeroAct);
     dom.duoHeroImg.style.transform = `scale(${(1 + p1 * 0.16).toFixed(3)})`;
     dom.duoHeroCopy.style.opacity = clamp(1 - p1 * 1.5, 0, 1).toFixed(3);
     dom.duoHeroCopy.style.transform = `translate3d(0, ${(-p1 * 48).toFixed(1)}px, 0)`;
     dom.duoScrollCue.style.opacity = clamp(1 - p1 * 3, 0, 1).toFixed(3);
 
-    // Act 2: Realistic 3D Metallic Foldable Dual-Screen Laptop/Phone
     const p2 = getSectionProgress(dom.duoFoldAct);
-    const rect = dom.duoCanvas.getBoundingClientRect();
-    if (rect.width > 10 && rect.height > 10) {
-      const ctx = setupCanvas(dom.duoCanvas, rect.width, rect.height);
-      const w = rect.width;
-      const h = rect.height;
-      ctx.clearRect(0, 0, w, h);
+    const dict = I18N[state.lang];
 
-      const openProg = smoothstep(0.02, 0.36, p2);
-      const detachProg = smoothstep(0.38, 0.68, p2);
-      const tentProg = smoothstep(0.70, 0.96, p2);
+    // Map p2 (0..1) across Pages 2..13 (12 stages inside fold act)
+    const stageIdx = clamp(Math.floor(p2 * 11.99), 0, 11);
+    const pageNum = stageIdx + 2; // 02 .. 13
+    dom.duoPageVal.textContent = `${String(pageNum).padStart(2, '0')} / 15`;
 
-      const hingeDeg = Math.round(openProg * 112 + tentProg * 48);
-      dom.duoHingeVal.textContent = `${hingeDeg}°`;
-      dom.duoFormVal.textContent = p2 < 0.35 ? 'LAPTOP' : p2 < 0.70 ? 'DUAL OLED' : 'FOLD HYBRID';
+    const eraIdx = p2 < 0.08 ? 0 : p2 < 0.16 ? 1 : p2 < 0.25 ? 2 : 3;
+    dom.eraNodes.forEach((n, idx) => n.classList.toggle('is-active', idx === eraIdx));
+    if (dom.wingLEra) dom.wingLEra.textContent = ['3200 BCE', '1837 CE', '1981 CE', '2026 QUAD'][eraIdx];
 
-      const stageIdx = p2 < 0.36 ? 0 : p2 < 0.70 ? 1 : 2;
-      if (stageIdx !== state.lastDuoStage) {
-        state.lastDuoStage = stageIdx;
-        const st = I18N[state.lang].duoStages[stageIdx];
-        dom.duoStageTag.textContent = st.tag;
-        dom.duoStageTitle.textContent = st.title;
-        dom.duoStageDesc.textContent = st.desc;
-      }
-
-      // 3D Camera projection for brushed titanium chassis
-      const yaw = -0.35 + p2 * 0.75 + Math.sin(t * 0.6) * 0.04;
-      const pitch = 0.58 - tentProg * 0.28;
-      const devW = Math.min(w, h) * 0.44;
-      const devD = devW * 0.66;
-      const fov = 900;
-      const cx = w * 0.5;
-      const cy = h * 0.52;
-
-      const proj = (x, y, z) => {
-        // Rotate Y then X
-        const cy1 = Math.cos(yaw), sy1 = Math.sin(yaw);
-        const x1 = x * cy1 + z * sy1;
-        const z1 = -x * sy1 + z * cy1;
-        const cx1 = Math.cos(pitch), sx1 = Math.sin(pitch);
-        const y2 = y * cx1 - z1 * sx1;
-        const z2 = y * sx1 + z1 * cx1;
-        const sc = fov / Math.max(120, fov - z2);
-        return { x: cx + x1 * sc, y: cy + y2 * sc };
-      };
-
-      // Subtle studio floor shadow
-      const sh = ctx.createRadialGradient(cx, cy + devD * 0.55, 10, cx, cy + devD * 0.55, devW * 0.95);
-      sh.addColorStop(0, 'rgba(34, 211, 238, 0.16)');
-      sh.addColorStop(1, 'rgba(4, 5, 9, 0)');
-      ctx.fillStyle = sh;
-      ctx.fillRect(0, 0, w, h);
-
-      // Base lower chassis + lower OLED screen
-      const basePts = [
-        proj(-devW * 0.5, 0, 0),
-        proj(devW * 0.5, 0, 0),
-        proj(devW * 0.5, 0, devD),
-        proj(-devW * 0.5, 0, devD)
-      ];
-      const baseGrad = ctx.createLinearGradient(basePts[0].x, basePts[0].y, basePts[2].x, basePts[2].y);
-      baseGrad.addColorStop(0, '#475569');
-      baseGrad.addColorStop(0.5, '#1e293b');
-      baseGrad.addColorStop(1, '#0f172a');
-      drawIsoQuad(ctx, basePts, baseGrad, 'rgba(226, 232, 240, 0.35)');
-
-      // Lower glowing OLED display inside base
-      const m = 0.08;
-      const lowerScr = [
-        proj(-devW * (0.5 - m), -1, devD * m),
-        proj(devW * (0.5 - m), -1, devD * m),
-        proj(devW * (0.5 - m), -1, devD * (1 - m)),
-        proj(-devW * (0.5 - m), -1, devD * (1 - m))
-      ];
-      const scrGrad = ctx.createLinearGradient(lowerScr[0].x, lowerScr[0].y, lowerScr[2].x, lowerScr[2].y);
-      scrGrad.addColorStop(0, `rgba(34, 211, 238, ${0.25 + openProg * 0.55})`);
-      scrGrad.addColorStop(0.6, `rgba(99, 102, 241, ${0.25 + openProg * 0.55})`);
-      scrGrad.addColorStop(1, '#020617');
-      drawIsoQuad(ctx, lowerScr, scrGrad, 'rgba(34, 211, 238, 0.55)');
-
-      // Detachable Magnetic Keyboard sliding forward/up
-      const kbY = -4 - detachProg * 36;
-      const kbZ = devD * (0.04 + detachProg * 0.85);
-      const kbAlpha = clamp(1 - smoothstep(0.62, 0.78, p2), 0, 1);
-      if (kbAlpha > 0.02) {
-        ctx.save();
-        ctx.globalAlpha = kbAlpha;
-        const kbPts = [
-          proj(-devW * 0.46, kbY, kbZ),
-          proj(devW * 0.46, kbY, kbZ),
-          proj(devW * 0.46, kbY, kbZ + devD * 0.84),
-          proj(-devW * 0.46, kbY, kbZ + devD * 0.84)
-        ];
-        drawIsoQuad(ctx, kbPts, 'rgba(15, 23, 42, 0.94)', 'rgba(148, 163, 184, 0.45)');
-        ctx.restore();
-      }
-
-      // Upper foldable Titanium lid rotating around hinge z = 0
-      const lidAngle = openProg * 1.92; // ~110 deg
-      const lidY = -Math.sin(lidAngle) * devD;
-      const lidZ = Math.cos(lidAngle) * devD;
-      const lidPts = [
-        proj(-devW * 0.5, 0, 0),
-        proj(devW * 0.5, 0, 0),
-        proj(devW * 0.5, lidY, lidZ),
-        proj(-devW * 0.5, lidY, lidZ)
-      ];
-      const lidGrad = ctx.createLinearGradient(lidPts[0].x, lidPts[0].y, lidPts[2].x, lidPts[2].y);
-      lidGrad.addColorStop(0, '#64748b');
-      lidGrad.addColorStop(0.5, '#334155');
-      lidGrad.addColorStop(1, '#0f172a');
-      drawIsoQuad(ctx, lidPts, lidGrad, 'rgba(241, 245, 249, 0.45)');
-
-      // Upper OLED display
-      if (openProg > 0.08) {
-        const upScr = [
-          proj(-devW * (0.5 - m), lidY * 0.06, lidZ * 0.06),
-          proj(devW * (0.5 - m), lidY * 0.06, lidZ * 0.06),
-          proj(devW * (0.5 - m), lidY * 0.94, lidZ * 0.94),
-          proj(-devW * (0.5 - m), lidY * 0.94, lidZ * 0.94)
-        ];
-        const upGrad = ctx.createLinearGradient(upScr[0].x, upScr[0].y, upScr[2].x, upScr[2].y);
-        upGrad.addColorStop(0, '#0ea5e9');
-        upGrad.addColorStop(0.55, '#6366f1');
-        upGrad.addColorStop(1, '#090d16');
-        drawIsoQuad(ctx, upScr, upGrad, 'rgba(34, 211, 238, 0.75)');
-      }
-
-      // Precision titanium hinge bar
-      const hL = proj(-devW * 0.48, 0, 0);
-      const hR = proj(devW * 0.48, 0, 0);
-      ctx.strokeStyle = '#cbd5e1';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(hL.x, hL.y);
-      ctx.lineTo(hR.x, hR.y);
-      ctx.stroke();
+    // Pages 2-3 (p2 < 0.165): Show Gemini Ancient History Museum Exhibit card
+    const showMuseum = p2 < 0.165;
+    dom.museumExhibit.classList.toggle('is-hidden', !showMuseum);
+    if (showMuseum) {
+      const mIdx = p2 < 0.08 ? 0 : p2 < 0.13 ? 1 : 2;
+      const m = dict.museums[mIdx];
+      dom.museumEraBadge.textContent = m.badge;
+      dom.museumEraTitle.textContent = m.title;
+      dom.museumEraDesc.textContent = m.desc;
+      dom.museumArtifact.textContent = m.artifact;
+      dom.museumRatio.textContent = m.ratio;
+      dom.museumLink.textContent = m.link;
     }
 
-    // Act 3: Internal X-Ray image parallax
+    // 4-Screen Origami Hardware Choreography (p2: 0.16 -> 1.0)
+    const unfoldMain = smoothstep(0.16, 0.27, p2);
+    const foldBack = smoothstep(0.84, 0.97, p2);
+    const openFrac = unfoldMain * (1 - foldBack * 0.92);
+
+    const lidRot = -86 + openFrac * 86;
+    dom.duoLid.style.transform = `rotateX(${lidRot.toFixed(2)}deg)`;
+    dom.duoHingeVal.textContent = `${Math.round(openFrac * 115)}°`;
+
+    // Left & Right Connected Wing OLEDs deploy smoothly after main lid opens, then fold back cleanly!
+    const wingDeploy = smoothstep(0.26, 0.38, p2) * (1 - smoothstep(0.81, 0.90, p2));
+    const wingAngle = 150 * (1 - wingDeploy); // 150deg folded behind -> 0deg flat panoramic 4-screen!
+    dom.duoWingLeft.style.transform = `rotateY(${wingAngle.toFixed(1)}deg)`;
+    dom.duoWingRight.style.transform = `rotateY(${(-wingAngle).toFixed(1)}deg)`;
+    const wingVis = clamp(wingDeploy * 1.4, 0, 1).toFixed(2);
+    dom.duoWingLeft.style.opacity = wingVis;
+    dom.duoWingRight.style.opacity = wingVis;
+    dom.duoWingsVal.textContent = wingDeploy > 0.85 ? '4-SCREEN ON' : wingDeploy > 0.1 ? 'DEPLOYING' : 'FOLDED';
+
+    if (wingDeploy > 0.4 && !state.duoStageDone.wings) {
+      state.duoStageDone.wings = true;
+      audio.sfxWingDeploy();
+    } else if (wingDeploy < 0.08) {
+      state.duoStageDone.wings = false;
+    }
+
+    // Boot & AES-256 Decryption
+    const screenOn = p2 >= 0.34 && foldBack < 0.6;
+    dom.upperScreen.classList.toggle('is-on', screenOn);
+    if (screenOn && !state.duoStageDone.boot) {
+      state.duoStageDone.boot = true;
+      audio.sfxBootChime();
+    } else if (!screenOn) {
+      state.duoStageDone.boot = false;
+    }
+
+    const authProg = smoothstep(0.38, 0.50, p2);
+    dom.authBarFill.style.transform = `scaleX(${authProg.toFixed(3)})`;
+    const unlocked = p2 >= 0.49;
+    dom.authRing.classList.toggle('is-unlocked', unlocked);
+    dom.authIcon.textContent = unlocked ? '🔓' : '🔒';
+    dom.authStatus.textContent = unlocked ? 'AES-256 VERIFIED · ACCESS GRANTED' : `DECRYPTING ${Math.round(authProg * 100)}%`;
+    dom.duoSecVal.textContent = unlocked ? 'UNLOCKED ✓' : 'ENCRYPTED';
+    if (dom.wingRSec) dom.wingRSec.textContent = unlocked ? 'VERIFIED ✓' : 'SEALED';
+
+    if (unlocked && !state.duoStageDone.decrypt) {
+      state.duoStageDone.decrypt = true;
+      audio.sfxDecryptOk();
+    } else if (!unlocked) {
+      state.duoStageDone.decrypt = false;
+    }
+
+    const osVisible = p2 >= 0.51 && foldBack < 0.55;
+    dom.osBootLayer.style.opacity = osVisible ? '0' : '1';
+    dom.osDesktopLayer.classList.toggle('is-visible', osVisible);
+    const appIdx = p2 < 0.62 ? 0 : p2 < 0.72 ? 1 : 2;
+    dom.duoOsVal.textContent = osVisible ? (wingDeploy > 0.5 ? 'QUAD OS' : 'DUO OS') : screenOn ? 'BIOS' : 'STANDBY';
+    dom.osActiveAppName.textContent = OS_APP_TITLES[appIdx];
+    dom.osApps.forEach((el, idx) => el.classList.toggle('is-visible', idx === appIdx));
+
+    // Detachable Magnetic Keyboard (Pages 10-11, re-attaches smoothly when folding)
+    const magOut = smoothstep(0.74, 0.82, p2) * (1 - foldBack);
+    dom.duoKeyboard.style.transform = `translate3d(0, ${(magOut * 40).toFixed(1)}px, ${(magOut * 85).toFixed(1)}px)`;
+    dom.duoKeyboard.style.opacity = clamp(1 - magOut * 1.15, 0, 1).toFixed(3);
+    if (magOut > 0.35 && !state.duoStageDone.mag) {
+      state.duoStageDone.mag = true;
+      audio.sfxUiClick();
+    } else if (magOut < 0.08) {
+      state.duoStageDone.mag = false;
+    }
+
+    const rigScale = (0.9 + openFrac * 0.14) * (wingDeploy > 0.4 ? 0.92 : 1.0);
+    dom.duoQuadRig.style.transform = `scale(${rigScale.toFixed(3)}) rotateY(${(-6 + p2 * 12).toFixed(2)}deg)`;
+
+    const st = dict.duoStages[stageIdx];
+    dom.duoStageTag.textContent = st.tag;
+    dom.duoStageTitle.textContent = st.title;
+    dom.duoStageDesc.textContent = st.desc;
+
     const p3 = getSectionProgress(dom.duoXrayAct);
     dom.duoXrayImg.style.transform = `scale(${(1.12 - p3 * 0.12).toFixed(3)})`;
-    dom.duoXrayCopy.style.opacity = clamp(smoothstep(0.05, 0.35, p3) * (1 - smoothstep(0.75, 1, p3)), 0.15, 1).toFixed(3);
+    dom.duoXrayCopy.style.opacity = clamp(smoothstep(0.1, 0.5, p3), 0.15, 1).toFixed(3);
   }
 
   // =========================================================================
-  // 7. TAB 2: MINECRAFT INTERACTIVE ADVENTURE & PARTICLE FX
+  // 7. TAB 2: MINECRAFT (12 CHAPTERS · CREATE GEARS & IN-SCENE LESSONS)
   // =========================================================================
-  const mcParticles = Array.from({ length: 46 }, () => ({
-    x: Math.random(),
-    y: Math.random(),
-    s: Math.random() * 3 + 1.5,
-    vy: Math.random() * 0.002 + 0.0008,
-    vx: (Math.random() - 0.5) * 0.001
-  }));
+  function setupCanvas(canvas, w, h) {
+    const dpr = Math.min(window.devicePixelRatio || 1, state.ecoMode ? 1 : 2);
+    const pw = Math.round(w * dpr);
+    const ph = Math.round(h * dpr);
+    if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return ctx;
+  }
+
+  function drawGear(ctx, cx, cy, r, teeth, rot, color) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rot);
+    ctx.fillStyle = color;
+    ctx.strokeStyle = 'rgba(255, 240, 180, 0.45)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let i = 0; i < teeth * 2; i++) {
+      const a = (i / (teeth * 2)) * Math.PI * 2;
+      const rad = i % 2 === 0 ? r : r * 0.78;
+      const x = Math.cos(a) * rad;
+      const y = Math.sin(a) * rad;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(7, 10, 17, 0.85)';
+    ctx.fill();
+    ctx.restore();
+  }
 
   function renderMcTab(t) {
     const p = getSectionProgress(dom.mcJourney);
-    const chIdx = Math.min(5, Math.floor(p * 6));
+    const chIdx = clamp(Math.floor(p * 11.99), 0, 11);
+    const dict = I18N[state.lang];
+    const ch = dict.mcChapters[chIdx];
 
-    // Crossfade active shader-lit scene + smooth zoom
     dom.mcScenes.forEach((img, idx) => {
-      const active = idx === chIdx;
-      img.classList.toggle('is-active', active);
-      if (active) {
-        const localP = (p * 6) - chIdx;
-        img.style.transform = `scale(${(1.0 + localP * 0.08).toFixed(3)})`;
-      }
+      img.classList.toggle('is-active', idx === chIdx);
+      if (idx === chIdx) img.style.transform = `scale(${(1.01 + p * 0.06).toFixed(3)})`;
     });
 
-    // Update modest HUD & Story card
-    if (chIdx !== state.lastMcChapter) {
-      state.lastMcChapter = chIdx;
-      const ch = I18N[state.lang].mcChapters[chIdx];
-      dom.mcDayLabel.textContent = ch.day;
-      dom.mcChapterTag.textContent = ch.tag;
-      dom.mcStoryStep.textContent = `CHAPTER 0${chIdx + 1} / 06`;
-      dom.mcStoryTitle.textContent = ch.title;
-      dom.mcStoryDesc.textContent = ch.desc;
+    dom.mcDayLabel.textContent = ch.day;
+    dom.mcChapterTag.textContent = ch.tag;
+    dom.mcSuVal.textContent = ch.su;
+    dom.mcStoryStep.textContent = `PART ${String(chIdx + 1).padStart(2, '0')} / 12`;
+    dom.mcStoryTitle.textContent = ch.title;
+    dom.mcStoryDesc.textContent = ch.desc;
+
+    // IN-SCENE Lesson Update!
+    dom.mcLessonTitle.textContent = ch.lesTitle;
+    dom.mcLessonDesc.textContent = ch.lesDesc;
+
+    if (chIdx !== state.mcPrevChap) {
+      state.mcPrevChap = chIdx;
+      if (chIdx >= 3 && chIdx <= 6) audio.sfxCogClack();
+      else if (chIdx === 9) audio.sfxDragonRoar();
+      else if (chIdx >= 10) audio.sfxXpVictory();
     }
 
-    // XP progression (Lv. 1 -> Lv. 68)
-    const lvl = 1 + Math.round(p * 67);
+    const lvl = Math.min(80, 1 + Math.floor(p * 79));
     dom.mcXpLvl.textContent = `Lv. ${lvl}`;
-    dom.mcXpFill.style.transform = `scaleX(${Math.max(0.05, ((p * 6) % 1) || 0.98).toFixed(3)})`;
+    dom.mcXpFill.style.width = `${Math.round(5 + p * 95)}%`;
 
-    // Ender Dragon Boss Bar (Ch 5 drains 100% -> 0%, Ch 6 shows Defeated)
-    const showBoss = chIdx >= 4;
+    const showBoss = chIdx >= 9 && chIdx <= 10;
     dom.mcBossWrap.classList.toggle('is-visible', showBoss);
-    dom.mcBossWrap.setAttribute('aria-hidden', String(!showBoss));
-    if (chIdx === 4) {
-      const localBattle = clamp((p * 6) - 4, 0, 1);
-      const hp = Math.round((1 - localBattle) * 100);
-      dom.mcBossName.textContent = 'ENDER DRAGON';
+    if (showBoss) {
+      const hp = chIdx === 10 ? 0 : Math.max(0, Math.round((1 - smoothstep(0.75, 0.84, p)) * 100));
       dom.mcBossPct.textContent = `${hp}%`;
-      dom.mcBossFill.style.transform = `scaleX(${(hp / 100).toFixed(3)})`;
-    } else if (chIdx === 5) {
-      dom.mcBossName.textContent = '✦ DRAGON DEFEATED ✦';
-      dom.mcBossPct.textContent = '0%';
-      dom.mcBossFill.style.transform = 'scaleX(0)';
+      dom.mcBossFill.style.width = `${hp}%`;
+      dom.mcBossName.textContent = hp === 0 ? '✦ DRAGON DEFEATED ✦' : 'ENDER DRAGON';
     }
 
-    // Ambient chapter-matched voxel particles
-    const rect = dom.mcFxCanvas.getBoundingClientRect();
-    if (rect.width > 10 && rect.height > 10) {
-      const ctx = setupCanvas(dom.mcFxCanvas, rect.width, rect.height);
-      const w = rect.width;
-      const h = rect.height;
-      ctx.clearRect(0, 0, w, h);
-
-      const colors = ['#fde047', '#fb923c', '#22d3ee', '#f97316', '#c084fc', '#4ade80'];
-      const col = colors[chIdx];
-      const upDir = chIdx >= 3 ? -1 : 1; // Embers/End particles rise, dawn/snow drift
-
-      ctx.fillStyle = col;
-      for (const pt of mcParticles) {
-        pt.y += pt.vy * upDir;
-        pt.x += pt.vx + Math.sin(t + pt.y * 8) * 0.0004;
-        if (pt.y > 1) pt.y = 0;
-        if (pt.y < 0) pt.y = 1;
-        if (pt.x > 1) pt.x = 0;
-        if (pt.x < 0) pt.x = 1;
-        ctx.globalAlpha = 0.45 + 0.35 * Math.sin(t * 2 + pt.x * 10);
-        ctx.fillRect(pt.x * w, pt.y * h, pt.s, pt.s);
-      }
-      ctx.globalAlpha = 1;
-    }
-  }
-
-  // =========================================================================
-  // 8. TAB 3: KEYBOARD SMASH DJ DECK (THAI & ENGLISH LAYOUT SAFE VIA e.code)
-  // =========================================================================
-  const DJ_ROWS = [
-    [
-      { code: 'Digit1', label: '1', cat: 'fx', sub: 'HAT' },
-      { code: 'Digit2', label: '2', cat: 'fx', sub: 'OPEN' },
-      { code: 'Digit3', label: '3', cat: 'fx', sub: 'LASER' },
-      { code: 'Digit4', label: '4', cat: 'fx', sub: 'HAT' },
-      { code: 'Digit5', label: '5', cat: 'fx', sub: 'SNR' },
-      { code: 'Digit6', label: '6', cat: 'fx', sub: 'HAT' },
-      { code: 'Digit7', label: '7', cat: 'fx', sub: 'LASER' },
-      { code: 'Digit8', label: '8', cat: 'fx', sub: 'OPEN' },
-      { code: 'Digit9', label: '9', cat: 'fx', sub: 'SNR' },
-      { code: 'Digit0', label: '0', cat: 'fx', sub: 'CRASH' }
-    ],
-    [
-      { code: 'KeyQ', label: 'Q', cat: 'lead', sub: 'F4' },
-      { code: 'KeyW', label: 'W', cat: 'lead', sub: 'Ab4' },
-      { code: 'KeyE', label: 'E', cat: 'lead', sub: 'Bb4' },
-      { code: 'KeyR', label: 'R', cat: 'lead', sub: 'C5' },
-      { code: 'KeyT', label: 'T', cat: 'lead', sub: 'Eb5' },
-      { code: 'KeyY', label: 'Y', cat: 'lead', sub: 'F5' },
-      { code: 'KeyU', label: 'U', cat: 'lead', sub: 'Ab5' },
-      { code: 'KeyI', label: 'I', cat: 'lead', sub: 'Bb5' },
-      { code: 'KeyO', label: 'O', cat: 'lead', sub: 'C6' },
-      { code: 'KeyP', label: 'P', cat: 'lead', sub: 'Eb6' }
-    ],
-    [
-      { code: 'KeyA', label: 'A', cat: 'chord', sub: 'Fm' },
-      { code: 'KeyS', label: 'S', cat: 'chord', sub: 'Ab' },
-      { code: 'KeyD', label: 'D', cat: 'chord', sub: 'Bb' },
-      { code: 'KeyF', label: 'F', cat: 'chord', sub: 'Cm' },
-      { code: 'KeyG', label: 'G', cat: 'chord', sub: 'Eb' },
-      { code: 'KeyH', label: 'H', cat: 'chord', sub: 'BASS' },
-      { code: 'KeyJ', label: 'J', cat: 'chord', sub: 'BASS' },
-      { code: 'KeyK', label: 'K', cat: 'chord', sub: 'PLUCK' },
-      { code: 'KeyL', label: 'L', cat: 'chord', sub: 'PLUCK' }
-    ],
-    [
-      { code: 'KeyZ', label: 'Z', cat: 'drum', sub: 'KICK' },
-      { code: 'KeyX', label: 'X', cat: 'drum', sub: 'SNARE' },
-      { code: 'KeyC', label: 'C', cat: 'drum', sub: '808' },
-      { code: 'KeyV', label: 'V', cat: 'drum', sub: 'HAT' },
-      { code: 'KeyB', label: 'B', cat: 'drum', sub: 'KICK' },
-      { code: 'KeyN', label: 'N', cat: 'drum', sub: 'SNARE' },
-      { code: 'KeyM', label: 'M', cat: 'drum', sub: '808' },
-      { code: 'Space', label: 'SPACE', cat: 'drum', sub: 'DROP KICK' }
-    ]
-  ];
-
-  const padMap = new Map();
-  function buildDjLaunchpad() {
-    dom.djLaunchpad.innerHTML = '';
-    DJ_ROWS.forEach((row) => {
-      const rowEl = document.createElement('div');
-      rowEl.className = 'dj-row';
-      row.forEach((item, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'dj-key-pad' + (item.code === 'Space' ? ' is-space' : '');
-        btn.setAttribute('data-cat', item.cat);
-        btn.setAttribute('data-code', item.code);
-        btn.innerHTML = `<strong>${item.label}</strong><span>${item.sub}</span>`;
-        btn.addEventListener('pointerdown', (e) => {
-          e.preventDefault();
-          fireDjKey(item.code, item.label, item.cat, idx);
-        });
-        rowEl.appendChild(btn);
-        padMap.set(item.code, { btn, ...item, idx });
-      });
-      dom.djLaunchpad.appendChild(rowEl);
-    });
-  }
-
-  function hashCodeStr(str) {
-    let h = 0;
-    for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0;
-    return Math.abs(h);
-  }
-
-  function fireDjKey(code, label = null, cat = null, idx = 0) {
-    // Auto-enable audio seamlessly on DJ deck interaction!
-    if (!state.soundEnabled) {
-      setSoundEnabled(true);
-    } else {
-      audio.ensure();
-    }
-
-    const mapped = padMap.get(code);
-    const hitCat = cat || mapped?.cat || ['lead', 'drum', 'chord', 'fx'][hashCodeStr(code) % 4];
-    const hitLabel = label || mapped?.label || code.replace(/^Key|^Digit/, '');
-    const noteIdx = (mapped ? mapped.idx : hashCodeStr(code)) % F_MINOR_PENTATONIC.length;
-
-    if (hitCat === 'drum') {
-      if (code === 'KeyX' || code === 'KeyN') audio.playSnare();
-      else if (code === 'KeyV') audio.playHat(null, true);
-      else if (code === 'KeyC' || code === 'KeyM') audio.playBass(F_MINOR_PENTATONIC[noteIdx % 4] * 0.5);
-      else audio.playKick();
-      state.djJogVelL = 4.2;
-      dom.djJogL.classList.add('is-hit');
-      setTimeout(() => dom.djJogL.classList.remove('is-hit'), 110);
-    } else if (hitCat === 'fx') {
-      if (code === 'Digit3' || code === 'Digit7') audio.playLaser();
-      else if (code === 'Digit5' || code === 'Digit9') audio.playSnare();
-      else audio.playHat(null, code === 'Digit2' || code === 'Digit8' || code === 'Digit0');
-      state.djJogVelR = 3.8;
-    } else if (hitCat === 'chord') {
-      const f = F_MINOR_PENTATONIC[noteIdx % 6];
-      audio.playLead(f, null, 0.38, 0.19);
-      audio.playLead(f * 1.5, null, 0.36, 0.14);
-      state.djJogVelR = 3.2;
-      dom.djJogR.classList.add('is-hit');
-      setTimeout(() => dom.djJogR.classList.remove('is-hit'), 110);
-    } else {
-      const f = F_MINOR_PENTATONIC[(noteIdx + 4) % F_MINOR_PENTATONIC.length];
-      audio.playLead(f, null, 0.25, 0.24);
-      state.djJogVelR = 3.6;
-      dom.djJogR.classList.add('is-hit');
-      setTimeout(() => dom.djJogR.classList.remove('is-hit'), 110);
-    }
-
-    const now = performance.now();
-    state.djCombo = now - state.djLastHitAt < 1800 ? state.djCombo + 1 : 1;
-    state.djLastHitAt = now;
-    dom.djComboVal.textContent = String(state.djCombo).padStart(3, '0');
-    dom.djLastHit.textContent = `HIT // ${hitLabel} [${hitCat.toUpperCase()}]`;
-
-    if (mapped) {
-      mapped.btn.classList.add('is-lit');
-      setTimeout(() => mapped.btn.classList.remove('is-lit'), 130);
-    }
-  }
-
-  function setDjBeat(on) {
-    state.djBeatOn = on;
-    dom.btnDjBeat.classList.toggle('is-active', on);
-    dom.btnDjBeat.setAttribute('aria-pressed', String(on));
-    dom.btnDjBeat.textContent = on ? 'BEAT LOOP: ON' : 'BEAT LOOP: OFF';
-    if (on) {
-      if (!state.soundEnabled) setSoundEnabled(true);
-      audio.startBeatLoop();
-    } else {
-      audio.stopBeatLoop();
-    }
-  }
-
-  dom.btnDjBeat.addEventListener('click', () => setDjBeat(!state.djBeatOn));
-  dom.btnDjEcho.addEventListener('click', () => {
-    state.djEchoOn = !state.djEchoOn;
-    dom.btnDjEcho.classList.toggle('is-active', state.djEchoOn);
-    dom.btnDjEcho.setAttribute('aria-pressed', String(state.djEchoOn));
-    audio.updateFx();
-  });
-  dom.btnDjFilter.addEventListener('click', () => {
-    state.djFilterOn = !state.djFilterOn;
-    dom.btnDjFilter.classList.toggle('is-active', state.djFilterOn);
-    dom.btnDjFilter.setAttribute('aria-pressed', String(state.djFilterOn));
-    audio.updateFx();
-  });
-
-  document.querySelectorAll('[data-dj-genre]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-dj-genre]').forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      state.djGenre = btn.getAttribute('data-dj-genre') || 'house';
-      dom.djBpmVal.textContent = String(GENRES[state.djGenre].bpm);
-      if (!state.djBeatOn) setDjBeat(true);
-    });
-  });
-
-  // Any keyboard press on DJ tab fires a sound regardless of Thai or English IME!
-  window.addEventListener('keydown', (e) => {
-    if (state.tab !== 'dj') return;
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.repeat) return;
-    if (e.code === 'Space') e.preventDefault();
-    fireDjKey(e.code || e.key || 'KeyA');
-  });
-
-  function renderDjTab(t) {
-    state.djJogVelL = lerp(state.djJogVelL, state.djBeatOn ? 1.1 : 0.25, 0.08);
-    state.djJogVelR = lerp(state.djJogVelR, state.djBeatOn ? 1.1 : 0.25, 0.08);
-    state.djJogAngleL = (state.djJogAngleL + state.djJogVelL) % 360;
-    state.djJogAngleR = (state.djJogAngleR + state.djJogVelR) % 360;
-    dom.djJogL.style.transform = `rotate(${state.djJogAngleL.toFixed(1)}deg)`;
-    dom.djJogR.style.transform = `rotate(${state.djJogAngleR.toFixed(1)}deg)`;
-
-    const rect = dom.djSpectrum.getBoundingClientRect();
-    if (rect.width < 10 || rect.height < 10) return;
-    const ctx = setupCanvas(dom.djSpectrum, rect.width, rect.height);
+    // Realistic Kinetic Overlay (Rotating Create Brass Cogwheels, Steam, Beams & XP Orbs — ZERO stick figures)
+    const rect = dom.mcCanvas.getBoundingClientRect();
+    if (rect.width < 10) return;
+    const ctx = setupCanvas(dom.mcCanvas, rect.width, rect.height);
     const w = rect.width;
     const h = rect.height;
     ctx.clearRect(0, 0, w, h);
 
-    if (audio.analyser && state.soundEnabled) {
-      audio.analyser.getByteFrequencyData(audio.freqData);
+    // Subtle interlocked brass cogwheel corner during mechanical chapters (ch 3..6 and 11)
+    if ((chIdx >= 3 && chIdx <= 6) || chIdx === 11) {
+      drawGear(ctx, w - 74, 150, 34, 10, t * 0.9, 'rgba(217, 119, 6, 0.42)');
+      drawGear(ctx, w - 126, 178, 22, 8, -t * 1.125 + 0.3, 'rgba(245, 158, 11, 0.36)');
     }
 
-    const bars = 48;
-    const barW = w / bars;
+    // Ambient volumetric dust, sparks, or XP orbs
+    const count = state.ecoMode ? 12 : 24;
+    for (let i = 0; i < count; i++) {
+      const sx = ((i * 97 + t * (16 + (i % 4) * 7)) % (w + 40)) - 20;
+      const sy = h - ((i * 61 + t * (28 + (i % 5) * 9)) % h);
+      const col = chIdx >= 10 ? '#4ade80' : chIdx === 9 ? '#d946ef' : chIdx >= 3 && chIdx <= 6 ? '#fbbf24' : '#fde68a';
+      ctx.fillStyle = col;
+      ctx.globalAlpha = 0.25 + 0.35 * Math.sin(t * 2.5 + i);
+      ctx.beginPath();
+      ctx.arc(sx, sy, chIdx >= 10 ? 3.2 : 2.1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // =========================================================================
+  // 8. TAB 3: BOOK ("The Final Countdown" WAV)
+  // =========================================================================
+  function formatTime(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  }
+
+  function renderBookTab(t) {
+    const p = getSectionProgress(dom.bookJourney);
+    const spIdx = clamp(Math.floor(p * 5.99), 0, 5);
+    const spread = I18N[state.lang].bookSpreads[spIdx];
+    const plateSrc = ['./assets/book/book_01_clocktower.jpg', './assets/book/book_01_clocktower.jpg', './assets/book/book_02_storm_drums.jpg', './assets/book/book_02_storm_drums.jpg', './assets/book/book_03_choir_eclipse.jpg', './assets/book/book_03_choir_eclipse.jpg'][spIdx];
+    const bgIdx = spIdx < 2 ? 0 : spIdx < 4 ? 1 : 2;
+
+    dom.bookBgs.forEach((b, i) => b.classList.toggle('is-active', i === bgIdx));
+    if (dom.bookPlateImg.getAttribute('src') !== plateSrc) dom.bookPlateImg.setAttribute('src', plateSrc);
+    dom.bookPlateRoman.textContent = spread.roman;
+    dom.bookMovTag.textContent = spread.roman;
+    dom.bookChTag.textContent = spread.ey;
+    dom.bookChTitle.textContent = spread.title;
+    dom.bookChText.textContent = spread.text;
+    dom.bookCueNote.textContent = spread.cue;
+    dom.bookPageNum.textContent = `SPREAD ${String(spIdx + 1).padStart(2, '0')} / 06`;
+
+    if (dom.audioBook) {
+      dom.bookTimeVal.textContent = `${formatTime(dom.audioBook.currentTime)} / ${formatTime(dom.audioBook.duration || 74)}`;
+    }
+
+    const rect = dom.bookSpecCanvas.getBoundingClientRect();
+    if (rect.width < 10) return;
+    const ctx = setupCanvas(dom.bookSpecCanvas, rect.width, rect.height);
+    const w = rect.width;
+    const h = rect.height;
+    ctx.clearRect(0, 0, w, h);
+    if (audio.analyser && state.soundEnabled) audio.analyser.getByteFrequencyData(audio.freqData);
+
+    const bars = 28;
+    const bw = w / bars;
     for (let i = 0; i < bars; i++) {
       const bin = audio.analyser && state.soundEnabled ? audio.freqData[i % audio.freqData.length] / 255 : 0;
-      const idle = 0.05 + 0.04 * Math.sin(t * 3 + i * 0.35);
-      const val = Math.max(idle, bin);
-      const bh = val * (h - 14);
-      const grad = ctx.createLinearGradient(0, h - bh, 0, h);
-      grad.addColorStop(0, '#f472b6');
-      grad.addColorStop(1, '#22d3ee');
-      ctx.fillStyle = grad;
-      ctx.fillRect(i * barW + 2, h - bh - 4, Math.max(2, barW - 4), bh);
+      const idle = 0.12 + 0.1 * Math.sin(t * 2.5 + i * 0.45);
+      const bh = Math.max(idle, bin) * (h - 10);
+      ctx.fillStyle = i % 2 === 0 ? '#fbbf24' : '#f472b6';
+      ctx.fillRect(i * bw + 2, h - bh - 4, Math.max(2, bw - 4), bh);
     }
   }
 
   // =========================================================================
-  // 9. MAIN 60FPS ANIMATION LOOP
+  // 9. TAB 4: FINAL ("The Kingdom Awakens" WAV + PANORAMIC FX)
+  // =========================================================================
+  function renderFinalTab(t) {
+    const p = getSectionProgress(dom.finalJourney);
+    const actIdx = clamp(Math.floor(p * 5.99), 0, 5);
+    const act = I18N[state.lang].finalActs[actIdx];
+    const sceneIdx = actIdx < 2 ? 0 : actIdx < 4 ? 1 : 2;
+
+    dom.finalScenes.forEach((img, idx) => {
+      img.classList.toggle('is-active', idx === sceneIdx);
+      if (idx === sceneIdx) img.style.transform = `scale(${(1.01 + p * 0.08).toFixed(3)})`;
+    });
+
+    dom.finalActTag.textContent = act.tag;
+    dom.finalEyebrow.textContent = act.ey;
+    dom.finalTitle.textContent = act.title;
+    dom.finalDesc.textContent = act.desc;
+    dom.finalDots.forEach((d, idx) => d.classList.toggle('is-on', idx === actIdx));
+
+    if (dom.audioFinal) {
+      dom.finalTimeVal.textContent = `${formatTime(dom.audioFinal.currentTime)} / ${formatTime(dom.audioFinal.duration || 72)}`;
+    }
+
+    const rect = dom.finalCanvas.getBoundingClientRect();
+    if (rect.width < 10) return;
+    const ctx = setupCanvas(dom.finalCanvas, rect.width, rect.height);
+    const w = rect.width;
+    const h = rect.height;
+    ctx.clearRect(0, 0, w, h);
+
+    let bassEnergy = 0.25;
+    if (audio.analyser && state.soundEnabled) {
+      audio.analyser.getByteFrequencyData(audio.freqData);
+      bassEnergy = (audio.freqData[1] + audio.freqData[2] + audio.freqData[3]) / (3 * 255);
+    }
+
+    // Bass-reactive royal halo burst
+    ctx.save();
+    ctx.strokeStyle = `rgba(56, 189, 248, ${(0.12 + bassEnergy * 0.35).toFixed(2)})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(w * 0.5, h * 0.42, 95 + bassEnergy * 130 + Math.sin(t * 2) * 14, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    const cnt = state.ecoMode ? 14 : 28;
+    for (let i = 0; i < cnt; i++) {
+      const gx = ((i * 113 + Math.sin(t * 0.6 + i) * 35 + t * 14) % w + w) % w;
+      const gy = h - ((i * 71 + t * (22 + bassEnergy * 24)) % h);
+      ctx.fillStyle = i % 3 === 0 ? '#38bdf8' : '#fde68a';
+      ctx.globalAlpha = 0.3 + bassEnergy * 0.45;
+      ctx.beginPath();
+      ctx.arc(gx, gy, 1.8 + bassEnergy * 1.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // =========================================================================
+  // 10. OFFLINE PWA + REAL-TIME SSE / LAN / APK UPDATE ENGINE
+  // =========================================================================
+  function registerOfflineSw() {
+    if (!('serviceWorker' in navigator)) {
+      if (dom.offlineBadge) dom.offlineBadge.textContent = 'PWA: LOCAL';
+      return;
+    }
+    if (location.protocol === 'file:') {
+      if (dom.offlineBadge) dom.offlineBadge.textContent = 'APK OFFLINE ✓';
+      return;
+    }
+    navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => {
+      if (dom.offlineBadge) dom.offlineBadge.textContent = 'OFFLINE READY ✓';
+    }).catch(() => {
+      if (dom.offlineBadge) dom.offlineBadge.textContent = 'ONLINE ONLY';
+    });
+  }
+
+  function showRtBanner(msg, isReload) {
+    state.pendingServerReload = Boolean(isReload);
+    dom.rtMsg.textContent = msg;
+    dom.rtBanner.classList.add('is-open');
+    dom.rtBanner.setAttribute('aria-hidden', 'false');
+  }
+
+  async function checkRealtimeManifest() {
+    const customUrl = (dom.inputLanUrl && dom.inputLanUrl.value.trim()) || './version.json';
+    try {
+      if (window.AndroidApp && typeof window.AndroidApp.saveUpdateUrl === 'function' && dom.inputLanUrl && dom.inputLanUrl.value.trim()) {
+        window.AndroidApp.saveUpdateUrl(dom.inputLanUrl.value.trim());
+        window.AndroidApp.checkAppUpdate(dom.inputLanUrl.value.trim());
+      }
+      const res = await fetch(`${customUrl}${customUrl.includes('?') ? '&' : '?'}t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const info = await res.json();
+      if (dom.syncStatusLine) dom.syncStatusLine.textContent = `Synced v${info.versionName || APP_VERSION_NAME} (Build ${info.versionCode || APP_VERSION_CODE})`;
+      if (Number(info.versionCode) > APP_VERSION_CODE) {
+        showRtBanner(`พบเวอร์ชันใหม่ v${info.versionName} (${info.apkUrl || ''})`, true);
+      }
+    } catch {
+      if (dom.syncStatusLine) dom.syncStatusLine.textContent = navigator.onLine ? 'Standby' : 'Offline Mode Active';
+    }
+  }
+
+  function initRealtimeSync() {
+    if (window.AndroidApp && typeof window.AndroidApp.getAppVersionInfo === 'function') {
+      try {
+        const info = JSON.parse(window.AndroidApp.getAppVersionInfo());
+        if (dom.versionBadge) dom.versionBadge.textContent = `v${info.versionName || APP_VERSION_NAME}`;
+        if (dom.inputLanUrl && info.savedUpdateUrl) dom.inputLanUrl.value = info.savedUpdateUrl;
+      } catch {}
+    }
+
+    window.onAetherUpdateCheckResult = (jsonStr) => {
+      try {
+        const res = JSON.parse(jsonStr);
+        if (res.ok && res.hasUpdate && res.apkUrl) {
+          showRtBanner(`อัปเดต APK v${res.latestVersionName} พร้อมติดตั้ง`, false);
+          dom.btnRtApply.onclick = () => {
+            if (window.AndroidApp && typeof window.AndroidApp.downloadAndInstallUpdate === 'function') {
+              window.AndroidApp.downloadAndInstallUpdate(res.apkUrl);
+            }
+          };
+        }
+      } catch {}
+    };
+
+    if (location.protocol.startsWith('http') && typeof EventSource !== 'undefined') {
+      try {
+        const es = new EventSource('./api/events');
+        es.addEventListener('update', () => showRtBanner('เซิร์ฟเวอร์อัปเดตไฟล์เรียลไทม์ — รีเฟรชเพื่อรับเวอร์ชันล่าสุด', true));
+        es.onerror = () => es.close();
+      } catch {}
+    }
+
+    dom.btnCheckRt.addEventListener('click', checkRealtimeManifest);
+    dom.btnRtApply.addEventListener('click', () => {
+      if (state.pendingServerReload) location.reload();
+    });
+    dom.btnRtClose.addEventListener('click', () => {
+      dom.rtBanner.classList.remove('is-open');
+      dom.rtBanner.setAttribute('aria-hidden', 'true');
+    });
+
+    if (location.protocol.startsWith('http')) {
+      window.setInterval(checkRealtimeManifest, 30000);
+    }
+  }
+
+  // =========================================================================
+  // 11. MAIN 60FPS ANIMATION & GOVERNED SCROLL LOOP
   // =========================================================================
   let lastTime = performance.now();
 
@@ -1271,30 +1180,41 @@
     const dt = Math.max(1, Math.min(50, now - lastTime));
     lastTime = now;
     const t = now * 0.001;
-
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
 
-    if (state.autoScroll && state.tab !== 'dj') {
-      const pxPerSec = 135 * state.autoSpeed;
-      state.autoScrollPos = Math.min(maxScroll, state.autoScrollPos + pxPerSec * (dt / 1000));
-      window.scrollTo(0, state.autoScrollPos);
-      if (state.autoScrollPos >= maxScroll - 1) setAutoScroll(false);
+    if (state.autoScroll) {
+      const px = (AUTO_SPEED_PX[state.autoSpeed] || 275) * (dt / 1000);
+      const next = Math.min(maxScroll, (window.scrollY || 0) + px);
+      window.scrollTo(0, next);
+      if (next >= maxScroll - 1) setAutoScroll(false);
+    } else if (state.userScrollActive) {
+      const cur = window.scrollY || 0;
+      const diff = state.targetUserY - cur;
+      const maxStep = MAX_USER_SCROLL_SPEED * (dt / 1000);
+      if (Math.abs(diff) <= 0.6) {
+        window.scrollTo(0, state.targetUserY);
+        state.userScrollActive = false;
+      } else {
+        const move = clamp(diff * 0.16, -maxStep, maxStep);
+        window.scrollTo(0, cur + move);
+      }
     }
 
     state.scrollY = window.scrollY || 0;
-    state.smoothScrollY = lerp(state.smoothScrollY, state.scrollY, 0.18);
-    const docProg = state.tab === 'dj' ? 0 : clamp(state.smoothScrollY / maxScroll, 0, 1);
-    dom.scrollProgress.style.transform = `scaleX(${docProg.toFixed(4)})`;
+    state.smoothScrollY = lerp(state.smoothScrollY, state.scrollY, 0.3);
+    dom.scrollProgress.style.transform = `scaleX(${clamp(state.smoothScrollY / maxScroll, 0, 1).toFixed(4)})`;
 
-    if (state.tab === 'duo') renderDuoTab(t);
+    if (state.tab === 'duo') renderDuoTab();
     else if (state.tab === 'mc') renderMcTab(t);
-    else if (state.tab === 'dj') renderDjTab(t);
+    else if (state.tab === 'book') renderBookTab(t);
+    else if (state.tab === 'final') renderFinalTab(t);
 
     requestAnimationFrame(tick);
   }
 
-  buildDjLaunchpad();
   applyLanguage('th');
   initProtection();
+  registerOfflineSw();
+  initRealtimeSync();
   requestAnimationFrame(tick);
 })();

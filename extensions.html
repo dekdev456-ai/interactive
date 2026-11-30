@@ -2,10 +2,15 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AETHER // Chrome Extensions Guard</title>
   <link rel="stylesheet" href="./styles.css" />
   <style>
+    html, body {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
     .ext-shell {
       min-height: 100vh;
       display: grid;
@@ -18,6 +23,9 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      border-radius: 20px;
+      background: rgba(13, 17, 27, 0.86);
+      border: 1px solid rgba(34, 211, 238, 0.25);
     }
     .ext-steps {
       margin: 0;
@@ -48,15 +56,27 @@
       gap: 10px;
       margin-top: 6px;
     }
+    .ext-btn-primary {
+      appearance: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #030712;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
   </style>
 </head>
-<body data-theme="cyan">
+<body>
   <main class="ext-shell">
     <section class="glass-card ext-card">
       <span class="mono-tag">SECURITY // EXTENSION POLICY</span>
-      <h1 class="section-heading" style="font-size: 26px;">ตรวจพบส่วนขยาย Chrome ที่ไม่รองรับ</h1>
-      <p class="section-sub" style="margin-top: 0; font-size: 14px;">
-        เพื่อความปลอดภัยและความลื่นไหล กรุณาปิด Chrome Extension ที่สร้างเองหรือ Extension ปลดล็อกคลิกขวาก่อนใช้งานต่อ (เบราว์เซอร์ไม่อนุญาตให้เว็บเปิดหน้า chrome:// โดยตรง จึงเตรียมปุ่มคัดลอกไว้ให้)
+      <h1 style="margin:0; font-size: 24px;">ตรวจพบส่วนขยาย Chrome ที่ไม่รองรับ</h1>
+      <p style="margin:0; color:#cbd5e1; font-size:14px; line-height:1.55;">
+        เพื่อความปลอดภัยและความลื่นไหล กรุณาปิด Chrome Extension ที่สร้างเองหรือ Extension ปลดล็อกคลิกขวาก่อนใช้งานต่อ
       </p>
 
       <div class="ext-code-box">
@@ -71,14 +91,38 @@
       </ol>
 
       <div class="ext-actions">
-        <a href="./index.html" class="cta-primary">กลับสู่หน้าหลัก AETHER</a>
-        <button id="btn-close-tab" type="button" class="cta-secondary">ปิดหน้านี้</button>
+        <a href="./index.html" class="ext-btn-primary">กลับสู่หน้าหลัก AETHER</a>
+        <button id="btn-close-tab" type="button" class="ctrl-pill">ปิดหน้านี้</button>
       </div>
     </section>
   </main>
 
+  <div id="toast-warning" class="toast-warning" role="status" aria-live="polite">
+    <span>⚠</span>
+    <span>ห้ามคลิกขวา กดค้าง หรือคัดลอกโค้ดหน้าเว็บในทุกหน้า</span>
+  </div>
+
   <script>
     (function () {
+      var toast = document.getElementById('toast-warning');
+      var tTimer = null;
+      function warn() {
+        if (!toast) return;
+        toast.classList.add('is-visible');
+        clearTimeout(tTimer);
+        tTimer = setTimeout(function () { toast.classList.remove('is-visible'); }, 3200);
+      }
+      window.addEventListener('contextmenu', function (e) { e.preventDefault(); e.stopPropagation(); warn(); }, true);
+      window.addEventListener('selectstart', function (e) { e.preventDefault(); }, true);
+      window.addEventListener('dragstart', function (e) { e.preventDefault(); }, true);
+      window.addEventListener('keydown', function (e) {
+        var k = (e.key || '').toUpperCase();
+        if (k === 'F12' || (e.ctrlKey && e.shiftKey && (k === 'I' || k === 'J' || k === 'C')) || (e.ctrlKey && k === 'U')) {
+          e.preventDefault();
+          warn();
+        }
+      }, true);
+
       var copyBtn = document.getElementById('btn-copy-ext');
       var closeBtn = document.getElementById('btn-close-tab');
       if (copyBtn) {

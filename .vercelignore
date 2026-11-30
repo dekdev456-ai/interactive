@@ -1,0 +1,7 @@
+android-app/
+build-apk.ps1
+server.js
+.git/
+.gitignore
+.playwright-mcp/
+.tmp/

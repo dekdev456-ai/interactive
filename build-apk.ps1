@@ -8,6 +8,9 @@ Copy-Item (Join-Path $Root "index.html") (Join-Path $AssetsWeb "index.html") -Fo
 Copy-Item (Join-Path $Root "styles.css") (Join-Path $AssetsWeb "styles.css") -Force
 Copy-Item (Join-Path $Root "app.js") (Join-Path $AssetsWeb "app.js") -Force
 Copy-Item (Join-Path $Root "extensions.html") (Join-Path $AssetsWeb "extensions.html") -Force
+Copy-Item (Join-Path $Root "manifest.webmanifest") (Join-Path $AssetsWeb "manifest.webmanifest") -Force
+Copy-Item (Join-Path $Root "sw.js") (Join-Path $AssetsWeb "sw.js") -Force
+Copy-Item (Join-Path $Root "version.json") (Join-Path $AssetsWeb "version.json") -Force
 
 $AssetsSrc = Join-Path $Root "assets"
 $AssetsDst = Join-Path $AssetsWeb "assets"
