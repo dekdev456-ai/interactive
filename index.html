@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AETHER // DUO PRO · MINECRAFT · DJ DECK</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040509'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2322d3ee' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23818cf8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Prompt:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-tab="duo">
+  <!-- Top Luminous Scroll Progress Bar -->
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div id="scroll-progress" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Clean Minimal Top Navbar (Tabs + Auto + Settings Only) -->
+  <header class="top-nav">
+    <div class="nav-brand">
+      <span class="brand-pulse"></span>
+      <span class="brand-code">AETHER</span>
+    </div>
+
+    <nav class="nav-tabs" role="tablist" aria-label="Experience Tabs">
+      <button id="tab-duo" type="button" role="tab" aria-selected="true" class="nav-tab is-active" data-tab-target="duo">DUO PRO</button>
+      <button id="tab-mc" type="button" role="tab" aria-selected="false" class="nav-tab" data-tab-target="mc">MINECRAFT</button>
+      <button id="tab-dj" type="button" role="tab" aria-selected="false" class="nav-tab" data-tab-target="dj">DJ DECK</button>
+    </nav>
+
+    <div class="nav-actions">
+      <button id="btn-auto-scroll" type="button" class="nav-pill" aria-pressed="false">
+        <span class="auto-dot"></span>
+        <span data-i18n="navAuto">AUTO</span>
+      </button>
+      <button id="btn-settings" type="button" class="nav-pill icon-pill" aria-expanded="false" aria-label="Settings">⚙</button>
+    </div>
+  </header>
+
+  <!-- Settings Popover -->
+  <aside id="settings-popover" class="settings-popover glass-card" aria-hidden="true">
+    <div class="setting-row">
+      <span class="setting-label" data-i18n="setSound">เสียง (Sound)</span>
+      <button id="btn-sound" type="button" class="ctrl-pill" aria-pressed="false" data-i18n="soundOff">OFF</button>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label" data-i18n="setVol">ความดัง</span>
+      <input id="slider-volume" type="range" min="10" max="100" value="75" class="vol-slider" />
+    </div>
+    <div class="setting-row">
+      <span class="setting-label" data-i18n="setAutoSpeed">ความเร็ว Auto</span>
+      <div class="pill-group">
+        <button type="button" class="ctrl-pill" data-auto-speed="0.5">0.5x</button>
+        <button type="button" class="ctrl-pill is-active" data-auto-speed="1">1x</button>
+        <button type="button" class="ctrl-pill" data-auto-speed="2">2x</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label" data-i18n="setLang">ภาษา</span>
+      <div class="pill-group">
+        <button id="btn-lang-th" type="button" class="ctrl-pill is-active">TH</button>
+        <button id="btn-lang-en" type="button" class="ctrl-pill">EN</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label" data-i18n="setPerf">กราฟิก</span>
+      <div class="pill-group">
+        <button id="btn-perf-60" type="button" class="ctrl-pill is-active">60FPS</button>
+        <button id="btn-perf-eco" type="button" class="ctrl-pill">ECO</button>
+      </div>
+    </div>
+    <a id="settings-apk-link" href="./aether-interactive.apk" download="aether-interactive.apk" class="apk-download-btn">
+      <span>⬇</span>
+      <span data-i18n="setApk">ดาวน์โหลดแอป Android (.apk)</span>
+    </a>
+  </aside>
+
+  <main id="app-main">
+    <!-- ================================================================ -->
+    <!-- TAB 1: DUO PRO (Apple / ASUS Duo / Tesla Roadster Scroll Showcase) -->
+    <!-- ================================================================ -->
+    <section id="panel-duo" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-duo">
+      <!-- Act 1: Studio Hero Unveiling -->
+      <div id="duo-act-hero" class="duo-act-hero">
+        <div class="duo-sticky">
+          <div class="duo-hero-bg-wrap">
+            <img id="duo-hero-img" src="./assets/duo/duo_hero.jpg" alt="AETHER Duo Pro Titanium Hybrid" class="duo-studio-img" />
+            <div class="duo-vignette"></div>
+          </div>
+          <div id="duo-hero-copy" class="duo-hero-copy">
+            <span class="mono-tag">GRADE-5 TITANIUM · DUAL OLED</span>
+            <h1 class="apple-display">AETHER DUO X</h1>
+            <p class="apple-sub" data-i18n="duoHeroSub">คอมพับได้สองหน้าจอผสานสมาร์ทโฟนแห่งอนาคต เลื่อนลงเพื่อชมวิศวกรรมเต็มรูปแบบ</p>
+          </div>
+          <div id="duo-scroll-cue" class="scroll-cue">
+            <span class="cue-line"></span>
+            <span data-i18n="scrollCue">SCROLL TO EXPLORE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Act 2: Live 3D Foldable Metallic Duo Laptop/Phone Engineering -->
+      <div id="duo-act-fold" class="duo-act-fold">
+        <div class="duo-sticky">
+          <canvas id="duo-canvas" class="duo-canvas"></canvas>
+          <div class="duo-fold-hud">
+            <div class="glass-chip">
+              <span class="chip-k">HINGE</span>
+              <strong id="duo-hinge-val">0°</strong>
+            </div>
+            <div class="glass-chip">
+              <span class="chip-k">FORM</span>
+              <strong id="duo-form-val">CLOSED</strong>
+            </div>
+            <div class="glass-chip">
+              <span class="chip-k">DISPLAY</span>
+              <strong>2× 240Hz OLED</strong>
+            </div>
+          </div>
+          <div class="duo-fold-caption">
+            <span id="duo-stage-tag" class="mono-tag">01 // PRECISION HINGE</span>
+            <h2 id="duo-stage-title" data-i18n="duoStage1Title">บานพับไทเทเนียมไร้รอยต่อ</h2>
+            <p id="duo-stage-desc" data-i18n="duoStage1Desc">กางออกได้ตั้งแต่โน้ตบุ๊กสองจอจนถึงโหมดมือถือพับได้</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Act 3: Internal Silicon X-Ray Reveal -->
+      <div id="duo-act-xray" class="duo-act-xray">
+        <div class="duo-sticky">
+          <div class="duo-xray-bg-wrap">
+            <img id="duo-xray-img" src="./assets/duo/duo_xray.jpg" alt="Internal Titanium and Silicon Architecture" class="duo-studio-img" />
+            <div class="duo-vignette"></div>
+          </div>
+          <div id="duo-xray-copy" class="duo-xray-copy">
+            <span class="mono-tag">M-X NEURAL SILICON</span>
+            <h2 class="apple-h2" data-i18n="duoXrayTitle">สถาปัตยกรรมภายในระดับโปร</h2>
+            <div class="spec-chips-row">
+              <span class="spec-chip">GRADE-5 TITANIUM</span>
+              <span class="spec-chip">2nm NEURAL CORE</span>
+              <span class="spec-chip">VAPOR CHAMBER</span>
+              <span class="spec-chip">48H GRAPHENE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Act 4: Clean Apple Bento Spec Grid -->
+      <div class="duo-bento-section">
+        <div class="duo-bento-inner">
+          <span class="mono-tag">SPECIFICATIONS</span>
+          <h2 class="apple-h2" data-i18n="duoBentoTitle">ออกแบบมาเพื่อความสมจริงและลื่นไหลสูงสุด</h2>
+          <div class="bento-grid">
+            <div class="bento-card glass-card">
+              <span class="bento-num">0.2mm</span>
+              <h3 data-i18n="bento1Title">ความบางเมื่อกางออก</h3>
+              <p data-i18n="bento1Desc">ตัวเครื่องไทเทเนียม CNC น้ำหนักเบาพกพาง่าย</p>
+            </div>
+            <div class="bento-card glass-card">
+              <span class="bento-num">240Hz</span>
+              <h3 data-i18n="bento2Title">จอคู่ LTPO OLED</h3>
+              <p data-i18n="bento2Desc">ตอบสนองระดับมิลลิวินาที สีดำสนิทคอนทราสต์สูง</p>
+            </div>
+            <div class="bento-card glass-card">
+              <span class="bento-num">48 Hr</span>
+              <h3 data-i18n="bento3Title">แบตเตอรี่กราฟีนคู่</h3>
+              <p data-i18n="bento3Desc">ใช้งานต่อเนื่องยาวนาน ชาร์จไวเต็มใน 18 นาที</p>
+            </div>
+            <div class="bento-card glass-card">
+              <span class="bento-num">ZERO</span>
+              <h3 data-i18n="bento4Title">Zero-Gap MagDock</h3>
+              <p data-i18n="bento4Desc">คีย์บอร์ดแม่เหล็กถอดแยกได้พร้อมชาร์จไร้สาย</p>
+            </div>
+          </div>
+          <button type="button" class="warp-top-btn" data-warp-top="true">↑ <span data-i18n="warpTop">กลับขึ้นด้านบน</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 2: MINECRAFT (Interactive Journey to Ender Dragon & Lessons) -->
+    <!-- ================================================================ -->
+    <section id="panel-mc" class="tab-panel" role="tabpanel" aria-labelledby="tab-mc" hidden>
+      <!-- Top Non-Affiliation Disclaimer -->
+      <div class="mc-disclaimer-banner">
+        <strong data-i18n="mcDiscTitle">หมายเหตุ:</strong>
+        <span data-i18n="mcDiscBody">ผลงานนี้เป็นเว็บโต้ตอบแนวแฟนเมด ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Mojang Studios, Microsoft หรือผู้สร้างเกม Minecraft แต่อย่างใด</span>
+      </div>
+
+      <!-- Sticky Cinematic Journey Stage (6 Shader-Lit Chapters) -->
+      <div id="mc-journey" class="mc-journey">
+        <div class="mc-sticky">
+          <div class="mc-scenes-stack">
+            <img class="mc-scene-img is-active" data-scene="0" src="./assets/mc/mc_01_spawn.jpg" alt="Voxel Dawn Forest" />
+            <img class="mc-scene-img" data-scene="1" src="./assets/mc/mc_02_shelter.jpg" alt="Voxel Night Shelter" />
+            <img class="mc-scene-img" data-scene="2" src="./assets/mc/mc_03_cave.jpg" alt="Voxel Diamond Cavern" />
+            <img class="mc-scene-img" data-scene="3" src="./assets/mc/mc_04_nether.jpg" alt="Voxel Nether Portal" />
+            <img class="mc-scene-img" data-scene="4" src="./assets/mc/mc_05_dragon.jpg" alt="Voxel Ender Dragon Battle" />
+            <img class="mc-scene-img" data-scene="5" src="./assets/mc/mc_06_victory.jpg" alt="Voxel Victory Sunrise" />
+            <div class="mc-scene-vignette"></div>
+          </div>
+
+          <canvas id="mc-fx-canvas" class="mc-fx-canvas"></canvas>
+
+          <!-- Modest Compact Minecraft HUD -->
+          <div class="mc-hud-top">
+            <div class="mc-stat-pill">
+              <span id="mc-day-label">DAY 01</span>
+              <span class="mc-sep">·</span>
+              <span id="mc-chapter-tag">DAWN SPAWN</span>
+            </div>
+
+            <div class="mc-xp-wrap">
+              <span id="mc-xp-lvl" class="mc-xp-lvl">Lv. 1</span>
+              <div class="mc-xp-track">
+                <div id="mc-xp-fill" class="mc-xp-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ender Dragon Boss Bar (Shows during Dragon Battle & Defeat) -->
+          <div id="mc-boss-wrap" class="mc-boss-wrap" aria-hidden="true">
+            <div class="mc-boss-label">
+              <span id="mc-boss-name">ENDER DRAGON</span>
+              <span id="mc-boss-pct">100%</span>
+            </div>
+            <div class="mc-boss-track">
+              <div id="mc-boss-fill" class="mc-boss-fill"></div>
+            </div>
+          </div>
+
+          <!-- Modest Story Card -->
+          <div class="mc-story-card glass-card">
+            <span id="mc-story-step" class="mono-label">CHAPTER 01 / 06</span>
+            <h2 id="mc-story-title">รุ่งอรุณแรกในโลกบล็อก</h2>
+            <p id="mc-story-desc">เริ่มต้นจากมือเปล่าท่ามกลางป่าใหญ่ เรียนรู้การสังเกตและการก้าวแรก</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Life Lessons Section: What Minecraft Teaches Us -->
+      <div class="mc-lessons-section">
+        <div class="mc-lessons-inner">
+          <span class="mono-tag">LIFE LESSONS // BEYOND BLOCKS</span>
+          <h2 class="mc-lessons-title" data-i18n="mcLessonsTitle">Minecraft สอนอะไรเราบ้าง?</h2>
+          <p class="mc-lessons-sub" data-i18n="mcLessonsSub">จากการเอาชีวิตรอดวันแรกจนถึงการพิชิตมังกรแห่งมิติ End ทุกก้าวในเกมสะท้อนบทเรียนชีวิตจริง</p>
+
+          <div class="mc-lessons-grid">
+            <article class="lesson-card glass-card">
+              <span class="lesson-icon">🧱</span>
+              <h3 data-i18n="les1Title">ความคิดสร้างสรรค์</h3>
+              <p data-i18n="les1Desc">จากบล็อกเรียบง่ายสร้างเป็นบ้าน ปราสาท และระบบกลไกไร้ขีดจำกัด</p>
+            </article>
+            <article class="lesson-card glass-card">
+              <span class="lesson-icon">⏳</span>
+              <h3 data-i18n="les2Title">ความอดทน</h3>
+              <p data-i18n="les2Desc">การขุดหาเพชรและสะสมทรัพยากรทีละก้อนสอนให้ไม่เร่งรีบและรอคอยผลลัพธ์</p>
+            </article>
+            <article class="lesson-card glass-card">
+              <span class="lesson-icon">🧭</span>
+              <h3 data-i18n="les3Title">การวางแผนและแก้ปัญหา</h3>
+              <p data-i18n="les3Desc">เตรียมอาวุธ ยา และเส้นทางก่อนเปิดประตูสู่มิติ Nether และ The End</p>
+            </article>
+            <article class="lesson-card glass-card">
+              <span class="lesson-icon">🔥</span>
+              <h3 data-i18n="les4Title">ความไม่ย่อท้อ</h3>
+              <p data-i18n="les4Desc">แม้ทำของหล่นลาวาหรือพ่ายแพ้ ก็ยังลุกขึ้นมาเริ่มต้นใหม่ให้แกร่งกว่าเดิม</p>
+            </article>
+            <article class="lesson-card glass-card">
+              <span class="lesson-icon">🐉</span>
+              <h3 data-i18n="les5Title">ความกล้าเผชิญอุปสรรค</h3>
+              <p data-i18n="les5Desc">การทำลายคริสตัลและปราบ Ender Dragon คือการก้าวข้ามความกลัวของตัวเอง</p>
+            </article>
+            <article class="lesson-card glass-card">
+              <span class="lesson-icon">🌅</span>
+              <h3 data-i18n="les6Title">จุดจบคือจุดเริ่มต้นใหม่</h3>
+              <p data-i18n="les6Desc">เมื่อปราบมังกรสำเร็จ โลกไม่ได้จบลง แต่เปิดประตูสู่การสร้างสรรค์ที่ยิ่งใหญ่กว่าเดิม</p>
+            </article>
+          </div>
+
+          <div class="mc-footer-disclaimer glass-card">
+            <p data-i18n="mcDiscFooter">ข้อจำกัดความรับผิดชอบ: เว็บไซต์และแอปพลิเคชันนี้จัดทำขึ้นเพื่อการศึกษาและความบันเทิงเชิงสร้างสรรค์เท่านั้น ไม่มีส่วนเกี่ยวข้องกับ Mojang AB, Mojang Studios, Microsoft Corporation หรือทีมผู้สร้างเกม Minecraft อย่างเป็นทางการ</p>
+          </div>
+
+          <button type="button" class="warp-top-btn" data-warp-top="true">↑ <span data-i18n="warpTop">กลับขึ้นด้านบน</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 3: DJ DECK (Keyboard Smash & Pro Beat Studio) -->
+    <!-- ================================================================ -->
+    <section id="panel-dj" class="tab-panel" role="tabpanel" aria-labelledby="tab-dj" hidden>
+      <div class="dj-studio">
+        <!-- DJ Top Control Strip -->
+        <div class="dj-toolbar glass-card">
+          <div class="dj-presets">
+            <button type="button" class="ctrl-pill is-active" data-dj-genre="house">HOUSE 124</button>
+            <button type="button" class="ctrl-pill" data-dj-genre="trap">TRAP 140</button>
+            <button type="button" class="ctrl-pill" data-dj-genre="synthwave">SYNTH 118</button>
+            <button type="button" class="ctrl-pill" data-dj-genre="dnb">DNB 172</button>
+          </div>
+
+          <div class="dj-fx-controls">
+            <button id="btn-dj-beat" type="button" class="ctrl-pill beat-btn" aria-pressed="false">BEAT LOOP: OFF</button>
+            <button id="btn-dj-echo" type="button" class="ctrl-pill is-active" aria-pressed="true">ECHO</button>
+            <button id="btn-dj-filter" type="button" class="ctrl-pill" aria-pressed="false">FILTER</button>
+          </div>
+
+          <div class="dj-metrics">
+            <span class="dj-metric"><small>BPM</small> <strong id="dj-bpm-val">124</strong></span>
+            <span class="dj-metric"><small>COMBO</small> <strong id="dj-combo-val">000</strong></span>
+          </div>
+        </div>
+
+        <!-- Visual Turntables + Live 48-Bar Analyser Spectrum -->
+        <div class="dj-stage glass-card">
+          <div id="dj-jog-left" class="dj-jog">
+            <div class="jog-ring"></div>
+            <div class="jog-core">DECK A</div>
+          </div>
+
+          <div class="dj-spectrum-wrap">
+            <canvas id="dj-spectrum" class="dj-spectrum"></canvas>
+            <div id="dj-last-hit" class="dj-last-hit" data-i18n="djPrompt">พิมพ์รัวๆ ได้ทุกปุ่มบนคีย์บอร์ด (ไทย/อังกฤษ) หรือแตะแผ่นด้านล่าง</div>
+          </div>
+
+          <div id="dj-jog-right" class="dj-jog">
+            <div class="jog-ring"></div>
+            <div class="jog-core">DECK B</div>
+          </div>
+        </div>
+
+        <!-- Visual Interactive Keyboard Launchpad -->
+        <div id="dj-launchpad" class="dj-launchpad glass-card">
+          <!-- Populated cleanly by app.js with color-coded QWERTY + SPACE pads -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Non-Blocking Right-Click Warning Toast -->
+  <div id="toast-warning" class="toast-warning" role="status" aria-live="polite">
+    <span>⚠</span>
+    <span data-i18n="rcWarn">คำเตือน: ระบบไม่อนุญาตให้คลิกขวาหรือคัดลอกโครงสร้างหน้าเว็บ</span>
+  </div>
+
+  <!-- Chrome Extension Notice Modal -->
+  <div id="ext-warning-modal" class="ext-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="ext-modal-backdrop"></div>
+    <div class="glass-card ext-modal-card">
+      <span class="mono-tag">SECURITY // EXTENSION DETECTED</span>
+      <h2 data-i18n="extTitle">ตรวจพบ Chrome Extension ที่ปรับแต่งหน้าเว็บ</h2>
+      <p data-i18n="extDesc">กรุณาปิด Extension ที่สร้างเองหรือ Extension ปลดล็อกคลิกขวาในหน้า chrome://extensions แล้วโหลดหน้านี้อีกครั้ง</p>
+      <div class="ext-modal-actions">
+        <button id="btn-ext-copy" type="button" class="ctrl-pill is-active" data-i18n="extCopy">คัดลอก chrome://extensions</button>
+        <a href="./extensions.html" class="ctrl-pill" data-i18n="extGuide">ดูวิธีปิด Extension</a>
+        <button id="btn-ext-dismiss" type="button" class="ctrl-pill" data-i18n="extDismiss">รับทราบ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
