@@ -1,10 +1,10 @@
-const CACHE_NAME = 'aether-offline-v4';
+const CACHE_NAME = 'aether-offline-v4-1';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './styles.css',
-  './app.js',
+  './aether.js',
   './extensions.html',
   './manifest.webmanifest',
   './version.json',
@@ -90,7 +90,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname === '/' ||
     url.pathname.endsWith('.html') ||
     url.pathname.endsWith('version.json') ||
-    url.pathname.endsWith('app.js') ||
+    url.pathname.endsWith('aether.js') ||
     url.pathname.endsWith('styles.css');
 
   if (isDynamic) {

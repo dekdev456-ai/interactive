@@ -6,7 +6,8 @@ New-Item -ItemType Directory -Force -Path $AssetsWeb | Out-Null
 
 Copy-Item (Join-Path $Root "index.html") (Join-Path $AssetsWeb "index.html") -Force
 Copy-Item (Join-Path $Root "styles.css") (Join-Path $AssetsWeb "styles.css") -Force
-Copy-Item (Join-Path $Root "app.js") (Join-Path $AssetsWeb "app.js") -Force
+Copy-Item (Join-Path $Root "aether.js") (Join-Path $AssetsWeb "aether.js") -Force
+Remove-Item (Join-Path $AssetsWeb "app.js") -ErrorAction SilentlyContinue
 Copy-Item (Join-Path $Root "extensions.html") (Join-Path $AssetsWeb "extensions.html") -Force
 Copy-Item (Join-Path $Root "manifest.webmanifest") (Join-Path $AssetsWeb "manifest.webmanifest") -Force
 Copy-Item (Join-Path $Root "sw.js") (Join-Path $AssetsWeb "sw.js") -Force
