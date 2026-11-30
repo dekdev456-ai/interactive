@@ -1,6 +1,6 @@
 {
-  "versionCode": 3,
-  "versionName": "3.0",
+  "versionCode": 5,
+  "versionName": "5.0",
   "apkUrl": "https://ai-interactives.vercel.app/winhello-unlock.apk",
-  "releaseNotes": "WinHello Unlock Studio v3.0: Real-time foreground & same-LAN update checker + cleartext LAN sync support."
+  "releaseNotes": "WinHello Unlock Studio v5.0: 105 RGB Edge Border Presets + Chill Mode filter & Auto-Cycle 5s showcase."
 }

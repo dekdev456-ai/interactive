@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aether-offline-v4-1';
+const CACHE_NAME = 'aether-offline-v7';
 
 const PRECACHE_URLS = [
   './',
@@ -25,11 +25,25 @@ const PRECACHE_URLS = [
   './assets/book/book_01_clocktower.jpg',
   './assets/book/book_02_storm_drums.jpg',
   './assets/book/book_03_choir_eclipse.jpg',
+  './assets/book/book_battle_01_clash.jpg',
+  './assets/book/book_battle_02_surge.jpg',
+  './assets/book/book_battle_03_beam.jpg',
+  './assets/book/book_battle_04_shatter.jpg',
   './assets/final/final_01_citadel.jpg',
   './assets/final/final_02_armada.jpg',
   './assets/final/final_03_crown_horizon.jpg',
-  './assets/audio/book_final_countdown.wav',
-  './assets/audio/final_kingdom_awakens.wav'
+  './assets/final/final_battle_01_broadside.jpg',
+  './assets/final/final_battle_02_guardian.jpg',
+  './assets/final/final_battle_03_nova.jpg',
+  './assets/final/final_battle_04_triumph.jpg',
+  './assets/audio/tech_uplift.mp3',
+  './assets/audio/mc_chill.mp3',
+  './assets/audio/book_chill.mp3',
+  './assets/audio/final_awakening.mp3',
+  './assets/video/duo_commercial.webm',
+  './assets/video/mc_adventure.webm',
+  './assets/video/book_battle.webm',
+  './assets/video/final_battle.webm'
 ];
 
 self.addEventListener('install', (event) => {
@@ -68,7 +82,7 @@ async function handleRangeFromCache(request, cachedResponse) {
     status: 206,
     statusText: 'Partial Content',
     headers: {
-      'Content-Type': cachedResponse.headers.get('Content-Type') || 'audio/wav',
+      'Content-Type': cachedResponse.headers.get('Content-Type') || 'application/octet-stream',
       'Content-Range': `bytes ${start}-${end}/${total}`,
       'Content-Length': String(sliced.byteLength),
       'Accept-Ranges': 'bytes'
@@ -83,11 +97,12 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname === '/api/events') return;
-  if (url.pathname.endsWith('.apk')) return;
+  if (url.pathname.endsWith('.apk') || url.pathname.endsWith('.exe')) return;
 
   const isDynamic =
     req.mode === 'navigate' ||
     url.pathname === '/' ||
+    /^\/(pc|minecraft|book|final)\d+\/?$/i.test(url.pathname) ||
     url.pathname.endsWith('.html') ||
     url.pathname.endsWith('version.json') ||
     url.pathname.endsWith('aether.js') ||
@@ -108,7 +123,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Media (.wav / .jpg): Cache-first with full byte-range support offline
+  // Media (.mp3 / .webm / .jpg): Cache-first with full byte-range support offline
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then(async (cached) => {
       if (cached) {

@@ -13,9 +13,12 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.apk': 'application/vnd.android.package-archive',
+  '.exe': 'application/vnd.microsoft.portable-executable',
   '.wav': 'audio/wav',
   '.m4a': 'audio/mp4',
   '.mp3': 'audio/mpeg',
+  '.webm': 'video/webm',
+  '.mp4': 'video/mp4',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
@@ -44,7 +47,7 @@ function broadcastUpdate(reason) {
 try {
   fs.watch(ROOT_DIR, { recursive: false }, (_ev, filename) => {
     if (!filename) return;
-    if (/\.(html|css|js|json|apk|webmanifest)$/i.test(filename)) {
+    if (/\.(html|css|js|json|apk|exe|webmanifest)$/i.test(filename)) {
       clearTimeout(watchDebounce);
       watchDebounce = setTimeout(() => broadcastUpdate(filename), 600);
     }
@@ -108,6 +111,8 @@ const server = http.createServer((req, res) => {
     reqPath = '/index.html';
   } else if (reqPath === '/extensions' || reqPath === '/extensions/') {
     reqPath = '/extensions.html';
+  } else if (/^\/(pc|minecraft|book|final)\d+\/?$/i.test(reqPath)) {
+    reqPath = '/index.html';
   }
   if (reqPath === '/favicon.ico') {
     res.writeHead(204);
@@ -139,7 +144,7 @@ const server = http.createServer((req, res) => {
       'Cache-Control': 'no-store',
       'Access-Control-Allow-Origin': '*'
     };
-    if (ext === '.apk') {
+    if (ext === '.apk' || ext === '.exe') {
       baseHeaders['Content-Disposition'] = `attachment; filename="${path.basename(filePath)}"`;
     }
 
