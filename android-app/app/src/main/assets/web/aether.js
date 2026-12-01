@@ -254,8 +254,9 @@
   // =========================================================================
   // 2. STATE & DOM REFERENCES
   // =========================================================================
-  const AUTO_SPEED_PX = { 0.5: 380, 1: 720, 2: 1400 };
-  const MAX_USER_SCROLL_SPEED = 1800;
+  const AUTO_SPEED_STD = { 0.5: 45, 1: 82, 2: 165 };   // DUO QUAD & MINECRAFT (~2.8-3.4s per stage/chapter)
+  const AUTO_SPEED_LONG = { 0.5: 75, 1: 135, 2: 270 }; // BOOK & FINAL (~1.65s per scene / ~16.5s per Act)
+  const MAX_USER_SCROLL_SPEED = 1400;
   const KB_THEMES = ['white', 'cyan', 'emerald', 'rgb'];
 
   const state = {
@@ -1573,7 +1574,8 @@
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
 
     if (state.autoScroll && !state.isTransitioning) {
-      const px = (AUTO_SPEED_PX[state.autoSpeed] || 720) * (dt / 1000);
+      const speedMap = (state.tab === 'book' || state.tab === 'final') ? AUTO_SPEED_LONG : AUTO_SPEED_STD;
+      const px = (speedMap[state.autoSpeed] || speedMap[1]) * (dt / 1000);
       const next = Math.min(maxScroll, (window.scrollY || 0) + px);
       window.scrollTo(0, next);
       if (next >= maxScroll - 2) {
