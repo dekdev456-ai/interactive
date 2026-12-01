@@ -4,10 +4,7 @@
   "outputDirectory": ".",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/pc:num", "destination": "/index.html" },
-    { "source": "/minecraft:num", "destination": "/index.html" },
-    { "source": "/book:num", "destination": "/index.html" },
-    { "source": "/final:num", "destination": "/index.html" }
+    { "source": "/((?!assets/|extensions|.*\\..*).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
