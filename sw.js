@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aether-offline-v7';
+const CACHE_NAME = 'aether-offline-v71';
 
 const PRECACHE_URLS = [
   './',

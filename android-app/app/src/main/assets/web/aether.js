@@ -1,8 +1,8 @@
 (() => {
   'use strict';
 
-  const APP_VERSION_CODE = 7;
-  const APP_VERSION_NAME = '7.0.0';
+  const APP_VERSION_CODE = 8;
+  const APP_VERSION_NAME = '7.1.0';
 
   // =========================================================================
   // 1. I18N & EXPANDED MULTI-PART DATASETS (45 PC + 36 MC + 100 BOOK + 100 FINAL)
@@ -279,7 +279,7 @@
     userScrollActive: false,
     pointerTiltX: 0,
     pointerTiltY: 0,
-    hwOverride: { detached: false, folded: false, kbThemeIdx: 0 },
+    hwOverride: { detached: false, folded: false, kbThemeIdx: 0, filmMode: false },
     typedText: '$ aether build --quad-oled --ready_',
     mcPrevChap: -1,
     lastRouteStr: '',
@@ -335,6 +335,9 @@
     // Tab 1: Duo Quad
     duoPartBtns: document.querySelectorAll('[data-duo-part]'),
     duoRoutePill: document.getElementById('duo-route-pill'),
+    duoBgVideo: document.getElementById('duo-bg-video'),
+    duoFoldVideo: document.getElementById('duo-fold-video'),
+    duoXrayVideo: document.getElementById('duo-xray-video'),
     duoHeroAct: document.getElementById('duo-act-hero'),
     duoHeroCopy: document.getElementById('duo-hero-copy'),
     duoHeroTag: document.getElementById('duo-hero-tag'),
@@ -377,7 +380,8 @@
     mcRoutePill: document.getElementById('mc-route-pill'),
     mcJourney: document.getElementById('mc-journey'),
     mcBgVideo: document.getElementById('mc-bg-video'),
-    mcScenes: document.querySelectorAll('.mc-scene-img'),
+    btnMcPlay: document.getElementById('btn-mc-play'),
+    btnMcPace: document.getElementById('btn-mc-pace'),
     mcCanvas: document.getElementById('mc-fx-canvas'),
     mcDayLabel: document.getElementById('mc-day-label'),
     mcSuVal: document.getElementById('mc-su-val'),
@@ -750,6 +754,10 @@
         const top = dom.mcJourney.offsetTop;
         const span = Math.max(1, dom.mcJourney.offsetHeight - window.innerHeight);
         jumpScrollImmediate(Math.round(top + span * ((i + 0.35) / 12)));
+        const ch = MC_PARTS[state.mcPart].chapters[i];
+        if (dom.mcBgVideo && ch && dom.mcBgVideo.duration) {
+          dom.mcBgVideo.currentTime = clamp((ch.img / 12) * dom.mcBgVideo.duration, 0, dom.mcBgVideo.duration - 0.5);
+        }
         audio.sfxUiClick();
       });
       dom.mcJumpDots.appendChild(b);
@@ -803,9 +811,21 @@
       : `/final${clamp(page, 1, 100)}`;
     syncUrl(targetRoute, pushUrl);
 
+    [dom.duoBgVideo, dom.duoFoldVideo, dom.duoXrayVideo].forEach((vid) => {
+      if (!vid) return;
+      if (tab === 'duo') requestAnimationFrame(() => vid.play().catch(() => {}));
+      else vid.pause();
+    });
+
     if (dom.mcBgVideo) {
-      if (tab === 'mc') dom.mcBgVideo.play().catch(() => {});
-      else dom.mcBgVideo.pause();
+      if (tab === 'mc') {
+        requestAnimationFrame(() => {
+          dom.mcBgVideo.muted = true;
+          dom.mcBgVideo.play().catch(() => {});
+        });
+      } else {
+        dom.mcBgVideo.pause();
+      }
     }
     if (dom.bookBattleVideo) {
       if (tab === 'book') dom.bookBattleVideo.play().catch(() => {});
@@ -956,10 +976,14 @@
   function syncHwButtons() {
     dom.hwBtns.forEach((b) => {
       const a = b.getAttribute('data-hw-action');
-      if (a === 'quad') b.classList.toggle('is-active', !state.hwOverride.folded);
-      else if (a === 'detach') b.classList.toggle('is-active', state.hwOverride.detached);
-      else if (a === 'fold') b.classList.toggle('is-active', state.hwOverride.folded);
+      if (a === 'quad') b.classList.toggle('is-active', !state.hwOverride.folded && !state.hwOverride.filmMode);
+      else if (a === 'detach') b.classList.toggle('is-active', state.hwOverride.detached && !state.hwOverride.filmMode);
+      else if (a === 'fold') b.classList.toggle('is-active', state.hwOverride.folded && !state.hwOverride.filmMode);
+      else if (a === 'film') b.classList.toggle('is-active', state.hwOverride.filmMode);
     });
+    if (dom.duoStageArea) {
+      dom.duoStageArea.classList.toggle('is-film-mode', state.hwOverride.filmMode);
+    }
   }
 
   dom.hwBtns.forEach((btn) => {
@@ -967,13 +991,18 @@
       const action = btn.getAttribute('data-hw-action');
       audio.sfxUiClick();
       if (action === 'quad') {
+        state.hwOverride.filmMode = false;
         state.hwOverride.folded = false;
         state.hwOverride.detached = false;
       } else if (action === 'detach') {
+        state.hwOverride.filmMode = false;
         state.hwOverride.folded = false;
         state.hwOverride.detached = !state.hwOverride.detached;
       } else if (action === 'fold') {
+        state.hwOverride.filmMode = false;
         state.hwOverride.folded = !state.hwOverride.folded;
+      } else if (action === 'film') {
+        state.hwOverride.filmMode = !state.hwOverride.filmMode;
       } else if (action === 'backlight') {
         state.hwOverride.kbThemeIdx = (state.hwOverride.kbThemeIdx + 1) % KB_THEMES.length;
         if (dom.duoKeyboard) {
@@ -1043,6 +1072,29 @@
       audio.sfxUiClick();
     });
   });
+
+  if (dom.btnMcPlay && dom.mcBgVideo) {
+    dom.btnMcPlay.addEventListener('click', () => {
+      if (dom.mcBgVideo.paused) {
+        dom.mcBgVideo.play().catch(() => {});
+        dom.btnMcPlay.textContent = '❚❚';
+        dom.btnMcPlay.classList.add('is-active');
+      } else {
+        dom.mcBgVideo.pause();
+        dom.btnMcPlay.textContent = '▶';
+        dom.btnMcPlay.classList.remove('is-active');
+      }
+      audio.sfxUiClick();
+    });
+  }
+  if (dom.btnMcPace && dom.mcBgVideo) {
+    dom.btnMcPace.addEventListener('click', () => {
+      const fast = dom.mcBgVideo.playbackRate < 1.25;
+      dom.mcBgVideo.playbackRate = fast ? 1.5 : 1.0;
+      dom.btnMcPace.textContent = fast ? '1.5x' : '1x';
+      audio.sfxUiClick();
+    });
+  }
 
   if (dom.btnBookPace && dom.bookBattleVideo) {
     dom.btnBookPace.addEventListener('click', () => {
@@ -1342,7 +1394,7 @@
   }
 
   // =========================================================================
-  // 8. TAB 2 RENDER: MINECRAFT (FULL-MOTION VIDEO + CLEAN PARALLAX)
+  // 8. TAB 2 RENDER: MINECRAFT (100% FULL-MOTION VIDEO + CLEAN PARALLAX)
   // =========================================================================
   function renderMcTab(t) {
     const partObj = MC_PARTS[state.mcPart];
@@ -1351,15 +1403,11 @@
     const ch = partObj.chapters[chIdx];
     const activeSceneImg = ch.img;
 
-    const tx = (state.pointerTiltX * 0.7).toFixed(1);
-    const ty = (state.pointerTiltY * 0.7).toFixed(1);
-    if (dom.mcBgVideo) dom.mcBgVideo.style.transform = `scale(1.06) translate3d(${tx}px, ${ty}px, 0)`;
-
-    dom.mcScenes.forEach((img, idx) => {
-      const on = idx === activeSceneImg;
-      img.classList.toggle('is-active', on);
-      if (on) img.style.transform = `scale(${(1.03 + p * 0.04).toFixed(3)}) translate3d(${tx}px, ${ty}px, 0)`;
-    });
+    const tx = (state.pointerTiltX * 0.65).toFixed(1);
+    const ty = (state.pointerTiltY * 0.65).toFixed(1);
+    if (dom.mcBgVideo) {
+      dom.mcBgVideo.style.transform = `scale(1.06) translate3d(${tx}px, ${ty}px, 0)`;
+    }
 
     const chapKey = `${state.mcPart}:${chIdx}`;
     if (chapKey !== state.lastMcChapKey) {
@@ -1373,6 +1421,13 @@
       dom.mcLessonDesc.textContent = ch.lesDesc;
       triggerKinetic(dom.mcStoryCard);
       triggerKinetic(dom.mcLessonCard);
+
+      if (dom.mcBgVideo && dom.mcBgVideo.duration && Number.isFinite(dom.mcBgVideo.duration)) {
+        const targetSec = clamp((activeSceneImg / 12) * dom.mcBgVideo.duration, 0, dom.mcBgVideo.duration - 0.6);
+        if (Math.abs(dom.mcBgVideo.currentTime - targetSec) > 3.2) {
+          dom.mcBgVideo.currentTime = targetSec;
+        }
+      }
 
       if (dom.mcJumpDots) {
         dom.mcJumpDots.querySelectorAll('.mc-dot-btn').forEach((d, di) => d.classList.toggle('is-active', di === chIdx));

@@ -96,7 +96,7 @@
     <div class="setting-sync-box">
       <div class="sync-head">
         <span id="offline-badge" class="sync-pill">PWA: CHECKING</span>
-        <span id="version-badge" class="sync-pill">v7.0.0</span>
+        <span id="version-badge" class="sync-pill">v7.1.0</span>
       </div>
       <div class="sync-url-row">
         <input id="input-lan-url" type="url" placeholder="http://192.168.1.x:3000/version.json" autocomplete="off" />
@@ -135,7 +135,7 @@
       <div id="duo-act-hero" class="duo-act-hero">
         <div class="duo-sticky">
           <div class="duo-hero-bg-wrap">
-            <video id="duo-bg-video" class="duo-studio-video" src="./assets/video/duo_commercial.webm" autoplay muted loop playsinline preload="auto"></video>
+            <video id="duo-bg-video" class="duo-studio-video" src="./assets/video/duo_commercial.webm?v=71" autoplay muted loop playsinline preload="auto"></video>
             <div class="duo-vignette"></div>
           </div>
 
@@ -158,9 +158,10 @@
         </div>
       </div>
 
-      <!-- Sticky Realistic 3D QWERTY Titanium 4-Screen Workstation -->
+      <!-- Sticky Realistic 3D QWERTY Titanium 4-Screen Workstation + Studio Commercial Video -->
       <div id="duo-act-fold" class="duo-act-fold">
         <div class="duo-sticky duo-laptop-sticky" id="duo-stage-area">
+          <video id="duo-fold-video" class="duo-fold-video" src="./assets/video/duo_commercial.webm?v=71" autoplay muted loop playsinline preload="auto"></video>
           <!-- Minimal Compact Navigation + Counter -->
           <div class="duo-compact-bar">
             <div class="inline-part-pills">
@@ -353,6 +354,7 @@
               <button type="button" class="hw-btn" data-hw-action="detach">⌨ Detach Keys</button>
               <button type="button" class="hw-btn" data-hw-action="fold">🌙 Fold</button>
               <button type="button" class="hw-btn" data-hw-action="backlight">🌈 Backlight</button>
+              <button type="button" class="hw-btn" data-hw-action="film">🎬 Film View</button>
             </div>
             <div id="duo-fold-caption" class="duo-fold-caption commercial-caption">
               <h2 id="duo-stage-title" class="commercial-h2">พับเก็บง่ายระดับนาโน</h2>
@@ -366,7 +368,7 @@
       <div id="duo-act-xray" class="duo-act-xray">
         <div class="duo-sticky">
           <div class="duo-xray-bg-wrap">
-            <video id="duo-xray-video" class="duo-studio-video" src="./assets/video/duo_commercial.webm" autoplay muted loop playsinline preload="auto"></video>
+            <video id="duo-xray-video" class="duo-studio-video" src="./assets/video/duo_commercial.webm?v=71" autoplay muted loop playsinline preload="auto"></video>
             <div class="duo-vignette"></div>
           </div>
           <div id="duo-xray-copy" class="duo-xray-copy ad-kinetic-copy">
@@ -422,25 +424,13 @@
 
       <div id="mc-journey" class="mc-journey">
         <div class="mc-sticky" id="mc-stage-area">
-          <!-- Full-Motion Blending Video + Interactive Parallax Scene Layers -->
+          <!-- 100% Full-Motion Minecraft Adventure Cinema Video -->
           <div class="mc-scenes-stack">
-            <video id="mc-bg-video" class="mc-bg-video" src="./assets/video/mc_adventure.webm" autoplay muted loop playsinline preload="auto"></video>
-            <img class="mc-scene-img is-active" data-mc-scene="0" src="./assets/mc/mc_01_spawn.jpg" alt="Dawn Forest" />
-            <img class="mc-scene-img" data-mc-scene="1" src="./assets/mc/mc_02_shelter.jpg" alt="First Night Shelter" />
-            <img class="mc-scene-img" data-mc-scene="2" src="./assets/mc/mc_03_cave.jpg" alt="Deep Diamond Cavern" />
-            <img class="mc-scene-img" data-mc-scene="3" src="./assets/mc/mc_04_waterwheel.jpg" alt="Create Waterwheel Mill" />
-            <img class="mc-scene-img" data-mc-scene="4" src="./assets/mc/mc_05_windmill.jpg" alt="Create Giant Windmill" />
-            <img class="mc-scene-img" data-mc-scene="5" src="./assets/mc/mc_06_brass_factory.jpg" alt="Create Brass Factory" />
-            <img class="mc-scene-img" data-mc-scene="6" src="./assets/mc/mc_07_steam_train.jpg" alt="Create Alpine Steam Train" />
-            <img class="mc-scene-img" data-mc-scene="7" src="./assets/mc/mc_04_nether.jpg" alt="Nether Portal" />
-            <img class="mc-scene-img" data-mc-scene="8" src="./assets/mc/mc_09_stronghold.jpg" alt="Stronghold End Portal" />
-            <img class="mc-scene-img" data-mc-scene="9" src="./assets/mc/mc_05_dragon.jpg" alt="Ender Dragon Boss Battle" />
-            <img class="mc-scene-img" data-mc-scene="10" src="./assets/mc/mc_06_victory.jpg" alt="Sunrise Castle Victory" />
-            <img class="mc-scene-img" data-mc-scene="11" src="./assets/mc/mc_11_new_world.jpg" alt="Create New World Sky City" />
+            <video id="mc-bg-video" class="mc-bg-video" src="./assets/video/mc_adventure.webm?v=71" autoplay muted loop playsinline preload="auto"></video>
             <div class="mc-scene-vignette"></div>
           </div>
 
-          <!-- Clean Interactive Light Sparks Canvas (NO crude hand-drawn shapes) -->
+          <!-- Clean Interactive Light Sparks Canvas -->
           <canvas id="mc-fx-canvas" class="mc-fx-canvas"></canvas>
 
           <!-- Slim Top Controls -->
@@ -461,6 +451,8 @@
             <div class="mc-xp-wrap">
               <span id="mc-su-val" class="su-mini">0 SU</span>
               <div class="mc-xp-track"><div id="mc-xp-fill" class="mc-xp-fill"></div></div>
+              <button id="btn-mc-play" type="button" class="ctrl-pill mini-pill is-active" aria-label="Play or Pause Video">❚❚</button>
+              <button id="btn-mc-pace" type="button" class="ctrl-pill mini-pill" aria-label="Video Speed">1x</button>
             </div>
           </div>
 
